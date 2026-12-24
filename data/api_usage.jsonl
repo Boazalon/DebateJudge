@@ -1,0 +1,28 @@
+{"event": "attempt", "time": "2026-12-24T17:50:23+00:00", "number": 1}
+{"event": "result", "time": "2026-12-24T17:50:23+00:00", "number": 1, "ok": false, "error": "HTTP 429: Provider returned error (google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok)"}
+{"event": "attempt", "time": "2026-12-24T17:50:33+00:00", "number": 2}
+{"event": "result", "time": "2026-12-24T17:50:33+00:00", "number": 2, "ok": false, "error": "HTTP 429: Provider returned error (google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok)"}
+{"event": "attempt", "time": "2026-12-24T17:51:03+00:00", "number": 3}
+{"event": "result", "time": "2026-12-24T17:51:03+00:00", "number": 3, "ok": false, "error": "HTTP 429: Provider returned error (google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok)"}
+{"event": "attempt", "time": "2026-12-24T18:02:32+00:00", "number": 4, "reserved_cost": 0.000471985}
+{"event": "result", "time": "2026-12-24T18:02:35+00:00", "number": 4, "ok": true, "request_id": "gen-1798135352-fvgS0KTIOm29nevwphOj", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 5.7867e-05, "billed": 5.7867e-05, "prompt_tokens": 242, "completion_tokens": 211}
+{"event": "attempt", "time": "2026-12-24T18:02:45+00:00", "number": 5, "reserved_cost": 0.000593138}
+{"event": "result", "time": "2026-12-24T18:02:49+00:00", "number": 5, "ok": true, "request_id": "gen-1798135365-PbdwXZiPtOHbvdjXbX56", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 8.2405e-05, "billed": 8.2405e-05, "prompt_tokens": 458, "completion_tokens": 233}
+{"event": "attempt", "time": "2026-12-24T18:02:49+00:00", "number": 6, "reserved_cost": 0.000726319}
+{"event": "result", "time": "2026-12-24T18:02:52+00:00", "number": 6, "ok": true, "request_id": "gen-1798135369-wzwdRWzDiF1sQ8srHfBJ", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000105293, "billed": 0.000105293, "prompt_tokens": 699, "completion_tokens": 230}
+{"event": "attempt", "time": "2026-12-24T18:02:52+00:00", "number": 7, "reserved_cost": 0.0008498000000000001}
+{"event": "result", "time": "2026-12-24T18:02:55+00:00", "number": 7, "ok": true, "request_id": "gen-1798135372-JQDreXwi3IpjdNehOIM7", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000127859, "billed": 0.000127859, "prompt_tokens": 935, "completion_tokens": 228}
+{"event": "attempt", "time": "2026-12-24T18:02:55+00:00", "number": 8, "reserved_cost": 0.000981041}
+{"event": "result", "time": "2026-12-24T18:02:58+00:00", "number": 8, "ok": true, "request_id": "gen-1798135375-zkRBTwqtpnGn8y594vUn", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000148927, "billed": 0.000148927, "prompt_tokens": 1169, "completion_tokens": 218}
+{"event": "attempt", "time": "2026-12-24T18:02:58+00:00", "number": 9, "reserved_cost": 0.0010975380000000001}
+{"event": "result", "time": "2026-12-24T18:03:01+00:00", "number": 9, "ok": true, "request_id": "gen-1798135378-HXRXSAFrl3zntWzlobxQ", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000168536, "billed": 0.000168536, "prompt_tokens": 1393, "completion_tokens": 205}
+{"event": "attempt", "time": "2026-12-24T18:03:01+00:00", "number": 10, "reserved_cost": 0.0012092820000000001}
+{"event": "result", "time": "2026-12-24T18:03:04+00:00", "number": 10, "ok": true, "request_id": "gen-1798135381-ozb6z1xKm1BC8WcU0eIT", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000189457, "billed": 0.000189457, "prompt_tokens": 1607, "completion_tokens": 206}
+{"event": "attempt", "time": "2026-12-24T18:03:04+00:00", "number": 11, "reserved_cost": 0.0013164670000000002}
+{"event": "result", "time": "2026-12-24T18:03:05+00:00", "number": 11, "ok": false, "error": "HTTP 502: Upstream error from PrimeIntellect: Service temporarily unavailable. Please retry.", "billed": null}
+{"event": "attempt", "time": "2026-12-24T18:03:15+00:00", "number": 12, "reserved_cost": 0.0013164670000000002}
+{"event": "result", "time": "2026-12-24T18:03:18+00:00", "number": 12, "ok": true, "request_id": "gen-1798135395-yFlMlVJEG5rtXjR7Q69D", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000211795, "billed": 0.000211795, "prompt_tokens": 1802, "completion_tokens": 227}
+{"event": "attempt", "time": "2026-12-24T18:03:18+00:00", "number": 13, "reserved_cost": 0.001442858}
+{"event": "result", "time": "2026-12-24T18:03:22+00:00", "number": 13, "ok": true, "request_id": "gen-1798135398-zWTDbnvv2TLT7heQcwoQ", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000227693, "billed": 0.000227693, "prompt_tokens": 2041, "completion_tokens": 220}
+{"event": "attempt", "time": "2026-12-24T18:03:22+00:00", "number": 14, "reserved_cost": 0.001569055}
+{"event": "result", "time": "2026-12-24T18:03:25+00:00", "number": 14, "ok": true, "request_id": "gen-1798135402-kFt2PWLjX97E3BPetLBK", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000254455, "billed": 0.000254455, "prompt_tokens": 2267, "completion_tokens": 212}

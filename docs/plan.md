@@ -1,6 +1,6 @@
 # DebateJudge: implementation plan
 
-Status: **approved on 2026-12-24**; stage 1 implemented and reviewed. Spec: [design.md](design.md). Read both.
+Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 has not started. Spec: [design.md](design.md). Read both.
 
 **Goal:** a Python CLI that judges short debates with `Qwen/Qwen3.5-2B`, with and without a trained LoRA adapter, plus an honest comparison of the two.
 

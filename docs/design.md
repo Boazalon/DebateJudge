@@ -68,6 +68,8 @@ Non-goals: checking claims against the outside world, judging delivery or style,
 - Exactly four turns in the order A, B, A, B. Turn number is the position (T1 to T4).
 - A supports the motion, B opposes it.
 - Motion: 5 to 25 words. Each turn: 50 to 110 words. English.
+- Extra keys are rejected, both at the top level and in a turn, so that a label cannot reach the model by accident.
+- "English" is checked only as "contains Latin letters".
 - The CLI rejects input that breaks these rules and says which rule failed.
 
 ## 5. Output
@@ -86,7 +88,11 @@ Non-goals: checking claims against the outside world, judging delivery or style,
 | `reasoning` | 2 to 4 sentences, at most 90 words, cites turns as `[T1]` to `[T4]` including at least one turn from each speaker, no facts absent from the debate |
 | `winner` | `"A"` or `"B"` |
 
-Exactly these three keys, JSON only. The key order puts the analysis before the verdict.
+Exactly these three keys, in this order, JSON only. The key order puts the analysis before the verdict.
+
+Approved parsing rules:
+- An output that breaks a rule (length, citations, key set or order, text around the JSON) keeps its extracted judgement and is marked not strictly valid. Only an output with no single unambiguous answer has no value.
+- Citations such as `[T1]` do not count toward the 90-word limit.
 
 ## 6. Judging standard
 
@@ -158,6 +164,7 @@ The paired train debates stop the model from tying a topic to a winner.
 
 - **Pilot:** `google/gemma-4-31b-it:free`, through the course key, at no cost. No schema enforcement, so our validator checks every response.
 - **Full dataset:** about 400 requests before retries. At 50 per day that takes more than a week. The paid endpoint (estimated under $1) needs **separate approval**, and the client refuses a paid model unless that approval is switched on in its configuration. If paid: one pinned provider with structured outputs and `seed`, no fallbacks.
+- **Stage 2 exception (approved 2026-12-24):** motion generation uses the paid `google/gemma-4-31b-it` on the pinned endpoint `primeintellect/fp8`, at most $0.10 and 16 request attempts including retries. The worst-case cost is reserved before each request. Later stages need their own approval.
 - Reasoning is set explicitly: off for writing, on for judging.
 - Record the key balance and limits before and after each generation session.
 
@@ -166,7 +173,7 @@ The paired train debates stop the model from tying a topic to a winner.
 ## 9. Split isolation
 
 - **Category** is a broad area such as transport or education. It appears in all splits on purpose.
-- **Scenario family** is one policy action on one object or group, with every variant of it: rewording, reversed polarity, other winner, regeneration. A family lives in exactly one split. Pilot families stay in train permanently.
+- **Scenario family** is one policy action on one object or group, with every variant of it: rewording, reversed polarity, other winner, regeneration. A family lives in exactly one split. Pilot families stay in train permanently. A family with several motions in the bank gets one debate motion, the first one; the others are not used. Splits are stable: later runs keep existing assignments and only fill open places. A motion with a `hold` reason stays in reserve.
 
 Test: could the winning arguments of one debate be reused directly in the other? If yes, or if unsure, they are one family.
 
