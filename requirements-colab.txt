@@ -1,0 +1,14 @@
+# Training environment on Google Colab, installed by notebooks/train_colab.ipynb.
+# Checked on 2026-12-25: resolves for Python 3.13 on Linux next to Colab's own torch 2.14.1.
+# Unsloth 2026.12.16 needs transformers <= 5.18.0 and datasets < 5; Colab ships newer ones.
+torch==2.14.1
+torchvision==0.29.1
+unsloth==2026.12.16
+unsloth_zoo==2026.12.13
+transformers==5.2.0
+trl==0.22.2
+peft==0.22.0
+accelerate==1.16.0
+datasets==4.8.5
+tokenizers==0.22.2
+torchao==0.18.0
