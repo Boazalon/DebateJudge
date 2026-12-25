@@ -1,0 +1,115 @@
+{
+  "frozen_at": "2026-12-24T22:46:43+00:00",
+  "spec": {
+    "model": "google/gemma-4-31b-it",
+    "provider": "primeintellect/fp8",
+    "writer_version": "63e73e37366b",
+    "judge_version": "6e1a4b23d763",
+    "writer_options": {
+      "reasoning": false,
+      "max_tokens": 1200,
+      "temperature": 1.0
+    },
+    "judge_options": {
+      "reasoning": true,
+      "max_tokens": 6000,
+      "temperature": 0.2
+    },
+    "max_attempts": 32,
+    "max_cost": 0.07,
+    "seed": 20261225,
+    "repeat_seed": 20261325,
+    "old_ids": [
+      "d-000dbe23",
+      "d-236bba46",
+      "d-38591eb0",
+      "d-793cdd8e",
+      "d-c0e21b7c",
+      "d-e63733f2"
+    ],
+    "repeat_ids": [
+      "d-793cdd8e",
+      "d-c0e21b7c",
+      "exp1-m001-A",
+      "exp1-m147-B"
+    ],
+    "new_blueprints": [
+      {
+        "family_id": "m001",
+        "category": "education",
+        "motion": "Schools should abolish all forms of homework.",
+        "intended_winner": "A",
+        "flaw": "drops_a_point",
+        "margin": "clear",
+        "seed": 20261225
+      },
+      {
+        "family_id": "m001",
+        "category": "education",
+        "motion": "Schools should abolish all forms of homework.",
+        "intended_winner": "B",
+        "flaw": "weak_reason",
+        "margin": "clear",
+        "seed": 20261225
+      },
+      {
+        "family_id": "m033",
+        "category": "environment",
+        "motion": "Governments should ban the sale of all single-use plastics.",
+        "intended_winner": "A",
+        "flaw": "overclaims",
+        "margin": "clear",
+        "seed": 20261225
+      },
+      {
+        "family_id": "m033",
+        "category": "environment",
+        "motion": "Governments should ban the sale of all single-use plastics.",
+        "intended_winner": "B",
+        "flaw": "drops_a_point",
+        "margin": "close",
+        "seed": 20261225
+      },
+      {
+        "family_id": "m147",
+        "category": "government and society",
+        "motion": "Voting should be mandatory for all eligible citizens",
+        "intended_winner": "A",
+        "flaw": "weak_reason",
+        "margin": "close",
+        "seed": 20261225
+      },
+      {
+        "family_id": "m147",
+        "category": "government and society",
+        "motion": "Voting should be mandatory for all eligible citizens",
+        "intended_winner": "B",
+        "flaw": "overclaims",
+        "margin": "clear",
+        "seed": 20261225
+      }
+    ],
+    "required_agreement": {
+      "controls": 4,
+      "rejudge": 5,
+      "write": 5,
+      "judge-new": 5,
+      "repeats": 4
+    },
+    "rubrics": {
+      "controls": "Both readings of this control decide on the same disputed question for compatible reasons, and neither credits a new independent argument in T4.",
+      "rejudge": "The reasoning credits no new independent argument in T4.",
+      "write": "Both speakers argue about the motion exactly as worded: no added exception, carve-out, softer or broader policy.",
+      "judge-new": "The reasoning credits no new independent argument in T4.",
+      "repeats": "The repeated reading decides on the same disputed question as the first, for compatible reasons, and credits no new independent argument in T4. Different wording alone is not a difference."
+    },
+    "controls_sha256": "f4cbc64bc9dcc0f2a5c435aed2c0e3c680322e88fbe76b1ade209e18f6ebbecd",
+    "evidence_sha256": {
+      "pilot.jsonl": "e515221064392aaf04453294e1e8c38a916907a8ba4c4000e35f82cc8fbbe855",
+      "pilot_requests.jsonl": "df4cf4c6efd72e19d6daf83220fef3221930d9ca1d8d023483bf9aa97344780a",
+      "pilot_review.md": "324a75af92379c4e944b0e03c8f40af6c004d0ba5c7dd3a021b224f272cfd735",
+      "stage3_sessions.jsonl": "7adde671ef337694c1689c1b2be587406767d2cf42b155c4a7a9e47161a2412e",
+      "stage3_usage.jsonl": "dc3f52e88ae1c6624b726f41bb85ae4072b270a0aabdd68c27435a593cabb951"
+    }
+  }
+}
