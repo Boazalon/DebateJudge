@@ -9,3 +9,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
+
+# API session records: account usage and limits (local evidence only)
+data/*sessions.jsonl
+
+# Generated review sheets (derived from the data files)
+data/*_sheet.md
