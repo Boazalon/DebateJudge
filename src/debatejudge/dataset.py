@@ -57,7 +57,10 @@ def save_split(path: Path, examples: list[Example]) -> None:
 
 
 def check_split(examples: list[Example]) -> list[str]:
-    """Broken rules of a paired train split; an empty list means it is valid."""
+    """Broken rules of a split; an empty list means it is valid.
+
+    Train families come in pairs with opposite winners, held-out families have one debate.
+    """
     problems = [f"duplicate id {i}" for i, n in Counter(e.example_id for e in examples).items()
                 if n > 1]
     debates = Counter(json.dumps(e.debate, sort_keys=True) for e in examples)
@@ -82,6 +85,10 @@ def check_split(examples: list[Example]) -> list[str]:
     for example in examples:
         families.setdefault(example.family_id, []).append(example)
     for family_id, pair in families.items():
+        if pair[0].split != "train":
+            if len(pair) != 1:
+                problems.append(f"family {family_id} has {len(pair)} debates, expected 1")
+            continue
         if len(pair) != 2:
             problems.append(f"family {family_id} has {len(pair)} debates, expected 2")
             continue

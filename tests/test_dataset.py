@@ -36,6 +36,13 @@ def test_problems_are_named(tmp_path):
     assert any("winner" in p for p in check_split([wordy]))
 
 
+def test_held_out_splits_need_one_debate_per_family_not_a_pair(tmp_path):
+    single = dataclasses.replace(make(tmp_path), split="test")
+    assert check_split([single]) == []
+    second = dataclasses.replace(make(tmp_path, "B", "B", "b"), split="test")
+    assert any("expected 1" in p for p in check_split([single, second]))
+
+
 def test_accepting_keeps_the_judgement(tmp_path):
     example = make(tmp_path)
     reviewed = apply_review(example, ReviewDecision("accepted"))
