@@ -1,0 +1,80 @@
+{"event": "attempt", "time": "2026-12-25T11:21:38+00:00", "number": 1, "reserved_cost": 0.000543927}
+{"event": "result", "time": "2026-12-25T11:21:44+00:00", "number": 1, "ok": true, "request_id": "gen-1798197698-m9F9CqckPOSMMzFWyCkO", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 8.924e-05, "billed": 8.924e-05, "prompt_tokens": 765, "completion_tokens": 317}
+{"event": "attempt", "time": "2026-12-25T11:21:44+00:00", "number": 2, "reserved_cost": 0.0015305120000000001}
+{"event": "result", "time": "2026-12-25T11:22:14+00:00", "number": 2, "ok": true, "request_id": "gen-1798197704-0eeIRitNmF0vYUoxzsvq", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000489624, "billed": 0.000489624, "prompt_tokens": 1131, "completion_tokens": 3579}
+{"event": "attempt", "time": "2026-12-25T11:22:14+00:00", "number": 3, "reserved_cost": 0.000543636}
+{"event": "result", "time": "2026-12-25T11:22:21+00:00", "number": 3, "ok": true, "request_id": "gen-1798197734-ADIvpy71IonRJm6cn1eb", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.3104e-05, "billed": 9.3104e-05, "prompt_tokens": 766, "completion_tokens": 350}
+{"event": "attempt", "time": "2026-12-25T11:22:21+00:00", "number": 4, "reserved_cost": 0.001540115}
+{"event": "result", "time": "2026-12-25T11:22:29+00:00", "number": 4, "ok": true, "request_id": "gen-1798197741-fD4g2CwMRyGqn4s1kUjf", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000190371, "billed": 0.000190371, "prompt_tokens": 1164, "completion_tokens": 957}
+{"event": "attempt", "time": "2026-12-25T11:22:29+00:00", "number": 5, "reserved_cost": 0.00054674}
+{"event": "result", "time": "2026-12-25T11:22:34+00:00", "number": 5, "ok": true, "request_id": "gen-1798197749-uz4hnDSQAkFvPFcN3wur", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.2552e-05, "billed": 9.2552e-05, "prompt_tokens": 773, "completion_tokens": 341}
+{"event": "attempt", "time": "2026-12-25T11:22:34+00:00", "number": 6, "reserved_cost": 0.001528766}
+{"event": "result", "time": "2026-12-25T11:23:05+00:00", "number": 6, "ok": true, "request_id": "gen-1798197754-7P5ZDlmcJJwOIK27xxIw", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000446821, "billed": 0.000446821, "prompt_tokens": 1159, "completion_tokens": 3190}
+{"event": "attempt", "time": "2026-12-25T11:23:05+00:00", "number": 7, "reserved_cost": 0.000541987}
+{"event": "result", "time": "2026-12-25T11:23:11+00:00", "number": 7, "ok": true, "request_id": "gen-1798197785-h6MIS7uBrxIfbx7fvsnZ", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.0367e-05, "billed": 9.0367e-05, "prompt_tokens": 758, "completion_tokens": 331}
+{"event": "attempt", "time": "2026-12-25T11:23:11+00:00", "number": 8, "reserved_cost": 0.0015341010000000002}
+{"event": "result", "time": "2026-12-25T11:23:46+00:00", "number": 8, "ok": true, "request_id": "gen-1798197791-Z0oJn3zTCnobOTCosoNE", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000478331, "billed": 0.000478331, "prompt_tokens": 1149, "completion_tokens": 3470}
+{"event": "attempt", "time": "2026-12-25T11:23:46+00:00", "number": 9, "reserved_cost": 0.000545576}
+{"event": "result", "time": "2026-12-25T11:23:53+00:00", "number": 9, "ok": true, "request_id": "gen-1798197826-piAsLCeB7wBYfwTdVwJx", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.0666e-05, "billed": 9.0666e-05, "prompt_tokens": 769, "completion_tokens": 327}
+{"event": "attempt", "time": "2026-12-25T11:23:53+00:00", "number": 10, "reserved_cost": 0.001534392}
+{"event": "result", "time": "2026-12-25T11:24:06+00:00", "number": 10, "ok": true, "request_id": "gen-1798197833-NUZoYJ9ijkUQcOzLZ0Zu", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000267559, "billed": 0.000267559, "prompt_tokens": 1141, "completion_tokens": 1642}
+{"event": "attempt", "time": "2026-12-25T11:24:06+00:00", "number": 11, "reserved_cost": 0.000544994}
+{"event": "result", "time": "2026-12-25T11:24:14+00:00", "number": 11, "ok": true, "request_id": "gen-1798197846-muzjEHc6yOPZzCZZjNTB", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.3219e-05, "billed": 9.3219e-05, "prompt_tokens": 766, "completion_tokens": 351}
+{"event": "attempt", "time": "2026-12-25T11:24:14+00:00", "number": 12, "reserved_cost": 0.0015386599999999999}
+{"event": "result", "time": "2026-12-25T11:24:25+00:00", "number": 12, "ok": true, "request_id": "gen-1798197854-rJP3DkoIOXx5dm0eytTU", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.00020838, "billed": 0.00020838, "prompt_tokens": 1165, "completion_tokens": 1113}
+{"event": "attempt", "time": "2026-12-25T11:24:25+00:00", "number": 13, "reserved_cost": 0.000543733}
+{"event": "result", "time": "2026-12-25T11:24:31+00:00", "number": 13, "ok": true, "request_id": "gen-1798197865-4DRSfOyvCBSh9oPivZ5F", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.0482e-05, "billed": 9.0482e-05, "prompt_tokens": 763, "completion_tokens": 329}
+{"event": "attempt", "time": "2026-12-25T11:24:31+00:00", "number": 14, "reserved_cost": 0.0015245950000000001}
+{"event": "result", "time": "2026-12-25T11:24:51+00:00", "number": 14, "ok": true, "request_id": "gen-1798197871-tALl1NdgVpiYGGhnXtAu", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.00035397, "billed": 0.00035397, "prompt_tokens": 1145, "completion_tokens": 2391}
+{"event": "attempt", "time": "2026-12-25T11:24:51+00:00", "number": 15, "reserved_cost": 0.000544509}
+{"event": "result", "time": "2026-12-25T11:24:57+00:00", "number": 15, "ok": true, "request_id": "gen-1798197891-7JfVS2YG1Mjpta1t2a5J", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.0666e-05, "billed": 9.0666e-05, "prompt_tokens": 764, "completion_tokens": 330}
+{"event": "attempt", "time": "2026-12-25T11:24:57+00:00", "number": 16, "reserved_cost": 0.0015375929999999999}
+{"event": "result", "time": "2026-12-25T11:25:27+00:00", "number": 16, "ok": true, "request_id": "gen-1798197897-ZkVL7N5BJYWJLuwBLluO", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000459494, "billed": 0.000459494, "prompt_tokens": 1146, "completion_tokens": 3308}
+{"event": "attempt", "time": "2026-12-25T11:25:27+00:00", "number": 17, "reserved_cost": 0.000541308}
+{"event": "result", "time": "2026-12-25T11:25:33+00:00", "number": 17, "ok": true, "request_id": "gen-1798197927-84s8SE3HsceOi6UPuJU0", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.2667e-05, "billed": 9.2667e-05, "prompt_tokens": 758, "completion_tokens": 351}
+{"event": "attempt", "time": "2026-12-25T11:25:33+00:00", "number": 18, "reserved_cost": 0.0015297359999999999}
+{"event": "result", "time": "2026-12-25T11:26:03+00:00", "number": 18, "ok": true, "request_id": "gen-1798197933-zTVNi01AOWmPPr8qRvnF", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000395876, "billed": 0.000395876, "prompt_tokens": 1164, "completion_tokens": 2744}
+{"event": "attempt", "time": "2026-12-25T11:26:03+00:00", "number": 19, "reserved_cost": 0.00054383}
+{"event": "result", "time": "2026-12-25T11:26:09+00:00", "number": 19, "ok": true, "request_id": "gen-1798197963-Lm4GsLoQrjdy24oDcMEm", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.4967e-05, "billed": 9.4967e-05, "prompt_tokens": 768, "completion_tokens": 365}
+{"event": "attempt", "time": "2026-12-25T11:26:09+00:00", "number": 20, "reserved_cost": 0.001533519}
+{"event": "result", "time": "2026-12-25T11:26:20+00:00", "number": 20, "ok": true, "request_id": "gen-1798197969-TazNbD7ieXdITYMl6EfT", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000213532, "billed": 0.000213532, "prompt_tokens": 1178, "completion_tokens": 1150}
+{"event": "attempt", "time": "2026-12-25T11:26:20+00:00", "number": 21, "reserved_cost": 0.000543054}
+{"event": "result", "time": "2026-12-25T11:26:24+00:00", "number": 21, "ok": true, "request_id": "gen-1798197980-ymxdYsSFpqEkdRRZDKRw", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 8.9171e-05, "billed": 8.9171e-05, "prompt_tokens": 764, "completion_tokens": 317}
+{"event": "attempt", "time": "2026-12-25T11:26:24+00:00", "number": 22, "reserved_cost": 0.0015174169999999999}
+{"event": "result", "time": "2026-12-25T11:26:41+00:00", "number": 22, "ok": true, "request_id": "gen-1798197984-QvrgFrch08s97D3u43nu", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000255185, "billed": 0.000255185, "prompt_tokens": 1130, "completion_tokens": 1541}
+{"event": "attempt", "time": "2026-12-25T11:26:41+00:00", "number": 23, "reserved_cost": 0.000542763}
+{"event": "result", "time": "2026-12-25T11:26:46+00:00", "number": 23, "ok": true, "request_id": "gen-1798198001-ZnKn4RPlxvgNsvy82fMQ", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.3265e-05, "billed": 9.3265e-05, "prompt_tokens": 765, "completion_tokens": 352}
+{"event": "attempt", "time": "2026-12-25T11:26:46+00:00", "number": 24, "reserved_cost": 0.001538272}
+{"event": "result", "time": "2026-12-25T11:26:56+00:00", "number": 24, "ok": true, "request_id": "gen-1798198006-b8AQ71jRSzl9MLdbifRr", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.00020125, "billed": 0.00020125, "prompt_tokens": 1165, "completion_tokens": 1051}
+{"event": "attempt", "time": "2026-12-25T11:26:56+00:00", "number": 25, "reserved_cost": 0.0005443150000000001}
+{"event": "result", "time": "2026-12-25T11:27:01+00:00", "number": 25, "ok": true, "request_id": "gen-1798198016-8J0AiPMAGj8OZnECGxrT", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.3541e-05, "billed": 9.3541e-05, "prompt_tokens": 769, "completion_tokens": 352}
+{"event": "attempt", "time": "2026-12-25T11:27:01+00:00", "number": 26, "reserved_cost": 0.0015328400000000002}
+{"event": "result", "time": "2026-12-25T11:27:18+00:00", "number": 26, "ok": true, "request_id": "gen-1798198021-JKDc6m5z5InHro3om6tX", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000284924, "billed": 0.000284924, "prompt_tokens": 1166, "completion_tokens": 1778}
+{"event": "attempt", "time": "2026-12-25T11:27:18+00:00", "number": 27, "reserved_cost": 0.000539562}
+{"event": "result", "time": "2026-12-25T11:27:24+00:00", "number": 27, "ok": true, "request_id": "gen-1798198038-VWbnK815EkFDAXaeSh1v", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 6.9301e-05, "billed": 6.9301e-05, "prompt_tokens": 754, "completion_tokens": 345}
+{"event": "attempt", "time": "2026-12-25T11:27:24+00:00", "number": 28, "reserved_cost": 0.001533519}
+{"event": "result", "time": "2026-12-25T11:27:38+00:00", "number": 28, "ok": true, "request_id": "gen-1798198044-Kzqjo8SyWzzUVRlUGd11", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000234186, "billed": 0.000234186, "prompt_tokens": 1159, "completion_tokens": 1341}
+{"event": "attempt", "time": "2026-12-25T11:27:38+00:00", "number": 29, "reserved_cost": 0.000545382}
+{"event": "result", "time": "2026-12-25T11:27:44+00:00", "number": 29, "ok": true, "request_id": "gen-1798198059-fL2g10IaWpkrzcwg5c2B", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 6.9991e-05, "billed": 6.9991e-05, "prompt_tokens": 769, "completion_tokens": 342}
+{"event": "attempt", "time": "2026-12-25T11:27:44+00:00", "number": 30, "reserved_cost": 0.001531288}
+{"event": "result", "time": "2026-12-25T11:28:42+00:00", "number": 30, "ok": true, "request_id": "gen-1798198065-apPPgDjbWhttT1NklMFG", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000702834, "billed": 0.000702834, "prompt_tokens": 1156, "completion_tokens": 5418}
+{"event": "attempt", "time": "2026-12-25T11:28:42+00:00", "number": 31, "reserved_cost": 0.0005447999999999999}
+{"event": "result", "time": "2026-12-25T11:28:48+00:00", "number": 31, "ok": true, "request_id": "gen-1798198123-czIduI3K2HvhY7IA4pW4", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.1379e-05, "billed": 9.1379e-05, "prompt_tokens": 766, "completion_tokens": 335}
+{"event": "attempt", "time": "2026-12-25T11:28:48+00:00", "number": 32, "reserved_cost": 0.0015339070000000002}
+{"event": "result", "time": "2026-12-25T11:29:01+00:00", "number": 32, "ok": true, "request_id": "gen-1798198128-8Ez5l3J009IPd1q7cR2X", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000242121, "billed": 0.000242121, "prompt_tokens": 1149, "completion_tokens": 1416}
+{"event": "attempt", "time": "2026-12-25T11:29:01+00:00", "number": 33, "reserved_cost": 0.000542666}
+{"event": "result", "time": "2026-12-25T11:29:05+00:00", "number": 33, "ok": true, "request_id": "gen-1798198141-S3Z3KCgzsiYU91IUPTaN", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 6.8243e-05, "billed": 6.8243e-05, "prompt_tokens": 762, "completion_tokens": 331}
+{"event": "attempt", "time": "2026-12-25T11:29:05+00:00", "number": 34, "reserved_cost": 0.0015209090000000002}
+{"event": "result", "time": "2026-12-25T11:29:46+00:00", "number": 34, "ok": true, "request_id": "gen-1798198146-EYO9kFNVb0LOAAgl7WV4", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000478239, "billed": 0.000478239, "prompt_tokens": 1146, "completion_tokens": 3471}
+{"event": "attempt", "time": "2026-12-25T11:29:46+00:00", "number": 35, "reserved_cost": 0.000543442}
+{"event": "result", "time": "2026-12-25T11:29:53+00:00", "number": 35, "ok": true, "request_id": "gen-1798198186-Cki9CRqHH7wXBRamjg9p", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 6.7047e-05, "billed": 6.7047e-05, "prompt_tokens": 763, "completion_tokens": 320}
+{"event": "attempt", "time": "2026-12-25T11:29:53+00:00", "number": 36, "reserved_cost": 0.0015212000000000001}
+{"event": "result", "time": "2026-12-25T11:30:02+00:00", "number": 36, "ok": true, "request_id": "gen-1798198193-eS66ED6zvU8sUaiG7VyI", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.00019366, "billed": 0.00019366, "prompt_tokens": 1135, "completion_tokens": 1003}
+{"event": "attempt", "time": "2026-12-25T11:30:02+00:00", "number": 37, "reserved_cost": 0.0005429569999999999}
+{"event": "result", "time": "2026-12-25T11:30:09+00:00", "number": 37, "ok": true, "request_id": "gen-1798198202-SsyxJoiuWjmiWA3zQ6sE", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 8.9631e-05, "billed": 8.9631e-05, "prompt_tokens": 759, "completion_tokens": 324}
+{"event": "attempt", "time": "2026-12-25T11:30:09+00:00", "number": 38, "reserved_cost": 0.001528281}
+{"event": "result", "time": "2026-12-25T11:30:20+00:00", "number": 38, "ok": true, "request_id": "gen-1798198209-WqkPakMf5Asqb6uZPPqN", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000228827, "billed": 0.000228827, "prompt_tokens": 1138, "completion_tokens": 1307}
+{"event": "attempt", "time": "2026-12-25T11:30:20+00:00", "number": 39, "reserved_cost": 0.0005454790000000001}
+{"event": "result", "time": "2026-12-25T11:30:27+00:00", "number": 39, "ok": true, "request_id": "gen-1798198220-SqwzRdsQSZGiuUYmzpoV", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 9.2506e-05, "billed": 9.2506e-05, "prompt_tokens": 769, "completion_tokens": 343}
+{"event": "attempt", "time": "2026-12-25T11:30:27+00:00", "number": 40, "reserved_cost": 0.001535944}
+{"event": "result", "time": "2026-12-25T11:30:46+00:00", "number": 40, "ok": true, "request_id": "gen-1798198227-rQNe8quWe3qaoOqeilEH", "model": "google/gemma-4-31b-it", "provider": "PrimeIntellect", "cost": 0.000281543, "billed": 0.000281543, "prompt_tokens": 1157, "completion_tokens": 1754}
