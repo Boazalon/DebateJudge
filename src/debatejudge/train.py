@@ -36,6 +36,7 @@ from debatejudge.train_checks import (
     check_probe,
     check_steps,
     hash_files,
+    largest_diff,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -226,8 +227,8 @@ def _probe(model, rows: list[list[int]]) -> list:
             os.environ["UNSLOTH_RETURN_LOGITS"] = previous
 
 
-def _largest_diff(first: list, second: list) -> float:
-    return max((a - b).abs().max().item() for a, b in zip(first, second, strict=True))
+def _logit_diff(first: list, second: list) -> float:
+    return largest_diff([(a - b).abs().max().item() for a, b in zip(first, second, strict=True)])
 
 
 def _collate(rows: list[dict]) -> dict:
@@ -430,9 +431,9 @@ def verify_adapter(out: Path) -> dict:
     model = PeftModel.from_pretrained(model, adapter)
     problems += _load_problems(model, adapter)
     trained = torch.load(out / "probe.pt", weights_only=True)
-    reload_diff = _largest_diff(trained["logits"], _probe(model, trained["rows"]))
+    reload_diff = _logit_diff(trained["logits"], _probe(model, trained["rows"]))
     with model.disable_adapter():
-        base_diff = _largest_diff(trained["logits"], _probe(model, trained["rows"]))
+        base_diff = _logit_diff(trained["logits"], _probe(model, trained["rows"]))
     problems += check_probe(reload_diff, base_diff)
     return {"problems": problems, "reload_diff": reload_diff, "base_diff": base_diff,
             "environment": _environment(), "process": os.getpid()}

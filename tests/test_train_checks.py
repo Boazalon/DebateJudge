@@ -12,6 +12,7 @@ from debatejudge.train_checks import (
     check_probe,
     check_steps,
     hash_files,
+    largest_diff,
 )
 
 ANSWER = '{"winner": "A"}'
@@ -191,3 +192,21 @@ def test_reloaded_logits_must_match_and_differ_from_the_base():
     assert any("disabled" in e for e in check_probe(reload_diff=0.02, base_diff=0.05))
     assert len(check_probe(reload_diff=math.nan, base_diff=math.nan)) == 2
 
+
+@pytest.mark.parametrize("value", [math.nan, math.inf, -math.inf])
+def test_a_probe_difference_that_is_not_finite_always_fails(value):
+    assert check_probe(reload_diff=value, base_diff=5.0)
+    assert check_probe(reload_diff=0.02, base_diff=value)
+
+
+@pytest.mark.parametrize("value", [math.nan, math.inf])
+@pytest.mark.parametrize("position", [0, 1, 2])
+def test_one_bad_probe_row_is_never_hidden_by_the_others(value, position):
+    diffs = [0.01, 0.02]
+    diffs.insert(position, value)
+    assert not math.isfinite(largest_diff(diffs))
+
+
+def test_the_largest_finite_difference_is_returned():
+    assert largest_diff([0.01, 0.03, 0.02]) == 0.03
+    assert math.isnan(largest_diff([]))  # nothing was compared, so nothing was proven

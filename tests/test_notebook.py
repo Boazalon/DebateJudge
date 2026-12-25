@@ -1,6 +1,7 @@
 import ast
 import json
 import re
+import subprocess
 
 import pytest
 
@@ -43,3 +44,23 @@ def test_every_notebook_dependency_is_pinned(cells):
 
 def test_the_notebook_needs_no_secret(cells):
     assert not re.search(r"token|api_key|userdata", "\n".join(code(cells)), re.IGNORECASE)
+
+
+def test_running_the_notebook_again_uses_the_latest_code(cells, tmp_path):
+    def sh(command, log=None):
+        subprocess.run(command, shell=True, check=True, capture_output=True)
+
+    def publish(text):
+        (origin / "code.py").write_text(text, encoding="utf-8")
+        sh(f"git -C {origin} add . && git -C {origin} -c user.name=t -c user.email=t@t "
+           f"-c commit.gpgsign=false commit -qm {text}")
+
+    origin, repo = tmp_path / "origin", tmp_path / "repo"
+    sh(f"git init -q -b main {origin}")
+    [source] = [c for c in code(cells) if "git clone" in c]
+    source = re.sub(r"https://\S+\.git", f"file://{origin}", source)
+    for text in ("old", "new"):
+        publish(text)
+        exec(source, {"REPO": repo, "sh": sh})
+        assert (repo / "code.py").read_text(encoding="utf-8") == text
+        (repo / "code.py").write_text("edited in the session", encoding="utf-8")

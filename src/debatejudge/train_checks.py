@@ -104,11 +104,17 @@ def check_adapter_files(path: Path, recorded: dict[str, str], base: str,
     return problems
 
 
+def largest_diff(diffs: list[float]) -> float:
+    """The largest difference, or NaN if any is not finite: `max` alone can hide a NaN."""
+    return max(diffs) if diffs and all(map(math.isfinite, diffs)) else math.nan
+
+
 def check_probe(reload_diff: float, base_diff: float) -> list[str]:
     """Largest logit differences of the reloaded adapter to the trained model and to the base."""
     problems = []
-    if not reload_diff <= MAX_RELOAD_DIFF:  # written so that NaN fails
+    if not (_finite(reload_diff) and reload_diff <= MAX_RELOAD_DIFF):
         problems.append(f"reloaded logits differ from the trained model by {reload_diff:.4g}")
-    if not base_diff >= MIN_BASE_DIFF:
-        problems.append(f"logits with the adapter disabled differ by only {base_diff:.4g}")
+    if not (_finite(base_diff) and base_diff >= MIN_BASE_DIFF):
+        problems.append("logits with the adapter disabled must differ by a finite "
+                        f"{MIN_BASE_DIFF:g} or more, got {base_diff:.4g}")
     return problems
