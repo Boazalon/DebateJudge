@@ -11,9 +11,12 @@ CLASH_MAX_WORDS = 25
 REASONING_MAX_WORDS = 90
 REASONING_SENTENCES = (2, 4)
 OUTPUT_KEYS = ("decisive_clash", "reasoning", "winner")
+GROUPED_CITATION_ERROR = "citations must be written separately, like [T1] [T3]"
 
 _LATIN = re.compile(r"[A-Za-z]")
 _CITATION = re.compile(r"\s*\[T(\d+)\]")
+# "[T1, T3]" and the like. Ranges such as [T1-T3] are ambiguous and stay as they are.
+_GROUPED = re.compile(r"\[T\d+(?:\s*(?:,\s*and\b|,|;|&|\band\b)\s*T?\d+)+\]")
 # A sentence ends at .!? only when a capital or digit follows, so "9:00 a.m. start" stays whole.
 _SENTENCE_END = re.compile(r"""[.!?]["')\]]*\s+(?=["'(]?[A-Z0-9])""")
 
@@ -112,13 +115,20 @@ def _find_objects(text: str) -> list[tuple[_Object, str]]:
     return found
 
 
+def normalize_citations(text: str) -> str:
+    """Grouped citations written out one by one: "[T1, T3]" becomes "[T1] [T3]"."""
+    return _GROUPED.sub(lambda m: " ".join(f"[T{n}]" for n in re.findall(r"\d+", m[0])), text)
+
+
 def _count_sentences(text: str) -> int:
     return len(_SENTENCE_END.split(_CITATION.sub("", text).strip()))
 
 
 def _rule_errors(value: Judgement) -> list[str]:
     errors = []
-    clash, reasoning = value.decisive_clash, value.reasoning
+    clash, reasoning = value.decisive_clash, normalize_citations(value.reasoning)
+    if reasoning != value.reasoning:  # a format error; the content rules see the expansion
+        errors.append(GROUPED_CITATION_ERROR)
 
     if not clash.startswith("Whether "):
         errors.append('decisive_clash must start with "Whether"')
