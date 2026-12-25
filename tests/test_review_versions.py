@@ -1,12 +1,13 @@
 """A verdict and a judgement belong to one version of a debate, and history is kept."""
 
+import dataclasses
 import json
 
 import pytest
 from pilot_fakes import turn
 from test_dataset import FIRST, SECOND, prepared, reviewed, run
 
-from debatejudge.dataset import content_version, load_split
+from debatejudge.dataset import content_version, load_split, save_split
 from debatejudge.review import Files
 
 
@@ -123,3 +124,14 @@ def test_check_reports_examples_that_are_not_approved(tmp_path, capsys):
     capsys.readouterr()
     assert run(path, "check") == 1
     assert f"{SECOND} is not approved (pending)" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("split", ["validation", "test"])
+def test_held_out_labels_refuse_ai_assistance(tmp_path, split):
+    path = prepared(tmp_path)
+    save_split(path, [dataclasses.replace(e, split=split) for e in load_split(path)])
+    assert verdict(path, SECOND) == 1  # not stated is not the same as none
+    assert run(path, "--ai", "ChatGPT", "verdict", SECOND, "--winner", "B", "--reason", "r") == 1
+    assert run(path, "--ai", "none", "verdict", SECOND, "--winner", "B", "--reason", "r") == 0
+    assert run(path, "accept", SECOND) == 1
+    assert run(path, "--ai", "none", "accept", SECOND) == 0

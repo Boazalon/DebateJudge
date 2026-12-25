@@ -29,6 +29,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = ROOT / "data" / "pilot.jsonl"
 
 NOT_STATED = "not stated"
+# Their labels are the reference of the final comparison: the reviewer's alone.
+HELD_OUT = ("validation", "test")
 
 log = logging.getLogger(__name__)
 
@@ -40,6 +42,12 @@ def _now() -> str:
 def _append(path: Path, entry: dict) -> None:
     with path.open("a", encoding="utf-8") as file:
         file.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def _require_independence(example, ai: str) -> None:
+    split = getattr(example, "split", "train")  # experiment items have no split
+    if split in HELD_OUT and ai.strip().lower() != "none":
+        raise ValueError(f"{split} labels must be made without AI help: pass --ai none")
 
 
 @dataclass(frozen=True)
@@ -132,6 +140,7 @@ class Files:
             raise ValueError(f"{blind_id(example.example_id)} already has a verdict")
         if winner not in ("A", "B") or not reason.strip():
             raise ValueError("a verdict needs a winner (A or B) and a reason")
+        _require_independence(example, ai)
         _append(self.verdicts, {
             "example_id": example.example_id, "blind_id": blind_id(example.example_id),
             "winner": winner, "reason": reason.strip(), "decisive_clash": clash.strip(),
@@ -146,6 +155,7 @@ class Files:
         if decision.status == "accepted" and example.review_status == "pending" \
                 and self.edited(example):
             raise ValueError("the stored judgement is of the earlier text; write a correction")
+        _require_independence(example, ai)
         reviewed = apply_review(example, decision)
         _append(self.decisions, {
             "example_id": example.example_id, "action": decision.status,
