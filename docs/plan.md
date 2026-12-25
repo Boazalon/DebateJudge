@@ -1,6 +1,6 @@
 # DebateJudge: implementation plan
 
-Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 is complete: all 12 pilot examples are reviewed ([pilot_review_status.md](pilot_review_status.md)). Stage 4 is complete: the T4 run of 2026-12-25 met every criterion ([t4_check_results.md](t4_check_results.md)). Later stages are not approved. The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
+Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 is complete: all 12 pilot examples are reviewed ([pilot_review_status.md](pilot_review_status.md)). Stage 4 is complete: the T4 run of 2026-12-25 met every criterion ([t4_check_results.md](t4_check_results.md)). Stage 5 was approved on 2026-12-25 up to its first batch of 20 debates, which is generated and awaits review ([dataset_status.md](dataset_status.md)). The rest of stage 5 and later stages are not approved. The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
 
 **Goal:** a Python CLI that judges short debates with `Qwen/Qwen3.5-2B`, with and without a trained LoRA adapter, plus an honest comparison of the two.
 
@@ -129,15 +129,42 @@ Uses only the 12 pilot examples and the draft prompt: rank 16, alpha 16, learnin
 
 ### Stage 5: full dataset
 
-**Files:** `data/{train,val,test}.jsonl`, `data/generation_config.json`
+**Files:** `src/debatejudge/batch.py`, `tests/test_batch.py`, `data/{train,val,test}.jsonl`, `data/generation_config.json`
 
-**Acceptance**
-- 150 / 20 / 30; train pairs have opposite winners; validation 10/10, test 15/15.
+**Initial target:** 100 train (50 families), 20 validation, 30 test, all new. The 50 train families, the validation and test families and a hash of the planned winners are frozen in `data/generation_config.json`; the runner refuses to run if anything there changes.
+
+**First batch (approved 2026-12-25):** 20 train debates, one family of each category, at most $0.06 and 60 request attempts, retries included (`data/batch1_usage.jsonl`). No further generation is approved.
+
+**Commands**
+- `uv run python -m debatejudge.batch freeze` once, then `run` (paid), then `check`
+- `uv run python -m debatejudge.review --file data/train.jsonl blind`, then `walk`
+- `uv run python -m debatejudge.batch report` after all 20 verdicts
+
+**Criteria of the first batch, fixed before it was generated.** All must hold before more is approved.
+
+| When | Criterion |
+|---|---|
+| before review | 20 of 20 generated, within both caps |
+| before review | at least 16 of 20 writer replies pass the automatic checks at once |
+| before review | no structure problem; no three-word turn opening more than 4 times in 80 turns |
+| before review | no similar motions across splits beyond the two pairs already judged different |
+| after review | own verdict equals the planned winner in at least 16 of 20 |
+| after review | opposite verdicts in at least 8 of 10 families |
+| after review | at most 2 of 20 debates edited or rejected |
+| after review | the longer side, and the longer closing turn (T3 or T4), win 30% to 70% of the time |
+
+Agreement of the teacher judge with the verdicts is reported, not required. The 30-70% range is wide because the batch is small; the full set must reach 40-60%.
+
+These are not the previous plan's criteria, which also required the judge to match the verdicts, no change of motion scope and no credit for a new T4 argument. Both sets are reported in [batch1_evaluation.md](batch1_evaluation.md). For that, `blind` asks whether a speaker changed the motion and `walk` asks about T4 credit.
+
+**Acceptance of the whole stage**
+- 100 / 20 / 30; train pairs have opposite winners; validation 10/10, test 15/15.
 - Every expected output is `accepted` or `corrected` by you; acceptable alternative clashes listed for validation and test.
+- Validation and test verdicts and decisions are yours alone, without AI help.
 - Shortcut checks 40% to 60%; leak scan reviewed.
 - Test SHA-256 recorded; model, provider, prompts and settings saved.
 
-Pilot examples stay only if the generation prompts did not change.
+Pilot examples are not part of these counts.
 
 ### Stage 6: inference, CLI, baseline
 

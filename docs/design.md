@@ -16,8 +16,8 @@ Non-goals: checking claims against the outside world, judging delivery or style,
 | Output | `winner` (A or B), `decisive_clash`, `reasoning` |
 | Judging criteria | argument quality, rebuttal, comparative weighing |
 | Evaluation | winner accuracy, decisive clash correctness, grounded reasoning |
-| Data | 150 train, 20 validation, 30 test |
-| Train structure | 75 motion families, two debates each, opposite winners |
+| Data | 100 train, 20 validation, 30 test, all new (initial target, 2026-12-25; before that 150 train) |
+| Train structure | 50 motion families (5 per category, none from the pilot), two debates each, opposite winners |
 | Teacher / student | Gemma 4 31B / Qwen3.5-2B |
 | Teacher access | free variant for the pilot; paid usage needs separate approval |
 | Training | LoRA with Unsloth on free Google Colab |
@@ -153,25 +153,25 @@ A bare assertion is not an argument: it earns nothing even when unanswered. Both
 5. **Blind judge.** A separate call sees only the standard and the debate, and returns the output of section 5.
 6. **Automatic checks:** schema, word limits, citations, duplicates. A response that fails is retried at most twice.
 7. **Disagreement.** When the judge's winner differs from the blueprint, the example is **not** discarded automatically, in any split. The human reads the debate and decides from its content: keep the intended winner and rewrite the reasoning, take the judge's answer, fix the debate, or reject it.
-8. **Human review of every expected output** in every split: winner, decisive clash, and the reasoning claim by claim against the cited turns. For validation and test the reviewer chooses the winner before seeing the label. Each example ends as `accepted`, `corrected` or `rejected`, the last two with a note. A verdict and a judgement belong to one version of a debate: after its turns are edited the example is `pending` until a new verdict and a new judgement. Verdicts and decisions are kept as append-only history, with any AI assistance.
-9. **Balance.** Each train family keeps one debate won by each side. If review leaves both with the same winner, one debate is fixed and judged and reviewed again, or regenerated. Validation and test quotas are filled in generation order, so no example is dropped for being hard.
-10. **Shortcut checks** after review: across all 200, "more words wins" and "longer T4 wins" must each predict the winner 40% to 60% of the time.
+8. **Human review of every expected output** in every split: winner, decisive clash, and the reasoning claim by claim against the cited turns. For validation and test the reviewer chooses the winner before seeing the label. Each example ends as `accepted`, `corrected` or `rejected`, the last two with a note. A verdict and a judgement belong to one version of a debate: after its turns are edited the example is `pending` until a new verdict and a new judgement. Verdicts and decisions are kept as append-only history, with any AI assistance. A verdict also records whether a speaker narrowed or widened the motion, and a decision whether the judge credited a new T4 argument.
+9. **Balance.** Each train family keeps one debate won by each side. A winner is never changed to reach the balance: if review leaves both with the same winner, one debate is fixed and judged and reviewed again, or regenerated. Validation and test quotas are filled in generation order, so no example is dropped for being hard.
+10. **Shortcut checks** after review: across all 150, "more words wins" and "longer T4 wins" must each predict the winner 40% to 60% of the time.
 11. **Freeze** the test file and record its SHA-256 before training.
 
 **Composition**
 
 | Split | Motion families | Debates per family | Winner A / B |
 |---|---|---|---|
-| Train | 75 | 2, one won by each side | 75 / 75 |
+| Train | 50 | 2, one won by each side | 50 / 50 |
 | Validation | 20 | 1 | 10 / 10 |
 | Test | 30 | 1 | 15 / 15 |
 
-The paired train debates stop the model from tying a topic to a winner.
+The paired train debates stop the model from tying a topic to a winner. The other 25 train families of the bank are held back as replacements. Validation and test winners are decided by the owner alone, without AI help; the review tool refuses anything else.
 
 ### Teacher access
 
 - **Pilot:** `google/gemma-4-31b-it:free`, through the course key, at no cost. No schema enforcement, so our validator checks every response.
-- **Full dataset:** about 400 requests before retries. At 50 per day that takes more than a week. The paid endpoint (estimated under $1) needs **separate approval**, and the client refuses a paid model unless that approval is switched on in its configuration. If paid: one pinned provider with structured outputs and `seed`, no fallbacks.
+- **Full dataset:** about 300 requests before retries. At 50 per day that takes about a week. The paid endpoint (estimated under $1) needs **separate approval**, and the client refuses a paid model unless that approval is switched on in its configuration. If paid: one pinned provider with structured outputs and `seed`, no fallbacks.
 - **Stage 2 exception (approved 2026-12-24):** motion generation uses the paid `google/gemma-4-31b-it` on the pinned endpoint `primeintellect/fp8`, at most $0.10 and 16 request attempts including retries. The worst-case cost is reserved before each request. Later stages need their own approval.
 - **Stage 3 exception (approved 2026-12-24):** the pilot uses the same paid endpoint, at most $0.10 and 32 request attempts including retries, instead of the free pilot above.
 - Reasoning is set explicitly: off for writing, on for judging.
@@ -232,7 +232,7 @@ If the feasibility run fails, first find the cause in its report. If it cannot b
 | fp16 training on T4 fails for 2B | Early feasibility run in Unsloth's float32 mode, then ask |
 | No free GPU when needed | Start early, checkpoint to Drive |
 | Free teacher limit too slow for 200 debates | Decide on paid usage after the pilot |
-| Reviewing 200 expected outputs takes many hours | Review in batches as data is generated |
+| Reviewing 150 expected outputs takes many hours | Review in batches as data is generated |
 | Teacher writes and judges, so its biases repeat | Blind human labelling of validation and test, full review |
 | 30 test examples give wide uncertainty | Report counts and paired changes, claim no more than they show |
 | All data is synthetic from one teacher | State that results measure new motions from the same generator, not human debates |
