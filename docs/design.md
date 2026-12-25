@@ -93,6 +93,7 @@ Exactly these three keys, in this order, JSON only. The key order puts the analy
 Approved parsing rules:
 - An output that breaks a rule (length, citations, key set or order, text around the JSON) keeps its extracted judgement and is marked not strictly valid. Only an output with no single unambiguous answer has no value.
 - Citations such as `[T1]` do not count toward the 90-word limit.
+- Grouped citations (`[T1, T3]`) are a format error: the output is not strictly valid. Content rules read them as `[T1] [T3]`. The raw reply is kept; a training target stores the expanded form. Ranges (`[T1-T3]`) are not expanded.
 
 ## 6. Judging standard
 
@@ -104,7 +105,9 @@ Used in the teacher prompt, the judge prompt and human review.
 
 Procedure: find the disputed question the result turns on, decide who won it on argument quality and rebuttal, apply the weighing, name the winner.
 
-Last-word rule: B speaks last, so an argument first raised in T4 gets no credit, because A cannot answer it. Answers to earlier points in T4 count.
+Last-word rule: B speaks last. T4 may answer anything said in T1 or T3, including with a new reason against that claim. A new independent argument in T4 gets no credit, because A cannot answer it: a new harm or benefit that answers nothing A said and was not already in T2. To test a point in T4, remove the A claim it replies to. If it still stands as a separate reason to reject the motion, it is a new argument, even when it is phrased as a reply.
+
+A bare assertion is not an argument: it earns nothing even when unanswered. Both speakers are judged on the motion exactly as worded; adding exceptions or a softer policy does not defend it.
 
 ## 7. Evaluation
 
@@ -145,7 +148,7 @@ Last-word rule: B speaks last, so an argument first raised in T4 gets no credit,
 5. **Blind judge.** A separate call sees only the standard and the debate, and returns the output of section 5.
 6. **Automatic checks:** schema, word limits, citations, duplicates. A response that fails is retried at most twice.
 7. **Disagreement.** When the judge's winner differs from the blueprint, the example is **not** discarded automatically, in any split. The human reads the debate and decides from its content: keep the intended winner and rewrite the reasoning, take the judge's answer, fix the debate, or reject it.
-8. **Human review of every expected output** in every split: winner, decisive clash, and the reasoning claim by claim against the cited turns. For validation and test the reviewer chooses the winner before seeing the label. Each example ends as `accepted`, `corrected` or `rejected`, the last two with a note.
+8. **Human review of every expected output** in every split: winner, decisive clash, and the reasoning claim by claim against the cited turns. For validation and test the reviewer chooses the winner before seeing the label. Each example ends as `accepted`, `corrected` or `rejected`, the last two with a note. A verdict and a judgement belong to one version of a debate: after its turns are edited the example is `pending` until a new verdict and a new judgement. Verdicts and decisions are kept as append-only history, with any AI assistance.
 9. **Balance.** Each train family keeps one debate won by each side. If review leaves both with the same winner, one debate is fixed and judged and reviewed again, or regenerated. Validation and test quotas are filled in generation order, so no example is dropped for being hard.
 10. **Shortcut checks** after review: across all 200, "more words wins" and "longer T4 wins" must each predict the winner 40% to 60% of the time.
 11. **Freeze** the test file and record its SHA-256 before training.
@@ -165,6 +168,7 @@ The paired train debates stop the model from tying a topic to a winner.
 - **Pilot:** `google/gemma-4-31b-it:free`, through the course key, at no cost. No schema enforcement, so our validator checks every response.
 - **Full dataset:** about 400 requests before retries. At 50 per day that takes more than a week. The paid endpoint (estimated under $1) needs **separate approval**, and the client refuses a paid model unless that approval is switched on in its configuration. If paid: one pinned provider with structured outputs and `seed`, no fallbacks.
 - **Stage 2 exception (approved 2026-12-24):** motion generation uses the paid `google/gemma-4-31b-it` on the pinned endpoint `primeintellect/fp8`, at most $0.10 and 16 request attempts including retries. The worst-case cost is reserved before each request. Later stages need their own approval.
+- **Stage 3 exception (approved 2026-12-24):** the pilot uses the same paid endpoint, at most $0.10 and 32 request attempts including retries, instead of the free pilot above.
 - Reasoning is set explicitly: off for writing, on for judging.
 - Record the key balance and limits before and after each generation session.
 

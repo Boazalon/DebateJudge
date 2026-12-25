@@ -1,6 +1,6 @@
 # DebateJudge: implementation plan
 
-Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 has not started. Spec: [design.md](design.md). Read both.
+Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 pilot generated on 2026-12-24; Stage 3 is complete: all 12 examples are reviewed; commits are pending ([pilot_review_status.md](pilot_review_status.md)). The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
 
 **Goal:** a Python CLI that judges short debates with `Qwen/Qwen3.5-2B`, with and without a trained LoRA adapter, plus an honest comparison of the two.
 
@@ -11,7 +11,8 @@ Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the
 ## Global rules
 
 - Boaz Alon is the sole Git author. No AI co-author lines.
-- Commit and push only with approval, at the end of each stage.
+- Small commits, one independent functional unit each, with the relevant tests run first. Conventional Commits in English, describing the technical change only.
+- Commit and push only with approval. Existing history is not rewritten.
 - One change at a time: write the test, see it fail, implement, see it pass.
 - Unit tests use fake model and API responses. No network, no GPU.
 - Keys live in `.env`, never in Git, logs or notebooks. You add the key to the file yourself.
@@ -81,7 +82,17 @@ Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the
 - A run stopped by a rate limit resumes without duplicating or losing examples (test).
 - Pilot: 12 debates from 6 train families, all passing automatic checks.
 - You reviewed all 12 expected outputs, including reasoning; each family has opposite winners.
-- Zero paid calls; request count and balance recorded.
+- Request count and balance recorded. The original "zero paid calls" rule was replaced by the stage 3 approval below.
+
+**Approval (2026-12-24):** paid `google/gemma-4-31b-it` on `primeintellect/fp8`, at most $0.10 and 32 request attempts including retries, with its own ledger (`data/stage3_usage.jsonl`).
+
+**Commands**
+- `uv run python -m debatejudge.generate estimate` (no network) / `run [--limit N]` (paid, resumes from `data/pilot_requests.jsonl`)
+- `uv run python -m debatejudge.review blind` (own verdict, everything else hidden), then `walk` (accept, correct or reject); also `list` / `show ID` / `check` / `sheet`
+
+**Review files:** the generated `data/pilot.jsonl` is never edited. Own verdicts go to `data/pilot_verdicts.jsonl`, decisions to `data/pilot_reviewed.jsonl`.
+
+**Correction after management review (2026-12-24):** new writer and judge prompts, grouped-citation handling and blind review. Not yet verified with the model; the full pilot is not regenerated before a small approved experiment.
 
 *If the free endpoint refuses requests because of an account data-policy setting (not verified), changing it is your decision.*
 
@@ -164,3 +175,25 @@ Pilot examples stay only if the generation prompts did not change.
 - ZIP contents have no `.env`, `.git`, base weights or caches; a Drive link if the adapter is too large.
 - Launch and test commands are in the program help; "What was not done" is written.
 - You record the video in your own voice.
+
+### Follow-up experiment (approved 2026-12-25)
+
+Limit: $0.07 additional and 32 request attempts, retries included, with its own ledger
+(`data/exp1_usage.jsonl`). Inputs, controlled T4 examples (`data/exp1_controls.jsonl`) and
+criteria are frozen in `data/exp1_manifest.json`; the runner refuses to run if any changes.
+No request is sent before the owner's blind verdicts on the six existing debates are recorded,
+and the new debates are judged only after verdicts on them.
+
+| Stage | Calls | Critical criterion |
+|---|---|---|
+| controls | 4 | 4/4 expected winners; consistent reasoning, no credit for new T4 arguments |
+| rejudge | 6 | judge matches the owner in at least 5/6; no T4 credit |
+| write | 6 | owner's verdict matches the plan in at least 5/6; no scope change |
+| judge-new | 6 | judge matches the owner in at least 5/6; no T4 credit |
+| repeats | 4 | same winner 4/4; semantically consistent reasoning |
+
+    uv run python -m debatejudge.experiment verdicts
+    uv run python -m debatejudge.experiment run controls
+    uv run python -m debatejudge.experiment show controls
+    uv run python -m debatejudge.experiment assess controls <id> pass --note "..." --by <name>
+    uv run python -m debatejudge.experiment status
