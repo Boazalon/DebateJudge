@@ -118,6 +118,24 @@ def compare(paths: batch.Paths) -> dict:
     }
 
 
+def _rate(matched: int, total: int) -> str:
+    return f"{matched}/{total} ({matched / total:.0%})" if total else "0/0 (-)"
+
+
+def format_report(result: dict) -> str:
+    """Agreement with the verdicts, overall and for each winner the reviewer chose."""
+    overall = (result["old"], result["new"], result["judged"])
+    lines = [result["kind"], f"judged {result['judged']}, missing {result['missing']}", "",
+             f"{'':20}{'old judge':>14}{'new judge':>14}"]
+    for name, (old, new, total) in (("all", overall), ("verdict A", result["by_verdict"]["A"]),
+                                    ("verdict B", result["by_verdict"]["B"])):
+        lines.append(f"{name:20}{_rate(old, total):>14}{_rate(new, total):>14}")
+    lines += ["", f"always answering B  {_rate(result['always_b'], result['judged'])}",
+              f"fixed: {', '.join(result['fixed']) or 'none'}",
+              f"broken: {', '.join(result['broken']) or 'none'}"]
+    return "\n".join(lines)
+
+
 def _run_command(paths: batch.Paths) -> int:
     estimate = estimate_cost(paths)
     print(f"worst case without retries: ${estimate:.6f}, cap ${MAX_COST}")
@@ -149,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if arguments.command == "run":
             return _run_command(paths)
-        print(json.dumps(compare(paths), indent=2))
+        print(format_report(compare(paths)))
         return 0
     except (TeacherError, ValueError, OSError) as failure:
         logger.error("%s: %s", type(failure).__name__, failure)

@@ -470,6 +470,18 @@ def mix_baseline(reference: Paths, blueprints: list[DatasetBlueprint]) -> float:
     return sum(rates[b.flaw][0] / rates[b.flaw][1] for b in blueprints)
 
 
+def side_rates(paths: Paths) -> dict[str, tuple[int, int]]:
+    """Verdicts equal to the planned winner: overall, and by the side that was planned."""
+    examples = load_split(paths.train)
+    verdicts = _all_verdicts(Files(paths.train), examples)
+    rates = {}
+    for name, sides in (("all", "AB"), ("planned A", "A"), ("planned B", "B")):
+        chosen = [e for e in examples if e.blueprint["intended_winner"] in sides]
+        rates[name] = (sum(verdicts[e.example_id]["winner"] == e.blueprint["intended_winner"]
+                           for e in chosen), len(chosen))
+    return rates
+
+
 def select_train(data: Path) -> list[tuple[str, str, str]]:
     """Which reviewed debates enter the train set, one per winner and family. Reads only."""
     approved, rows = {}, {}
@@ -556,6 +568,12 @@ def _report_groups(paths: Paths) -> dict[str, dict[str, Result]]:
 
 
 def _print_mix(rows: list[dict], paths: Paths) -> None:
+    print("\nMatches by planned winner (this batch, batch 1)")
+    earlier = side_rates(Paths(paths.data, 1))
+    for name, (matched, total) in side_rates(paths).items():
+        before = earlier[name]
+        print(f"  {name}: {matched}/{total} ({matched / total:.0%}), "
+              f"{before[0]}/{before[1]} ({before[0] / before[1]:.0%})")
     reference = flaw_rates(Paths(paths.data, 1))
     print("\nMatches by flaw (this batch, batch 1)")
     for flaw, (matched, total) in flaw_rates(paths).items():

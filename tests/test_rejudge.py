@@ -94,3 +94,16 @@ def test_the_estimate_fits_the_proposed_cap(tmp_path, rows, prompts):
                           encoding="utf-8")
     assert 0 < rejudge.estimate_cost(paths) <= rejudge.MAX_COST == 0.04
     assert rejudge.MAX_ATTEMPTS == 30
+
+
+def test_the_report_shows_the_rate_overall_and_for_each_winner(tmp_path, rows, prompts):
+    paths, _ = reviewed(tmp_path, rows)  # every verdict is B
+    rejudge.run(FakeTeacher(*[judge_reply("B") for _ in range(19)]), paths)
+    result = rejudge.compare(paths)
+    old = result["old"]
+    text = rejudge.format_report(result)
+    assert text.startswith("development test")
+    lines = {line.split("  ")[0]: line.split() for line in text.splitlines() if "  " in line}
+    assert f"{old}/19 ({old / 19:.0%})" in text and "19/19 (100%)" in text
+    assert lines["verdict A"][-4:] == ["0/0", "(-)", "0/0", "(-)"]
+    assert "always answering B  19/19 (100%)" in text

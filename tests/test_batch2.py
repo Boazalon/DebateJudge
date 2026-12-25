@@ -200,3 +200,10 @@ def test_reviewed_history_is_only_added_to(tmp_path, rows):
     files.decide(example, ReviewDecision("rejected", "second look"), ai="none")
     assert files.verdicts.read_bytes() == verdicts
     assert files.decisions.read_bytes().startswith(decisions)
+
+
+def test_matches_are_split_by_the_planned_winner(tmp_path, rows):
+    paths = generated(tmp_path, rows)
+    judge_all(paths, lambda _: "B")  # half of the debates were planned for each side
+    assert batch.side_rates(paths) == {"all": (10, 20), "planned A": (0, 10),
+                                       "planned B": (10, 10)}
