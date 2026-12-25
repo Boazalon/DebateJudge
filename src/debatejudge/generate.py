@@ -122,6 +122,15 @@ class Blueprint:
     def split(self) -> str:
         return "train"
 
+    @property
+    def writer_prompt(self) -> Path:
+        return WRITER_PROMPT
+
+    @property
+    def writer_extras(self) -> dict:
+        """Further fields of the writer request, for blueprints that plan more."""
+        return {}
+
 
 def make_blueprint(family: dict, intended_winner: str, seed: int) -> Blueprint:
     generator = random.Random(f"{seed}:{family['family_id']}:{intended_winner}")
@@ -153,9 +162,9 @@ def _version(path: Path) -> str:
     return hashlib.sha256(_read_prompt(path).encode()).hexdigest()[:12]
 
 
-def writer_version() -> str:
+def writer_version(prompt: Path | None = None) -> str:
     """The shortfall instructions are part of the writer prompt, so they are versioned with it."""
-    text = _read_prompt(WRITER_PROMPT) + json.dumps(SHORTFALLS, sort_keys=True)
+    text = _read_prompt(prompt or WRITER_PROMPT) + json.dumps(SHORTFALLS, sort_keys=True)
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
@@ -168,8 +177,8 @@ def _writer_messages(blueprint: Blueprint) -> list[dict]:
         "shortfall": SHORTFALLS[blueprint.flaw][loser],
         "shortfall_type": blueprint.flaw,
         "margin": blueprint.margin,
-    }
-    return [{"role": "system", "content": _read_prompt(WRITER_PROMPT)},
+    } | blueprint.writer_extras
+    return [{"role": "system", "content": _read_prompt(blueprint.writer_prompt)},
             {"role": "user", "content": json.dumps(request, ensure_ascii=False)}]
 
 
@@ -274,7 +283,7 @@ def generate_example(client, blueprint: Blueprint, *, log: Path,
                      used_turns: set[str] = frozenset()) -> Example:
     """Write one debate and have it judged blind. The result is pending human review."""
     key = {"example_id": blueprint.example_id, "role": "writer",
-           "prompt_version": writer_version()}
+           "prompt_version": writer_version(blueprint.writer_prompt)}
     debate, writer = _ask(
         client, log, key, _writer_messages(blueprint), WRITER, blueprint.seed,
         lambda text: check_writer_reply(text, blueprint.motion, used_turns))
