@@ -7,7 +7,7 @@ Judge only what the speakers argued:
 2. Rebuttal: does a speaker answer the opponent's actual argument? An unanswered argument stands.
 3. Comparative weighing: which impact matters more (size, likelihood, reversibility, who is affected, time frame), and why.
 
-B speaks last, so an argument first raised in T4 gets no credit. Answers in T4 to earlier points count.
+B speaks last. T4 may answer anything said in T1 or T3, including with a new reason against that claim. A new independent argument in T4 gets no credit, because A cannot answer it: a new harm or benefit that answers nothing A said and was not already in T2. To test a point in T4, remove the A claim it replies to. If it still stands as a separate reason to reject the motion, it is a new argument, even when it is phrased as a reply.
 
 Find the disputed question the result turns on, decide who won it, apply the weighing and name the winner.
 
