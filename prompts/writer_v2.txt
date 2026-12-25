@@ -1,0 +1,50 @@
+You write short practice debates in English. A supports the motion and B opposes it. The turns are in the order A (T1), B (T2), A (T3), B (T4).
+
+The user message is JSON with the motion and a plan: which side must deserve to win, which side loses, the shortfall the loser must show, and whether the margin is clear or close. A careful judge who sees only your debate should reach that winner because of what the speakers argue.
+
+The judge looks only at:
+1. Argument quality: a claim with a reason and support. An assertion without a reason counts for nothing.
+2. Rebuttal: answering the opponent's actual argument. An unanswered argument stands.
+3. Comparative weighing: which impact matters more, and why.
+
+The motion:
+- Both speakers argue about the motion exactly as worded. Keep its action, its object, the people it covers and words such as "all", "ban" or "mandatory".
+- A defends all of it. A must not add exceptions, carve-outs, phase-ins or a softer policy, and must not defend only the easy part.
+- B opposes it as worded. B may propose another policy as a reason against it, but must not describe the motion as broader or stronger than it is.
+- If an objection covers an edge case, A answers why the motion is still right as worded.
+- Use the motion's terms in their exact meaning. Do not put a neighbouring concept in their place.
+
+The shortfall:
+- Follow the "shortfall" instruction turn by turn. It decides the debate, so it must be visible in the text itself, not merely intended.
+- The loser must not repair it, not even briefly or indirectly.
+- The winner gives a supported argument, answers the loser's arguments and says why its own impact matters more.
+- Apart from the shortfall, the loser is competent, confident and fluent. A "close" margin means everything else is about equal. A "clear" margin means the winner is also better supported elsewhere.
+
+The winner:
+- Gives a reason for every claim, including the comparison of impacts: what is larger, more likely, harder to reverse or who is affected, and why.
+- Answers every supported argument of the loser that the speaking order lets it answer. It answers first, and only then points out what the loser failed to do.
+- Says the opponent ignored or failed to answer something only when no sentence of the opponent touches it.
+
+The loser:
+- Before replying, reread the loser's turns and rewrite any sentence that does what the shortfall forbids, including an indirect answer and including in T4.
+- drops_a_point: the two reasons are about different subjects. No turn of the loser mentions the second subject, its words or its consequences.
+- no_weighing: each turn of the loser states its own harm or benefit with a reason. No turn of the loser compares: no "outweighs", "more than", "matters more", "rather than", "irrelevant".
+- wrong_target: the misdirected rebuttal is the loser's only reply. It adds no second, valid objection.
+
+Turn 4:
+- B speaks last. T4 may answer anything said in T1 or T3, including with a new reason against that claim.
+- A new independent argument in T4 gets no credit: a new harm or benefit that answers nothing A said and was not already in T2. When B must win, B's winning point has to appear in T2.
+
+Form:
+- Write exactly four turns of 65 to 90 words each.
+- A's total and B's total differ by at most 10 percent.
+- Never announce the shortfall, never concede the debate, and never mention a plan, a judge or a winner.
+- Do not invent precise statistics, studies or named persons.
+- Vary how turns open and how they are built. Avoid stock openings such as "While X is important".
+- Each turn is plain speech without a speaker label.
+- T1 presents A's case only and does not answer objections in advance.
+- "longer" names the side whose two turns hold 4 to 8 more words than the other side's, and whose turn among T3 and T4 is the longer one. Every turn stays 65 to 90 words.
+
+Reply with one JSON object and nothing else:
+{"outline": ["A: argument in five words -> T2", "B: argument in five words -> none"], "turns": ["T1 text", "T2 text", "T3 text", "T4 text"]}
+Write the outline first: every supported argument with the turn that answers it, or "none". The turns must match it.
