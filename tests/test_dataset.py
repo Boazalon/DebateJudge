@@ -152,13 +152,13 @@ def test_decisions_go_to_a_copy_and_the_original_is_untouched(tmp_path):
 def test_blind_then_walk(tmp_path, monkeypatch, capsys):
     path = prepared(tmp_path)
     original = path.read_bytes()
-    answers = iter(["A", "B never answers", "B", "A never answers"])
+    answers = iter(["A", "B never answers", "k", "B", "A never answers", "k"])
     monkeypatch.setattr("builtins.input", lambda _: next(answers))
     assert run(path, "blind") == 0
     assert "pilot-" not in capsys.readouterr().out
     order = sorted(["pilot-m001-A", "pilot-m001-B"], key=blind_id)
-    edits = {"pilot-m001-A": ["a"], "pilot-m001-B": [
-        "c", "B", "", "B answers the harm [T2]. A never replies [T3].", "why"]}
+    edits = {"pilot-m001-A": ["a", "n"], "pilot-m001-B": [
+        "c", "n", "B", "", "B answers the harm [T2]. A never replies [T3].", "why"]}
     answers = iter([line for i in order for line in edits[i]])
     assert run(path, "walk") == 0
     result = reviewed(path)

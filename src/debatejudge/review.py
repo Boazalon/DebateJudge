@@ -31,6 +31,8 @@ DATA_PATH = ROOT / "data" / "pilot.jsonl"
 NOT_STATED = "not stated"
 # Their labels are the reference of the final comparison: the reviewer's alone.
 HELD_OUT = ("validation", "test")
+# What a speaker did to the motion, by the key the reviewer types.
+SCOPES = {"k": "kept", "n": "narrowed", "w": "widened"}
 
 log = logging.getLogger(__name__)
 
@@ -56,6 +58,7 @@ class ReviewDecision:
     note: str = ""
     expected: dict | None = None  # the corrected judgement, all three keys
     turns: list[str] | None = None  # corrected turn texts
+    new_t4_credit: bool | None = None  # the judge's answer credits a new argument from T4
 
 
 def apply_review(example: Example, decision: ReviewDecision) -> Example:
@@ -134,16 +137,19 @@ class Files:
         return example.debate != source[example.example_id]
 
     def record_verdict(self, example, winner: str, reason: str, clash: str = "",
-                       ai: str = NOT_STATED) -> None:
+                       ai: str = NOT_STATED, scope: str | None = None) -> None:
         """Append the reviewer's own verdict. A later one on the same text is not blind."""
         if self.verdict_for(example):
             raise ValueError(f"{blind_id(example.example_id)} already has a verdict")
         if winner not in ("A", "B") or not reason.strip():
             raise ValueError("a verdict needs a winner (A or B) and a reason")
+        if scope is not None and scope not in SCOPES.values():
+            raise ValueError(f"the motion scope is one of {', '.join(SCOPES.values())}")
         _require_independence(example, ai)
         _append(self.verdicts, {
             "example_id": example.example_id, "blind_id": blind_id(example.example_id),
             "winner": winner, "reason": reason.strip(), "decisive_clash": clash.strip(),
+            "motion_scope": scope,
             "debate": example.debate, "version": content_version(example.debate),
             "ai_assistance": ai.strip() or NOT_STATED, "time": _now()})
 
@@ -160,6 +166,7 @@ class Files:
         _append(self.decisions, {
             "example_id": example.example_id, "action": decision.status,
             "note": reviewed.note, "ai_assistance": ai.strip() or NOT_STATED,
+            "new_t4_credit": decision.new_t4_credit,
             "verdict": {k: verdict.get(k) for k in ("winner", "reason", "time")},
             "before": dataclasses.asdict(example), "after": dataclasses.asdict(reviewed),
             "time": _now()})
@@ -215,23 +222,30 @@ def render(example: Example, verdict: dict | None, edited: bool = False) -> str:
     return "\n\n".join(lines) + "\n"
 
 
+def _yes_no(answer: str) -> bool | None:
+    return {"y": True, "yes": True, "n": False, "no": False}.get(answer.strip().lower())
+
+
 def _ask_decision(example: Example) -> ReviewDecision | None:
     """One decision from the keyboard; None skips the example."""
     choice = input("[a]ccept, [c]orrect, [r]eject, [s]kip, [q]uit: ").strip().lower()
     if choice == "q":
         raise KeyboardInterrupt
-    if choice == "a":
-        return ReviewDecision("accepted")
-    if choice == "r":
-        return ReviewDecision("rejected", input("note: "))
-    if choice != "c":
+    if choice not in ("a", "c", "r"):
         return None
+    answer = input("does the judge's reasoning credit a new argument from T4? [y/n]: ")
+    if (credit := _yes_no(answer)) is None:
+        raise ValueError("answer y or n about T4")
+    if choice == "a":
+        return ReviewDecision("accepted", new_t4_credit=credit)
+    if choice == "r":
+        return ReviewDecision("rejected", input("note: "), new_t4_credit=credit)
     labels = {"winner": "winner (A/B)", "decisive_clash": "clash", "reasoning": "reasoning"}
     expected = dict(example.expected)
     for key, label in labels.items():
         if value := input(f"{label}, Enter keeps: ").strip():
             expected[key] = value
-    return ReviewDecision("corrected", input("note: "), expected)
+    return ReviewDecision("corrected", input("note: "), expected, new_t4_credit=credit)
 
 
 def blind_walk(files: Files, ai: str = NOT_STATED) -> None:
@@ -245,7 +259,11 @@ def blind_walk(files: Files, ai: str = NOT_STATED) -> None:
             if winner == "Q":
                 return
             if winner != "S":
-                files.record_verdict(example, winner, input("reason: "), ai=ai)
+                reason = input("reason: ")
+                key = input("did a speaker change the motion? [k]ept, [n]arrowed, [w]idened: ")
+                if (scope := SCOPES.get(key.strip().lower())) is None:
+                    raise ValueError("answer k, n or w about the motion")
+                files.record_verdict(example, winner, reason, ai=ai, scope=scope)
         except ValueError as failure:
             print(f"not saved: {failure}")
         except (KeyboardInterrupt, EOFError):
@@ -295,6 +313,11 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument("--winner", required=True, choices=["A", "B"])
             command.add_argument("--reason", required=True)
             command.add_argument("--clash", default="")
+            command.add_argument("--scope", choices=list(SCOPES.values()),
+                                 help="what a speaker did to the motion")
+        if name in ("accept", "correct", "reject", "edit"):
+            command.add_argument("--t4-credit", choices=["yes", "no"],
+                                 help="the judge's answer credits a new argument from T4")
         if name in ("correct", "reject", "edit"):
             command.add_argument("--note", required=True)
         if name == "correct":
@@ -357,7 +380,7 @@ def _run(arguments: argparse.Namespace, files: Files, examples: list[Example]) -
             print(render(example, done.get(example.example_id), files.edited(example)))
         elif command == "verdict":
             files.record_verdict(example, arguments.winner, arguments.reason, arguments.clash,
-                                 arguments.ai)
+                                 arguments.ai, arguments.scope)
         else:
             read = lambda p: json.loads(p.read_text(encoding="utf-8")) if p else None
             status = {"accept": "accepted", "correct": "corrected", "reject": "rejected",
@@ -365,7 +388,8 @@ def _run(arguments: argparse.Namespace, files: Files, examples: list[Example]) -
             files.decide(example, ReviewDecision(
                 status[command], getattr(arguments, "note", ""),
                 read(getattr(arguments, "expected", None)),
-                read(getattr(arguments, "turns", None))), arguments.ai)
+                read(getattr(arguments, "turns", None)),
+                _yes_no(arguments.t4_credit or "")), arguments.ai)
     return 0
 
 
