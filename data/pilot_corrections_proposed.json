@@ -1,0 +1,104 @@
+{
+  "drafted_by": "claude (AI)",
+  "status": "awaiting owner approval",
+  "proposals": {
+    "d-236bba46": {
+      "action": "correct",
+      "why": "Winner B contradicts your verdict, and it rests on the curriculum-pace argument that is new in T4.",
+      "expected": {
+        "decisive_clash": "Whether supervised practice at school can replace homework without losing its learning benefits.",
+        "reasoning": "A argues homework makes learning depend on home support and harms health [T1], and moves independent practice into school hours [T3]. B says homework builds retention and self-discipline [T2], but A answers that supported practice does both for students of every background [T3]. B offers tutoring [T4] without showing it closes the gap, so the unequal burden outweighs B's learning benefit.",
+        "winner": "A"
+      }
+    },
+    "d-000dbe23": {
+      "action": "correct",
+      "why": "Winner stands. The old reasoning reduces A's case to 'free time' and drops the inequality claim.",
+      "expected": {
+        "decisive_clash": "Whether school hours can hold the independent practice that homework now provides.",
+        "reasoning": "A says homework widens inequality and exhausts students [T1] [T3], and moves practice into school hours [T3]. B argues mastery needs repetition and self-reliance that a school day cannot hold [T2], and that A never shows where the extra practice would fit [T4]. Since A's remedy depends on that room, losing the practice outweighs the relief A promises.",
+        "winner": "B"
+      }
+    },
+    "d-793cdd8e": {
+      "action": "correct",
+      "why": "Winner B contradicts your verdict; the old reasoning ignores the chilling effect on assembly.",
+      "expected": {
+        "decisive_clash": "Whether the safety gained from facial recognition justifies losing anonymity in public.",
+        "reasoning": "A shows that constant identification would deter protest and free assembly [T1], and B only calls the loss an abstract discomfort [T2]. B's safety examples [T2] and promise to fix bias [T4] leave mass tracking untouched. The lasting loss of liberty therefore outweighs the cases B says the technology would solve.",
+        "winner": "A"
+      }
+    },
+    "d-c462b741": {
+      "action": "accept",
+      "why": "Winner matches your verdict and the reasoning follows the turns.",
+      "expected": null
+    },
+    "d-e63733f2": {
+      "action": "correct",
+      "why": "Winner A contradicts your verdict and credits exemptions that the motion does not allow.",
+      "expected": {
+        "decisive_clash": "Whether a complete sales ban can be defended against the medical need for sterile plastics.",
+        "reasoning": "A argues a ban cuts pollution at its source [T1] but then offers exemptions for hospitals [T3], which a ban on all sales does not allow. B shows that sterile single-use items protect patients and cannot currently be replaced [T2]. Since A never defends banning them, the risk to patient safety outweighs the environmental benefit.",
+        "winner": "B"
+      }
+    },
+    "d-c1c9e42a": {
+      "action": "correct",
+      "why": "Winner B contradicts your verdict.",
+      "expected": {
+        "decisive_clash": "Whether doctors' authority protects prescribing from the influence of drug advertising.",
+        "reasoning": "A explains that ads lead patients to pressure doctors for costly brands [T1] and give curated information that downplays risks [T3]. B says ads inform patients [T2] and that doctors keep the final say [T4], which does not remove the pressure or the slanted information. Those harms to prescribing and costs outweigh the added awareness.",
+        "winner": "A"
+      }
+    },
+    "d-c0e21b7c": {
+      "action": "correct",
+      "why": "Winner stands. The old reasoning skips the regulation alternative you identified and cites only T4 for the information benefit.",
+      "expected": {
+        "decisive_clash": "Whether a total ban is needed to prevent advertising from distorting prescriptions.",
+        "reasoning": "A says ads push patients to demand particular brands and bury risks [T1] [T3]. B replies that physicians must prescribe by medical need [T4], and that better regulation can keep the information patients gain from ads [T2]. With the pressure claim answered and a milder remedy available, losing that information outweighs the harm a ban would prevent.",
+        "winner": "B"
+      }
+    },
+    "d-23d62058": {
+      "action": "correct",
+      "why": "Winner B contradicts your verdict and weighs a toxic-atmosphere claim over answers A gave.",
+      "expected": {
+        "decisive_clash": "Whether closing pay gaps through disclosure outweighs the workplace harms of public salaries.",
+        "reasoning": "A argues public salaries expose gender and racial pay gaps so they can be corrected [T1]. B raises resentment, poaching and privacy [T2], and A answers that resentment stems from unfair pay, fair firms keep staff, and closing gaps matters more than privacy [T3]. B largely restates these harms [T4], so the gain in equity outweighs them.",
+        "winner": "A"
+      }
+    },
+    "d-0ad3ce73": {
+      "action": "accept",
+      "why": "Winner matches your verdict; the unanswered poaching and safety points are stated correctly.",
+      "expected": null
+    },
+    "d-b8f459a7": {
+      "action": "correct",
+      "why": "Winner B contradicts your verdict.",
+      "expected": {
+        "decisive_clash": "Whether broader representation justifies requiring citizens to vote.",
+        "reasoning": "A argues compulsory voting brings ignored groups into representation [T1]. B objects that it removes the right to abstain and adds uninformed votes [T2], and A answers with a none-of-the-above option, civic education and the small size of that cost [T3]. B's charge of coercion [T4] does not show why it outweighs inclusion.",
+        "winner": "A"
+      }
+    },
+    "d-1cf678c6": {
+      "action": "accept",
+      "why": "Winner matches your verdict and the reasoning follows the turns.",
+      "expected": null
+    }
+  },
+  "edit": {
+    "id": "d-38591eb0",
+    "turn": 3,
+    "before": "While medical exceptions can be carved out, the vast majority of banned items are non-essential, like straws and bags. The claim that prices will spike is outweighed by the massive environmental costs we currently pay in cleanup and healthcare. Furthermore, the opponent suggests improving waste management, but that is a reactive approach. We cannot manage our way out of a crisis when the volume of plastic production continues to grow faster than any recycling facility possibly can.",
+    "after": "Patient safety does not require selling single-use plastic: glass syringes, steel instruments and washable containers can be sterilised and reused, and a complete ban gives suppliers a firm reason to produce them at hospital scale. The claim that prices will spike is outweighed by the massive environmental costs we currently pay in cleanup and healthcare. Furthermore, the opponent suggests improving waste management, but that is a reactive approach. We cannot manage our way out of a crisis when the volume of plastic production continues to grow faster than any recycling facility possibly can."
+  },
+  "if_edit_rejected": {
+    "decisive_clash": "Whether a complete sales ban can be defended against the medical need for sterile plastics.",
+    "reasoning": "A argues a ban removes pollution at its source [T1] but concedes medical exceptions can be carved out [T3], which is not the complete ban in the motion. B shows that medical devices and sterile packaging rely on single-use plastics for patient safety [T2]. Because A never defends banning these, the risk to patients stands and outweighs the environmental gain.",
+    "winner": "B"
+  }
+}
