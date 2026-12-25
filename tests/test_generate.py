@@ -17,7 +17,7 @@ from debatejudge.generate import (
     generate_example,
     make_blueprint,
     pilot_blueprints,
-    run_pilot,
+    run_generation,
     select_families,
     writer_version,
 )
@@ -97,34 +97,34 @@ def test_a_stopped_run_resumes_without_duplicating_or_losing(tmp_path, stop):
     plans = [blueprint("A"), blueprint("B")]
     first = FakeTeacher(debate_reply("a"), judge_reply("A"), debate_reply("b"), stop)
     with pytest.raises(type(stop)):
-        run_pilot(first, plans, log=log, path=path)
+        run_generation(first, plans, log=log, path=path)
     assert [e.example_id for e in load_split(path)] == ["pilot-m001-A"]
 
     second = FakeTeacher(judge_reply("B"))
-    assert run_pilot(second, plans, log=log, path=path) == []
+    assert run_generation(second, plans, log=log, path=path) == []
     assert len(second.calls) == 1  # the paid debate b is reused
     assert [e.example_id for e in load_split(path)] == ["pilot-m001-A", "pilot-m001-B"]
 
 
 def test_reviewed_examples_are_never_overwritten(tmp_path):
     log, path = tmp_path / "log.jsonl", tmp_path / "pilot.jsonl"
-    run_pilot(FakeTeacher(debate_reply(), judge_reply()), [blueprint()], log=log, path=path)
+    run_generation(FakeTeacher(debate_reply(), judge_reply()), [blueprint()], log=log, path=path)
     path.write_text(path.read_text().replace('"pending"', '"accepted"'))
     client = FakeTeacher()
-    run_pilot(client, [blueprint()], log=log, path=path)
+    run_generation(client, [blueprint()], log=log, path=path)
     assert client.calls == [] and load_split(path)[0].review_status == "accepted"
 
 
 def test_a_limit_stops_after_that_many_new_examples(tmp_path):
     client = FakeTeacher(debate_reply("a"), judge_reply())
-    run_pilot(client, [blueprint("A"), blueprint("B")], log=tmp_path / "l",
+    run_generation(client, [blueprint("A"), blueprint("B")], log=tmp_path / "l",
               path=tmp_path / "p", limit=1)
     assert len(load_split(tmp_path / "p")) == 1
 
 
 def test_a_failed_example_does_not_block_the_others(tmp_path):
     client = FakeTeacher("no", "no", "no", debate_reply("b"), judge_reply("B"))
-    failed = run_pilot(client, [blueprint("A"), blueprint("B")], log=tmp_path / "l",
+    failed = run_generation(client, [blueprint("A"), blueprint("B")], log=tmp_path / "l",
                        path=tmp_path / "p")
     assert failed == ["pilot-m001-A"]
     assert [e.example_id for e in load_split(tmp_path / "p")] == ["pilot-m001-B"]
@@ -133,7 +133,7 @@ def test_a_failed_example_does_not_block_the_others(tmp_path):
 def test_a_debate_that_repeats_an_earlier_one_is_rejected(tmp_path):
     client = FakeTeacher(debate_reply("a"), judge_reply(), debate_reply("a"),
                          debate_reply("b"), judge_reply("B"))
-    run_pilot(client, [blueprint("A"), blueprint("B")], log=tmp_path / "l", path=tmp_path / "p")
+    run_generation(client, [blueprint("A"), blueprint("B")], log=tmp_path / "l", path=tmp_path / "p")
     assert len(client.calls) == 5
 
 

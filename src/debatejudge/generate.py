@@ -118,6 +118,10 @@ class Blueprint:
     def example_id(self) -> str:
         return f"pilot-{self.family_id}-{self.intended_winner}"
 
+    @property
+    def split(self) -> str:
+        return "train"
+
 
 def make_blueprint(family: dict, intended_winner: str, seed: int) -> Blueprint:
     generator = random.Random(f"{seed}:{family['family_id']}:{intended_winner}")
@@ -284,7 +288,7 @@ def generate_example(client, blueprint: Blueprint, *, log: Path,
 
     return Example(
         example_id=blueprint.example_id, family_id=blueprint.family_id,
-        category=blueprint.category, split="train", debate=debate, blueprint=asdict(blueprint),
+        category=blueprint.category, split=blueprint.split, debate=debate, blueprint=asdict(blueprint),
         expected=judgement | {"reasoning": normalize_citations(judgement["reasoning"])},
         judge_output=judgement,
         judge_agrees=judgement["winner"] == blueprint.intended_winner,
@@ -292,7 +296,7 @@ def generate_example(client, blueprint: Blueprint, *, log: Path,
         judge=_provenance(judge) | {"strict_valid": parse_judgement(judge["reply"]).strict_valid})
 
 
-def run_pilot(client, blueprints: list[Blueprint], *, log: Path, path: Path,
+def run_generation(client, blueprints: list[Blueprint], *, log: Path, path: Path,
               limit: int | None = None) -> list[str]:
     """Generate the missing examples and save after each one. Returns the ids that failed.
 
@@ -338,11 +342,11 @@ def estimate_cost(blueprints: list[Blueprint]) -> dict:
     }
 
 
-def _record_session(client: TeacherClient, moment: str) -> None:
-    SESSIONS_PATH.parent.mkdir(parents=True, exist_ok=True)
+def record_session(client: TeacherClient, moment: str, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     entry = {"moment": moment, "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "account": client.account_status()}
-    with SESSIONS_PATH.open("a", encoding="utf-8") as file:
+    with path.open("a", encoding="utf-8") as file:
         file.write(json.dumps(entry) + "\n")
 
 
@@ -366,12 +370,12 @@ def main(argv: list[str] | None = None) -> int:
         budget = RequestBudget(LEDGER_PATH, MAX_ATTEMPTS, max_cost=MAX_COST)
         client = TeacherClient(load_api_key(ROOT / ".env"), budget, model=PAID_MODEL,
                                allow_paid=True, provider=PROVIDER)
-        _record_session(client, "before")
+        record_session(client, "before", SESSIONS_PATH)
         try:
-            failed = run_pilot(client, blueprints, log=LOG_PATH, path=DATA_PATH,
+            failed = run_generation(client, blueprints, log=LOG_PATH, path=DATA_PATH,
                                limit=arguments.limit)
         finally:
-            _record_session(client, "after")
+            record_session(client, "after", SESSIONS_PATH)
             logger.info("attempts %d/%d, spent $%.6f of $%.2f", budget.used, MAX_ATTEMPTS,
                      budget.spent, MAX_COST)
 
