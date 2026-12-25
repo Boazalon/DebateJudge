@@ -1,6 +1,6 @@
 # DebateJudge: implementation plan
 
-Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 is complete: all 12 pilot examples are reviewed ([pilot_review_status.md](pilot_review_status.md)). Stage 4 was approved on 2026-12-25: its code and notebook are written and tested offline, **the Colab run has not happened yet**. Later stages are not approved. The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
+Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 is complete: all 12 pilot examples are reviewed ([pilot_review_status.md](pilot_review_status.md)). Stage 4 is complete: the T4 run of 2026-12-25 met every criterion ([t4_check_results.md](t4_check_results.md)). Later stages are not approved. The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
 
 **Goal:** a Python CLI that judges short debates with `Qwen/Qwen3.5-2B`, with and without a trained LoRA adapter, plus an honest comparison of the two.
 

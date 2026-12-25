@@ -37,15 +37,15 @@ Non-goals: checking claims against the outside world, judging delivery or style,
 - 18 of the 24 layers use linear attention and have no `q/k/v/o_proj`. The MLP targets (`gate/up/down_proj`) are what puts LoRA in every layer: 96 modules in total.
 - Unsloth can replace a model ID by its own mirror and then drops the revision. `use_exact_model_name=True` prevents this.
 
-**Precision on a T4, which has no bf16** (read in the source of Unsloth 2026.12.16 and unsloth_zoo 2026.12.13 on 2026-12-25, not run)
+**Precision on a T4, which has no bf16** (read in the source of Unsloth 2026.12.16 and unsloth_zoo 2026.12.13, confirmed by the [T4 run](t4_check_results.md) of 2026-12-25)
 - `qwen3_5` is on Unsloth's `FORCE_FLOAT32` list, because its linear-attention layers give NaN in fp16. Without bf16, the frozen weights stay 16-bit, the training computes in float32 and the loss scaler starts at 256.
 - fp16 mixed precision is therefore not used, and `UNSLOTH_FP16_INIT_SCALE` has no effect on this model. `UNSLOTH_GATED_NORM_FP16` is on by default in this release. We set neither.
 - The kernels for linear attention are bundled with unsloth_zoo.
-- A dtype mismatch with 2B on a T4 was marked fixed ([issue 4970](https://github.com/unslothai/unsloth/issues/4970)), but a later comment reports it again in 2026.7.6, inside the vision tower. Text input should not reach that code; the feasibility run decides.
+- A dtype mismatch with 2B on a T4 was marked fixed ([issue 4970](https://github.com/unslothai/unsloth/issues/4970)), but a later comment reports it again in 2026.7.6, inside the vision tower. Text input does not reach that code, and it did not occur in our run.
 
 **Colab environment** ([package list of 2026-12-24](https://github.com/googlecolab/backend-info))
 - Python 3.13, torch 2.14.1, transformers 5.24.1, datasets 5.0.1. The last two are too new for Unsloth 2026.12.16, so `requirements-colab.txt` pins older ones.
-- The pins resolve together for Python 3.13 on Linux. Whether they also run together on a T4 is what the feasibility run shows.
+- The pins were installed and ran together on a T4.
 
 **Teacher** ([free endpoint](https://openrouter.ai/api/v1/models/google/gemma-4-31b-it:free/endpoints), [paid endpoints](https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints), [limits](https://openrouter.ai/docs/api-reference/limits))
 - `google/gemma-4-31b-it:free`: served by Google AI Studio only. 20 requests per minute, 50 per day below 10 purchased credits, 1000 per day from 10. Accepts `response_format`, `seed` and `reasoning`, but does not list structured outputs.
@@ -54,7 +54,7 @@ Non-goals: checking claims against the outside world, judging delivery or style,
 
 **Colab** ([FAQ](https://research.google.com/colaboratory/faq.html)): GPU type and availability are not guaranteed, runtimes last at most 12 hours and time out when idle.
 
-**Not verified:** actual Colab GPU, 2B text training on T4 with the pinned versions, assignment deadline.
+**Not verified:** assignment deadline.
 
 ## 4. Input
 

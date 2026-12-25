@@ -1,0 +1,40 @@
+{
+  "problems": [],
+  "reload_diff": 0.0,
+  "base_diff": 6.025390625,
+  "environment": {
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.56,
+    "python": "3.13.18",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.2.0",
+      "unsloth": "2026.12.16",
+      "unsloth_zoo": "2026.12.13",
+      "trl": "0.22.2",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "datasets": "4.8.5",
+      "tokenizers": "0.22.2",
+      "triton": "3.8.0",
+      "xformers": "0.0.36"
+    },
+    "commit": "39eff745d3966a9f7c1a633f90e8bc2a12e7b2f0",
+    "unsloth_variables": {
+      "UNSLOTH_IS_PRESENT": "1",
+      "UNSLOTH_ENABLE_CCE": "0",
+      "UNSLOTH_ZOO_IS_PRESENT": "1",
+      "UNSLOTH_PATCHED": "1",
+      "UNSLOTH_HAS_FBGEMM": "0",
+      "UNSLOTH_IGNORED_TOKENIZER_NAMES": "unsloth/qwen2.5-coder-7b-instruct-bnb-4bit\nunsloth/qwen2.5-coder-1.5b-instruct-bnb-4bit\nunsloth/qwen2.5-coder-1.5b-instruct\nunsloth/qwen2.5-coder-7b-instruct",
+      "UNSLOTH_MODEL_NAME": "qwen3_5,qwen3_5,qwen3_5,_load_in_16bit_",
+      "UNSLOTH_FORCE_FLOAT32": "1",
+      "UNSLOTH_RETURN_LOGITS": "0",
+      "UNSLOTH_FULLGRAPH": "1",
+      "UNSLOTH_USE_NEW_MODEL": "1",
+      "UNSLOTH_ENABLE_FULL_FINETUNING": "0",
+      "UNSLOTH_MIXED_PRECISION": "float32"
+    }
+  },
+  "process": 2000
+}

@@ -1,0 +1,269 @@
+{
+  "problems": [],
+  "config": {
+    "model": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "rank": 16,
+    "alpha": 16,
+    "dropout": 0.0,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "batch_size": 1,
+    "accumulation": 4,
+    "max_steps": 24,
+    "warmup_steps": 5,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.001,
+    "max_length": 2048,
+    "seed": 3407
+  },
+  "environment": {
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.56,
+    "python": "3.13.18",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.2.0",
+      "unsloth": "2026.12.16",
+      "unsloth_zoo": "2026.12.13",
+      "trl": "0.22.2",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "datasets": "4.8.5",
+      "tokenizers": "0.22.2",
+      "triton": "3.8.0",
+      "xformers": "0.0.36"
+    },
+    "commit": "39eff745d3966a9f7c1a633f90e8bc2a12e7b2f0",
+    "unsloth_variables": {
+      "UNSLOTH_IS_PRESENT": "1",
+      "UNSLOTH_ENABLE_CCE": "0",
+      "UNSLOTH_ZOO_IS_PRESENT": "1",
+      "UNSLOTH_PATCHED": "1",
+      "UNSLOTH_HAS_FBGEMM": "0",
+      "UNSLOTH_IGNORED_TOKENIZER_NAMES": "unsloth/qwen2.5-coder-1.5b-instruct\nunsloth/qwen2.5-coder-1.5b-instruct-bnb-4bit\nunsloth/qwen2.5-coder-7b-instruct\nunsloth/qwen2.5-coder-7b-instruct-bnb-4bit"
+    }
+  },
+  "data": {
+    "path": "pilot_reviewed.jsonl",
+    "sha256": "7490da6eff8c18190cc4e136d3f14fd72e5c0c5b02cd58409dbcecaa83a6b672",
+    "examples": 12,
+    "tokens": [
+      1015,
+      1015,
+      1007,
+      997,
+      1071,
+      1018,
+      1021,
+      1022,
+      1021,
+      989,
+      1016,
+      1001
+    ]
+  },
+  "prompt_sha256": "90bcd9303a0a2f6d384338f41603f0f2b5d7adcac5ebe5c8e81c585d4305cf41",
+  "parameter_dtypes": {
+    "torch.float16": 440,
+    "torch.float32": 177,
+    "torch.float32 trainable": 192
+  },
+  "lora_modules": 96,
+  "b_norm_range": [
+    0.07995156198740005,
+    0.35723787546157837
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "loss": 2.2679078578948975,
+      "grad_norm": 2.1586928367614746,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 2,
+      "loss": 2.1245174407958984,
+      "grad_norm": 2.255361795425415,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 3,
+      "loss": 2.09609317779541,
+      "grad_norm": 1.7770646810531616,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 4,
+      "loss": 1.9168610572814941,
+      "grad_norm": 1.7101466655731201,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 5,
+      "loss": 1.8918184041976929,
+      "grad_norm": 1.7087374925613403,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 6,
+      "loss": 1.7069333791732788,
+      "grad_norm": 4.2306108474731445,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 7,
+      "loss": 1.5510069131851196,
+      "grad_norm": 1.4300732612609863,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 8,
+      "loss": 1.4936871528625488,
+      "grad_norm": 1.5257606506347656,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 9,
+      "loss": 1.4017120599746704,
+      "grad_norm": 1.497565507888794,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 10,
+      "loss": 1.3295831680297852,
+      "grad_norm": 1.3817343711853027,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 11,
+      "loss": 1.153857946395874,
+      "grad_norm": 1.5201970338821411,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 12,
+      "loss": 1.1405085325241089,
+      "grad_norm": 1.4623785018920898,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 13,
+      "loss": 1.0354735851287842,
+      "grad_norm": 1.552233338356018,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 14,
+      "loss": 0.9869896173477173,
+      "grad_norm": 1.4945625066757202,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 15,
+      "loss": 0.9139889478683472,
+      "grad_norm": 1.3900727033615112,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 16,
+      "loss": 0.8326520919799805,
+      "grad_norm": 1.470206618309021,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 17,
+      "loss": 0.7722400426864624,
+      "grad_norm": 1.507127046585083,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 18,
+      "loss": 0.7980775833129883,
+      "grad_norm": 1.742858648300171,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 19,
+      "loss": 0.6892488598823547,
+      "grad_norm": 1.5292189121246338,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 20,
+      "loss": 0.6542640924453735,
+      "grad_norm": 1.5298031568527222,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 21,
+      "loss": 0.6583161354064941,
+      "grad_norm": 1.4942547082901,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 22,
+      "loss": 0.5715652704238892,
+      "grad_norm": 1.4743379354476929,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 23,
+      "loss": 0.5789036750793457,
+      "grad_norm": 1.5310856103897095,
+      "skipped": false,
+      "scale": 256.0
+    },
+    {
+      "step": 24,
+      "loss": 0.5909201502799988,
+      "grad_norm": 1.504197120666504,
+      "skipped": false,
+      "scale": 256.0
+    }
+  ],
+  "skipped_steps": [],
+  "seconds": {
+    "setup": 84.6,
+    "training": 101.6
+  },
+  "peak_vram_gb": 9.16,
+  "adapter_files": {
+    "README.md": "0bfab92ef28b714a5d9ccfdebefb2ff1c8d047b01ff392717fa2a86f78fc1cd3",
+    "adapter_config.json": "70e92f22f8b1cef284b988405e7613bcf8e5fb1fc670cd3c563b17e24cf5d806",
+    "adapter_model.safetensors": "9121b110620f1ff98095018bff4497849a8f9ca5174f39f717a5a6f43f43859a",
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "tokenizer_config.json": "c8aefc5a7ade3b78a6b3c54738d460c53f2cbe8e918fe18a9345d1c0753cced0"
+  },
+  "process": 787
+}
