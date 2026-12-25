@@ -220,9 +220,40 @@ keeps its own.
 A writer that truly succeeds 85% of the time reaches 17 of 20 in only about 65% of batches
 (70%: 11%; 90%: 87%). A miss by one is therefore possible by chance; it still counts as a miss.
 
-## 6. One point for the owner
+## 6. Owner decisions, 2026-12-25
 
-m103-B treats the age of criminal responsibility as the choice of court and sanction on A's
-side, which is the reason m103-A was rejected (its scope was marked narrowed; m103-B's was
-marked kept). B's closing turn does use the right meaning. The owner decides; nothing was
-changed.
+- **Flaw mix 6/6/4/2/2 approved.** Changing the mix is not evidence that the writer improved:
+  at batch 1 rates the mix alone predicts 16.5 of 20.
+- **m103-B rejected** because it is ambiguous about the motion. The blind verdict and the
+  earlier correction stay in the history; the recorded help is ChatGPT in the rejection and
+  Claude in raising the question. 18 debates of batch 1 are now approved: 12 enter train, 6
+  are in reserve, 2 are rejected, and 8 slots are open.
+- **Both repaired prompts created**; the original prompt files are unchanged.
+- **Development test of the judge approved**, at most $0.04. No batch 2 and no push.
+
+## 7. Development test of the new judge
+
+Fixed before the run. It runs on the 18 approved debates of batch 1, the data the prompt was
+written from, so it is **development, not evaluation**. Target: 17 of 18 (the planned 17 of 19,
+rounded up after m103-B was rejected). Same model, seed and settings as the old judge; only the
+system prompt differs. One run.
+
+### Result: the target was missed, with no gain
+
+| Agreement with the owner's verdict | Old judge | New judge |
+|---|---|---|
+| All 18 | 13 (72%) | 13 (72%) |
+| Owner chose A (7) | 2 (29%) | 2 (29%) |
+| Owner chose B (11) | 11 (100%) | 11 (100%) |
+
+- Required 17 of 18. A judge that always answers B scores 11 (61%).
+- Both judges answered B in 16 of 18. The new prompt fixed m020-B and broke m144-A.
+- The other four disagreements keep the same reading as before: B's closing claim decides.
+- 20 of 30 attempts, two of which failed and were retried. $0.007192 billed; the ledger
+  counts $0.010329 of $0.04, holding the worst case for the two failed ones.
+- One run each at temperature 0.2. Two flips in opposite directions may be run-to-run noise.
+
+Reading (not shown by the test): the old prompt already states both rules the model misses, so
+more instructions of the same kind are unlikely to remove the lean to B. `judge_v2.txt` is not
+adopted on this evidence. The judge criterion stays as set and is unmet. The labels do not
+depend on the judge, because the owner gives a blind verdict on every debate.

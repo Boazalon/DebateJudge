@@ -57,4 +57,9 @@ Shares of 6 applied to 20 debates and rounded up (the scaling is not part of the
 19 debates approved (`accepted` or `corrected`), 1 rejected (m103-A, narrowed motion). No
 winner was changed to reach a balance: every approved winner equals the blind verdict.
 
+**Later decision, same day.** m103-B was rejected for ambiguity about the motion, so 18 debates
+are approved and 2 rejected. The tables above are the result at the end of the review. Today
+`batch report` shows 2 of 20 edited or rejected (still within the limit); no other result
+changes, because the verdicts did not.
+
 `uv run python -m debatejudge.batch report` prints sets B and C. Set A is recorded only here.

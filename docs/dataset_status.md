@@ -1,7 +1,7 @@
 # Full dataset: status and provenance
 
 State on 2026-12-25: **first batch reviewed, and it failed its criteria**
-([batch1_analysis.md](batch1_analysis.md)). 19 debates are approved and 1 is rejected. Only
+([batch1_analysis.md](batch1_analysis.md)). 18 debates are approved and 2 are rejected. Only
 `accepted` or `corrected` examples may be used for training.
 
 ## Source of the data
