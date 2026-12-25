@@ -63,6 +63,12 @@ class Provider:
     output_price: float
 
 
+def worst_case_cost(provider: Provider, messages: list[dict], max_tokens: int) -> float:
+    """Upper bound of one attempt's price in dollars."""
+    input_tokens = len(json.dumps(messages, ensure_ascii=False).encode()) + TEMPLATE_TOKEN_MARGIN
+    return (input_tokens * provider.input_price + max_tokens * provider.output_price) / 1e6
+
+
 def load_api_key(env_path: Path) -> str:
     """Read OPENROUTER_API_KEY from the environment or the .env file."""
     key = os.environ.get("OPENROUTER_API_KEY", "")
@@ -168,13 +174,6 @@ class TeacherClient:
     def _redact(self, text: object) -> str:
         return str(text).replace(self._key, "***")[:300]
 
-    def _worst_case_cost(self, messages: list[dict], max_tokens: int) -> float:
-        if self.provider is None:
-            return 0.0
-        input_tokens = len(json.dumps(messages, ensure_ascii=False).encode()) + TEMPLATE_TOKEN_MARGIN
-        return (input_tokens * self.provider.input_price
-                + max_tokens * self.provider.output_price) / 1e6
-
     def complete(self, messages: list[dict], *, reasoning: bool, max_tokens: int = 2000,
                  temperature: float = 1.0, seed: int | None = None) -> Reply:
         """One answer from the model. Every attempt, retries included, spends the budget."""
@@ -189,7 +188,7 @@ class TeacherClient:
                 "allow_fallbacks": False, "require_parameters": True,
                 "max_price": {"prompt": pin.input_price, "completion": pin.output_price},
             }
-        estimate = self._worst_case_cost(messages, max_tokens)
+        estimate = worst_case_cost(self.provider, messages, max_tokens) if self.provider else 0.0
 
         for retry in range(MAX_RETRIES + 1):
             number = self.budget.reserve(estimate)
