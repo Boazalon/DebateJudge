@@ -1,6 +1,6 @@
 # DebateJudge: implementation plan
 
-Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 is complete: all 12 pilot examples are reviewed ([pilot_review_status.md](pilot_review_status.md)). Stage 4 is complete: the T4 run of 2026-12-25 met every criterion ([t4_check_results.md](t4_check_results.md)). Stage 5 was approved on 2026-12-25 up to its first batch of 20 debates, which is generated and awaits review ([dataset_status.md](dataset_status.md)). The rest of stage 5 and later stages are not approved. The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
+Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 is complete: all 12 pilot examples are reviewed ([pilot_review_status.md](pilot_review_status.md)). Stage 4 is complete: the T4 run of 2026-12-25 met every criterion ([t4_check_results.md](t4_check_results.md)). Stage 5 was approved on 2026-12-25 up to its first batch of 20 debates, which was reviewed and **failed its criteria** ([batch1_analysis.md](batch1_analysis.md); of the repair plan there, only the code and tests are approved and written; no prompt change or paid step is). The rest of stage 5 and later stages are not approved. The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
 
 **Goal:** a Python CLI that judges short debates with `Qwen/Qwen3.5-2B`, with and without a trained LoRA adapter, plus an honest comparison of the two.
 
@@ -155,7 +155,7 @@ Uses only the 12 pilot examples and the draft prompt: rank 16, alpha 16, learnin
 
 Agreement of the teacher judge with the verdicts is reported, not required. The 30-70% range is wide because the batch is small; the full set must reach 40-60%.
 
-These are not the previous plan's criteria, which also required the judge to match the verdicts, no change of motion scope and no credit for a new T4 argument. Both sets are reported in [batch1_evaluation.md](batch1_evaluation.md). For that, `blind` asks whether a speaker changed the motion and `walk` asks about T4 credit.
+They differ from the criteria proposed at the start of stage 5 (17 of 20 against the plan, at most 1 narrowed motion, judge 15 of 20, length 40% to 60%) and from those of the follow-up experiment. All three sets are reported in [batch1_evaluation.md](batch1_evaluation.md). For that, `blind` asks whether a speaker changed the motion and `walk` asks about T4 credit.
 
 **Acceptance of the whole stage**
 - 100 / 20 / 30; train pairs have opposite winners; validation 10/10, test 15/15.

@@ -1,7 +1,8 @@
 # Full dataset: status and provenance
 
-State on 2026-12-25: **first batch generated, not yet reviewed.** No example of it may be used
-for training until it is `accepted` or `corrected`.
+State on 2026-12-25: **first batch reviewed, and it failed its criteria**
+([batch1_analysis.md](batch1_analysis.md)). 19 debates are approved and 1 is rejected. Only
+`accepted` or `corrected` examples may be used for training.
 
 ## Source of the data
 
@@ -36,17 +37,13 @@ expanded form, and the raw replies are kept.
 
 ## Labels and corrections
 
-- Every expected output is the teacher judge's answer, still `pending`.
-- Own verdicts go to `data/train_verdicts.jsonl`, decisions to `data/train_reviewed.jsonl`,
-  history to `data/train_decisions.jsonl`, each with the stated AI help.
-- No correction has been made yet.
+- Own verdicts: `data/train_verdicts.jsonl`; decisions: `data/train_reviewed.jsonl`; history:
+  `data/train_decisions.jsonl`, each with the stated AI help (none).
+- Every approved winner equals the owner's blind verdict. The teacher judge agreed in 15 of 20.
 - A change of motion scope is recorded with each verdict, and credit for a new T4 argument with
   each decision.
 
-Criteria and results, including those of the previous plan: [batch1_evaluation.md](batch1_evaluation.md).
-
-Results that depend on who wins are not listed here before the review, so that they cannot
-influence the verdicts.
+Criteria and results: [batch1_evaluation.md](batch1_evaluation.md).
 
 ## Not built yet
 
