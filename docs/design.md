@@ -31,16 +31,21 @@ Non-goals: checking claims against the outside world, judging delivery or style,
 - Non-thinking by default. The card warns that the 2B model is prone to thinking loops.
 
 **Unsloth** ([fine-tuning guide](https://unsloth.ai/docs/models/qwen3.5/fine-tune))
-- About 5 GB VRAM for 2B LoRA.
-- The free 2B Colab notebook is the vision one. For text, freeze the vision layers (`finetune_vision_layers=False`).
-- Requires transformers v5. The guide says Colab does not get it automatically.
+- About 5 GB VRAM for 2B LoRA. The official 2B notebook records a T4 run in 16-bit: 5.1 GB peak, 30 steps (vision data, Unsloth 2026.2.1).
+- For text, freeze the vision layers (`FastLanguageModel.get_peft_model` does so by default).
 - 4-bit QLoRA is not recommended for Qwen3.5. Use 16-bit LoRA.
+- 18 of the 24 layers use linear attention and have no `q/k/v/o_proj`. The MLP targets (`gate/up/down_proj`) are what puts LoRA in every layer: 96 modules in total.
+- Unsloth can replace a model ID by its own mirror and then drops the revision. `use_exact_model_name=True` prevents this.
 
-**Free Colab usually gives a T4 (not stated in the FAQ), which has no bf16** ([T4 note](https://unsloth.ai/docs/models/qwen4/train), [issue 4970](https://github.com/unslothai/unsloth/issues/4970), [zoo PR 3784](https://github.com/unslothai/unsloth-zoo/pull/3784))
-- Unsloth falls back to fp16. Reported symptom: NaN gradient norms and skipped steps.
-- A dtype mismatch with 2B on a T4 was reported and marked fixed (issue 4970).
-- Opt-in mitigations, set before importing Unsloth: `UNSLOTH_FP16_INIT_SCALE=8192` (Unsloth 2026.12.9 or newer) and `UNSLOTH_GATED_NORM_FP16=1` (documented as needing `unsloth_zoo` from GitHub main).
-- The published T4 results use the 0.8B model, so 2B is unverified until the feasibility run.
+**Precision on a T4, which has no bf16** (read in the source of Unsloth 2026.12.16 and unsloth_zoo 2026.12.13 on 2026-12-25, not run)
+- `qwen3_5` is on Unsloth's `FORCE_FLOAT32` list, because its linear-attention layers give NaN in fp16. Without bf16, the frozen weights stay 16-bit, the training computes in float32 and the loss scaler starts at 256.
+- fp16 mixed precision is therefore not used, and `UNSLOTH_FP16_INIT_SCALE` has no effect on this model. `UNSLOTH_GATED_NORM_FP16` is on by default in this release. We set neither.
+- The kernels for linear attention are bundled with unsloth_zoo.
+- A dtype mismatch with 2B on a T4 was marked fixed ([issue 4970](https://github.com/unslothai/unsloth/issues/4970)), but a later comment reports it again in 2026.7.6, inside the vision tower. Text input should not reach that code; the feasibility run decides.
+
+**Colab environment** ([package list of 2026-12-24](https://github.com/googlecolab/backend-info))
+- Python 3.13, torch 2.14.1, transformers 5.24.1, datasets 5.0.1. The last two are too new for Unsloth 2026.12.16, so `requirements-colab.txt` pins older ones.
+- The pins resolve together for Python 3.13 on Linux. Whether they also run together on a T4 is what the feasibility run shows.
 
 **Teacher** ([free endpoint](https://openrouter.ai/api/v1/models/google/gemma-4-31b-it:free/endpoints), [paid endpoints](https://openrouter.ai/api/v1/models/google/gemma-4-31b-it/endpoints), [limits](https://openrouter.ai/docs/api-reference/limits))
 - `google/gemma-4-31b-it:free`: served by Google AI Studio only. 20 requests per minute, 50 per day below 10 purchased credits, 1000 per day from 10. Accepts `response_format`, `seed` and `reasoning`, but does not list structured outputs.
@@ -49,7 +54,7 @@ Non-goals: checking claims against the outside world, judging delivery or style,
 
 **Colab** ([FAQ](https://research.google.com/colaboratory/faq.html)): GPU type and availability are not guaranteed, runtimes last at most 12 hours and time out when idle.
 
-**Not verified:** course key balance and purchased credits, actual Colab GPU, 2B training on T4, assignment deadline.
+**Not verified:** actual Colab GPU, 2B text training on T4 with the pinned versions, assignment deadline.
 
 ## 4. Input
 
@@ -208,11 +213,11 @@ A falling loss is not proof on its own. All of these must hold, both in the feas
 | Check | Passes when |
 |---|---|
 | Finite loss | every logged step is finite |
-| Optimizer updates | applied and skipped steps are counted; LoRA `B` matrices, which start at zero, are non-zero afterwards |
+| Optimizer updates | applied and skipped steps are counted (a skip is read from the loss scaler); LoRA `B` matrices, which start at zero, are non-zero afterwards |
 | Adapter integrity | expected files exist, base ID and revision are recorded, every tensor is finite, SHA-256 is recorded |
-| Reload | a fresh process loads it with no missing or unexpected adapter keys; logits on a fixed probe match the trained model in memory and differ from the model with the adapter disabled |
+| Reload | a fresh process loads it with no missing or unexpected adapter keys; logits on a fixed probe match the trained model in memory (largest difference at most 0.1) and differ from the model with the adapter disabled (at least 1.0) |
 
-If the feasibility run fails, try the T4 variables. If it still fails, the options are Transformers with PEFT (allowed by the assignment) or a smaller model. Both change an approved decision and need approval.
+If the feasibility run fails, first find the cause in its report. If it cannot be fixed within this setup, the options are Transformers with PEFT (allowed by the assignment) or a smaller model. Both change an approved decision and need approval.
 
 ### Inference
 
@@ -224,7 +229,7 @@ If the feasibility run fails, try the T4 variables. If it still fails, the optio
 
 | Risk | Mitigation |
 |---|---|
-| fp16 training on T4 fails for 2B | Early feasibility run, documented variables, then ask |
+| fp16 training on T4 fails for 2B | Early feasibility run in Unsloth's float32 mode, then ask |
 | No free GPU when needed | Start early, checkpoint to Drive |
 | Free teacher limit too slow for 200 debates | Decide on paid usage after the pilot |
 | Reviewing 200 expected outputs takes many hours | Review in batches as data is generated |

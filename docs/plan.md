@@ -1,6 +1,6 @@
 # DebateJudge: implementation plan
 
-Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 pilot generated on 2026-12-24; Stage 3 is complete: all 12 examples are reviewed; commits are pending ([pilot_review_status.md](pilot_review_status.md)). The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
+Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the motion bank was approved on 2026-12-24 ([motion_review.md](motion_review.md)). Stage 3 is complete: all 12 pilot examples are reviewed ([pilot_review_status.md](pilot_review_status.md)). Stage 4 was approved on 2026-12-25: its code and notebook are written and tested offline, **the Colab run has not happened yet**. Later stages are not approved. The follow-up experiment stopped on 2026-12-25 at its T4 criterion ([experiment1_results.md](experiment1_results.md)). Spec: [design.md](design.md). Read both.
 
 **Goal:** a Python CLI that judges short debates with `Qwen/Qwen3.5-2B`, with and without a trained LoRA adapter, plus an honest comparison of the two.
 
@@ -98,20 +98,29 @@ Status: **approved on 2026-12-24**; stages 1 and 2 implemented and reviewed; the
 
 ### Stage 4: training feasibility gate
 
-**Files:** `src/debatejudge/train.py`, `notebooks/train_colab.ipynb`, `tests/test_train_checks.py`
+**Files**
 
-**Interfaces**
-- `train_adapter(config: TrainConfig) -> RunReport`
-- `check_labels(batch, tokenizer, prompt_ids, expected_json) -> list[str]`
-- `verify_adapter(path: Path, report: RunReport) -> list[str]`, run in a fresh process
+| File | Role |
+|---|---|
+| `src/debatejudge/train_checks.py` | the checks, as pure functions without torch |
+| `src/debatejudge/train.py` | encoding, training, saving, reload and the command line |
+| `notebooks/train_colab.ipynb` | installs, runs both commands, downloads the reports |
+| `requirements-colab.txt` | pinned Colab dependencies |
+| `tests/test_{train_checks,train,notebook}.py` | offline tests with a fake tokenizer |
 
-Uses only the 12 pilot examples and a draft prompt, about 24 optimizer steps. The adapter is thrown away.
+**Commands** (GPU; the notebook runs both)
+- `python -m debatejudge.train run --out DIR` writes `adapter/`, `probe.pt` and `report.json`
+- `python -m debatejudge.train verify --out DIR` runs in a new process and writes `verify.json`
+
+Uses only the 12 pilot examples and the draft prompt: rank 16, alpha 16, learning rate 2e-4, batch 1 with 4 accumulation steps, 24 optimizer steps. The adapter is thrown away.
+
+**Your part:** approve the push (Colab clones the public repository), choose a T4 runtime, Run all, and return the downloaded archive.
 
 **Acceptance (all required; a falling loss alone does not pass)**
 - GPU, library versions and base revision are logged.
 - Labels: only the answer and end token are unmasked; the prefix equals the inference prompt; nothing truncated.
 - Loss finite at every step.
-- Skipped steps only among the first five; every LoRA `B` matrix is non-zero.
+- Skipped steps only among the first five; every LoRA `B` matrix is non-zero; all 24 layers have LoRA; nothing outside LoRA is trained, and nothing in the vision tower.
 - Adapter files present, tensors finite, SHA-256 recorded.
 - Fresh process: no missing or unexpected keys; probe logits match the trained model and differ with the adapter disabled.
 - Peak VRAM and run time recorded.
