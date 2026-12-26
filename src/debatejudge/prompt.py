@@ -8,7 +8,7 @@ from debatejudge.schema import Debate
 SYSTEM_PROMPT_PATH = Path(__file__).resolve().parents[2] / "prompts" / "student.txt"
 
 
-def build_messages(debate: Debate) -> list[dict]:
+def build_messages(debate: Debate, prompt: Path | None = None) -> list[dict]:
     """Chat messages for one debate. The debate travels as JSON data, never as instructions."""
     payload = {
         "motion": debate.motion,
@@ -18,6 +18,6 @@ def build_messages(debate: Debate) -> list[dict]:
         ],
     }
     return [
-        {"role": "system", "content": SYSTEM_PROMPT_PATH.read_text(encoding="utf-8").strip()},
+        {"role": "system", "content": (prompt or SYSTEM_PROMPT_PATH).read_text(encoding="utf-8").strip()},
         {"role": "user", "content": json.dumps(payload, ensure_ascii=False, indent=2)},
     ]
