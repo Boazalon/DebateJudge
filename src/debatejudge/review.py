@@ -46,7 +46,13 @@ def _append(path: Path, entry: dict) -> None:
         file.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
-def _require_independence(example, ai: str) -> None:
+def _require_independence(example, ai: str, delegated: bool = False) -> None:
+    """Held-out labels are the reviewer's alone, unless the owner handed the review to a model;
+    then the model is named."""
+    if delegated:
+        if ai.strip().lower() in ("", "none", NOT_STATED):
+            raise ValueError("a delegated review names the model that made it")
+        return
     split = getattr(example, "split", "train")  # experiment items have no split
     if split in HELD_OUT and ai.strip().lower() != "none":
         raise ValueError(f"{split} labels must be made without AI help: pass --ai none")
@@ -137,7 +143,8 @@ class Files:
         return example.debate != source[example.example_id]
 
     def record_verdict(self, example, winner: str, reason: str, clash: str = "",
-                       ai: str = NOT_STATED, scope: str | None = None) -> None:
+                       ai: str = NOT_STATED, scope: str | None = None,
+                       delegated: bool = False) -> None:
         """Append the reviewer's own verdict. A later one on the same text is not blind."""
         if self.verdict_for(example):
             raise ValueError(f"{blind_id(example.example_id)} already has a verdict")
@@ -145,7 +152,7 @@ class Files:
             raise ValueError("a verdict needs a winner (A or B) and a reason")
         if scope is not None and scope not in SCOPES.values():
             raise ValueError(f"the motion scope is one of {', '.join(SCOPES.values())}")
-        _require_independence(example, ai)
+        _require_independence(example, ai, delegated)
         _append(self.verdicts, {
             "example_id": example.example_id, "blind_id": blind_id(example.example_id),
             "winner": winner, "reason": reason.strip(), "decisive_clash": clash.strip(),
@@ -153,21 +160,25 @@ class Files:
             "debate": example.debate, "version": content_version(example.debate),
             "ai_assistance": ai.strip() or NOT_STATED, "time": _now()})
 
-    def decide(self, example: Example, decision: ReviewDecision, ai: str = NOT_STATED) -> None:
-        """Apply one decision and keep what was there before."""
+    def decide(self, example: Example, decision: ReviewDecision, ai: str = NOT_STATED,
+               one_pass: bool = False, delegated: bool = False) -> None:
+        """Apply one decision and keep what was there before.
+
+        A train example may be decided in one pass, without an own verdict before it.
+        """
         verdict = self.verdict_for(example)
-        if verdict is None:
+        if verdict is None and not (one_pass and example.split == "train"):
             raise ValueError("record your own verdict on this text first")
         if decision.status == "accepted" and example.review_status == "pending" \
                 and self.edited(example):
             raise ValueError("the stored judgement is of the earlier text; write a correction")
-        _require_independence(example, ai)
+        _require_independence(example, ai, delegated)
         reviewed = apply_review(example, decision)
         _append(self.decisions, {
             "example_id": example.example_id, "action": decision.status,
             "note": reviewed.note, "ai_assistance": ai.strip() or NOT_STATED,
             "new_t4_credit": decision.new_t4_credit,
-            "verdict": {k: verdict.get(k) for k in ("winner", "reason", "time")},
+            "verdict": verdict and {k: verdict.get(k) for k in ("winner", "reason", "time")},
             "before": dataclasses.asdict(example), "after": dataclasses.asdict(reviewed),
             "time": _now()})
         self.store(reviewed)
@@ -187,10 +198,12 @@ def _debate_lines(example: Example) -> list[str]:
                     for n, t in enumerate(example.debate["turns"], 1)]
 
 
-def render(example: Example, verdict: dict | None, edited: bool = False) -> str:
-    """One example as Markdown. Without a verdict, only the debate and a blind id."""
+def render(example: Example, verdict: dict | None, edited: bool = False,
+           one_pass: bool = False) -> str:
+    """One example as Markdown. Without a verdict, only the debate and a blind id, unless a
+    train example is reviewed in one pass."""
     name = blind_id(example.example_id)
-    if verdict is None:
+    if verdict is None and not (one_pass and example.split == "train"):
         return "\n\n".join([f"## {name}", *_debate_lines(example)]) + "\n"
 
     if edited and example.review_status == "pending":
@@ -206,7 +219,8 @@ def render(example: Example, verdict: dict | None, edited: bool = False) -> str:
     lines = [
         f"## {name} = {example.example_id} ({example.category}) — {example.review_status}",
         *_debate_lines(example),
-        f"**Your blind verdict:** {verdict['winner']} — {verdict['reason']}",
+        *([f"**Your blind verdict:** {verdict['winner']} — {verdict['reason']}"]
+          if verdict else []),
         f"**Planned:** {plan['intended_winner']} wins, loser {plan['flaw']}, {plan['margin']}",
         f"**Blind judge{judged}:** {example.judge_output['winner']} wins — planned vs judge: "
         f"{agrees}",
@@ -226,16 +240,18 @@ def _yes_no(answer: str) -> bool | None:
     return {"y": True, "yes": True, "n": False, "no": False}.get(answer.strip().lower())
 
 
-def _ask_decision(example: Example) -> ReviewDecision | None:
+def _ask_decision(example: Example, ask_t4: bool = True) -> ReviewDecision | None:
     """One decision from the keyboard; None skips the example."""
     choice = input("[a]ccept, [c]orrect, [r]eject, [s]kip, [q]uit: ").strip().lower()
     if choice == "q":
         raise KeyboardInterrupt
     if choice not in ("a", "c", "r"):
         return None
-    answer = input("does the judge's reasoning credit a new argument from T4? [y/n]: ")
-    if (credit := _yes_no(answer)) is None:
-        raise ValueError("answer y or n about T4")
+    credit = None
+    if ask_t4:
+        answer = input("does the judge's reasoning credit a new argument from T4? [y/n]: ")
+        if (credit := _yes_no(answer)) is None:
+            raise ValueError("answer y or n about T4")
     if choice == "a":
         return ReviewDecision("accepted", new_t4_credit=credit)
     if choice == "r":
