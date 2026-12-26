@@ -1,0 +1,57 @@
+{
+  "selected": "checkpoint-50",
+  "chosen_on": "validation",
+  "validation": {
+    "adapter": {
+      "examples": 20,
+      "correct": 12,
+      "accuracy": 0.6,
+      "correct_by_gold_winner": {
+        "A": "2/8",
+        "B": "10/12"
+      },
+      "predicted": {
+        "A": 4,
+        "B": 16
+      },
+      "strict_format": 15,
+      "unusable": 0,
+      "failed": [
+        "d-88b5d016",
+        "d-26546692",
+        "d-b25adbdf",
+        "d-c30a1e01",
+        "d-b0669d93",
+        "d-a0db7fb3",
+        "d-98e4d849",
+        "d-bb198604"
+      ],
+      "seconds_per_example": 6.92
+    },
+    "checkpoint-50": {
+      "examples": 20,
+      "correct": 14,
+      "accuracy": 0.7,
+      "correct_by_gold_winner": {
+        "A": "5/8",
+        "B": "9/12"
+      },
+      "predicted": {
+        "A": 7,
+        "B": 12,
+        "none": 1
+      },
+      "strict_format": 11,
+      "unusable": 1,
+      "failed": [
+        "d-88b5d016",
+        "d-b25adbdf",
+        "d-b0669d93",
+        "d-aefb293d",
+        "d-98e4d849",
+        "d-bb198604"
+      ],
+      "seconds_per_example": 7.69
+    }
+  }
+}

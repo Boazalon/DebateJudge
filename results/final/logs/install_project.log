@@ -1,0 +1,5 @@
+Using Python 3.13.18 environment at: /usr
+Resolved 1 package in 1ms
+Prepared 1 package in 269ms
+Installed 1 package in 1ms
+ + debatejudge==0.1.0 (from file:///content/DebateJudge)

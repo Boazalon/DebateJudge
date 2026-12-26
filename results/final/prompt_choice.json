@@ -1,0 +1,68 @@
+{
+  "prompt": "student.txt",
+  "sha256": "90bcd9303a0a2f6d384338f41603f0f2b5d7adcac5ebe5c8e81c585d4305cf41",
+  "chosen_on": "validation",
+  "generation": {
+    "max_new_tokens": 320,
+    "do_sample": false
+  },
+  "model": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "validation": {
+    "student.txt": {
+      "examples": 20,
+      "correct": 11,
+      "accuracy": 0.55,
+      "correct_by_gold_winner": {
+        "A": "0/8",
+        "B": "11/12"
+      },
+      "predicted": {
+        "A": 1,
+        "B": 19
+      },
+      "strict_format": 0,
+      "unusable": 0,
+      "failed": [
+        "d-88b5d016",
+        "d-26546692",
+        "d-5afb1ae2",
+        "d-b25adbdf",
+        "d-c30a1e01",
+        "d-b0669d93",
+        "d-a0db7fb3",
+        "d-90834468",
+        "d-bb198604"
+      ],
+      "seconds_per_example": 5.05
+    },
+    "student_v2.txt": {
+      "examples": 20,
+      "correct": 10,
+      "accuracy": 0.5,
+      "correct_by_gold_winner": {
+        "A": "5/8",
+        "B": "5/12"
+      },
+      "predicted": {
+        "B": 8,
+        "A": 12
+      },
+      "strict_format": 0,
+      "unusable": 0,
+      "failed": [
+        "d-5afb1ae2",
+        "d-4c2fe558",
+        "d-d4a89290",
+        "d-a0db7fb3",
+        "d-e9108645",
+        "d-1bc7ee2a",
+        "d-bc6b37be",
+        "d-90834468",
+        "d-5fe1fde5",
+        "d-98e4d849"
+      ],
+      "seconds_per_example": 5.13
+    }
+  }
+}
