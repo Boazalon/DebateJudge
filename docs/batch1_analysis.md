@@ -257,3 +257,14 @@ Reading (not shown by the test): the old prompt already states both rules the mo
 more instructions of the same kind are unlikely to remove the lean to B. `judge_v2.txt` is not
 adopted on this evidence. The judge criterion stays as set and is unmet. The labels do not
 depend on the judge, because the owner gives a blind verdict on every debate.
+
+## 8. Owner decisions before batch 2 (2026-12-25)
+
+- Keep the original `judge.txt`. `judge_v2.txt` and the test results are kept as a record. No
+  further experiment on the teacher.
+- Generate batch 2 (20 debates) with `writer_v2.txt`, the 6/6/4/2/2 mix, at most $0.06 and 60
+  attempts.
+- **Writer and judge are judged separately.** The judge criterion (17 of 20, no T4 credit) is
+  still measured and reported, and a miss stays a miss. No result of an earlier test is changed.
+- Keep every approved reviewed debate. No label is changed to reach a balance.
+- Stop after the checks before review. No further generation and no push.

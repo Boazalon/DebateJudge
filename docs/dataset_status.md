@@ -45,6 +45,30 @@ expanded form, and the raw replies are kept.
 
 Criteria and results: [batch1_evaluation.md](batch1_evaluation.md).
 
+## Batch 2: generated, not yet reviewed
+
+`data/train_b2.jsonl`, settings frozen in `data/generation_config_b2.json`: writer prompt
+`e6b97e04b646` (`writer_v2.txt`), judge prompt `6e1a4b23d763` (the original), flaws 6/6/4/2/2.
+
+| Check before review | Required | Result |
+|---|---|---|
+| Debates generated | 20 of 20 | 20 of 20 |
+| Attempts and cost | at most 60 and $0.06 | 47 and $0.012666 |
+| Writer replies accepted at once | at least 16 of 20 | **15 of 20, failed** |
+| Structure problems | none | 0 |
+| Most repeated three-word turn opening | at most 4 | 3 |
+| Unreviewed similar motions across splits | none | 0 |
+| Longer side as the plan asked | reported only | 11 of 20 |
+
+The batch therefore already misses one writer criterion, whatever the review shows.
+
+- 6 writer replies were rejected (5 debates): 2 without exactly 4 turns, 4 cut off at the
+  1200 token limit inside an unfinished string, with repeated characters. One judge request
+  returned an empty answer. All were retried. Batch 1 had no rejection; the new output format
+  is the likely cause, which was not tested.
+- The length request did not work: the asked side was longer in 11 of 20 and the asked
+  closing turn in 9 of 20, about what chance gives.
+
 ## Not built yet
 
 Generating a replacement for a rejected debate. A debate can already be edited and judged again
