@@ -1,0 +1,52 @@
+{
+  "frozen_at": "2026-12-25T15:39:11+00:00",
+  "batch": 2,
+  "model": "google/gemma-4-31b-it",
+  "provider": "primeintellect/fp8",
+  "seed": 20261226,
+  "writer_version": "e6b97e04b646",
+  "judge_version": "6e1a4b23d763",
+  "judge_repair_version": "d0866c8af2c5",
+  "writer_options": {
+    "reasoning": false,
+    "max_tokens": 1200,
+    "temperature": 1.0
+  },
+  "judge_options": {
+    "reasoning": true,
+    "max_tokens": 6000,
+    "temperature": 0.2
+  },
+  "families": [
+    "m004",
+    "m030",
+    "m036",
+    "m062",
+    "m077",
+    "m094",
+    "m098",
+    "m119",
+    "m132",
+    "m145"
+  ],
+  "plan_sha256": "4bb41be9a51db71358156cf6600a8591f146bc02648190bbeb0049816fd488f7",
+  "max_attempts": 60,
+  "max_cost": 0.06,
+  "criteria": {
+    "before_review": {
+      "generated": 20,
+      "writer_first_try_min": 16,
+      "turn_opening_repeats_max": 4
+    },
+    "after_review": {
+      "verdict_matches_plan_min": 17,
+      "opposite_winners_min": 8,
+      "debates_replaced_or_edited_max": 2,
+      "length_shortcut_range": [
+        0.4,
+        0.6
+      ],
+      "also_required": "no change of motion scope, the judge agrees in at least 5 of 6, no credit for a new T4 argument"
+    }
+  }
+}
