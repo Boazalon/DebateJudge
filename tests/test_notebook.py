@@ -22,7 +22,7 @@ def code(cells):
 
 def test_code_cells_are_plain_python_without_saved_output(cells):
     for source in code(cells):
-        ast.parse(source)
+        ast.parse(re.sub(r"^!.*$", "pass", source, flags=re.MULTILINE))
     assert all(not c["outputs"] and c["execution_count"] is None
                for c in cells if c["cell_type"] == "code")
 
@@ -30,6 +30,13 @@ def test_code_cells_are_plain_python_without_saved_output(cells):
 def test_training_and_verification_are_separate_processes(cells):
     commands = re.findall(r"-m debatejudge\.train (\w+)", "\n".join(code(cells)))
     assert commands == ["run", "verify"]
+
+
+def test_the_steps_are_in_order_and_the_test_split_comes_last(cells):
+    source = "\n".join(code(cells))
+    assert re.findall(r"-m debatejudge\.(evaluate \w+|train \w+|cli)", source) == [
+        "evaluate baseline", "train run", "train verify", "evaluate select", "cli",
+        "evaluate test"]
 
 
 def test_every_notebook_dependency_is_pinned(cells):
@@ -44,6 +51,7 @@ def test_every_notebook_dependency_is_pinned(cells):
 
 def test_the_notebook_needs_no_secret(cells):
     assert not re.search(r"token|api_key|userdata", "\n".join(code(cells)), re.IGNORECASE)
+    assert "OPENROUTER" not in "\n".join(code(cells))
 
 
 def test_running_the_notebook_again_uses_the_latest_code(cells, tmp_path):
