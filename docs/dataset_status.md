@@ -1,6 +1,7 @@
 # Full dataset: status and provenance
 
-State on 2026-12-25: **first batch reviewed, and it failed its criteria**
+State on 2026-12-26: **the final splits are exported** (see below). History: the first batch was
+reviewed on 2026-12-25, and **it failed its criteria**
 ([batch1_analysis.md](batch1_analysis.md)). 18 debates are approved and 2 are rejected. Only
 `accepted` or `corrected` examples may be used for training.
 
@@ -73,3 +74,93 @@ The batch therefore already misses one writer criterion, whatever the review sho
 
 Generating a replacement for a rejected debate. A debate can already be edited and judged again
 by hand through the review tool. Replacements need their own approval.
+
+## Completion (approved 2026-12-26)
+
+Plan and budget: [plan.md](plan.md). Settings frozen before the first request in
+`data/generation_config_completion.json`: the same model and provider, the original
+`writer.txt` and `judge.txt`, at most $0.40 and 400 attempts.
+
+| Part | File | Debates |
+|---|---|---|
+| train | `data/train_b3.jsonl` | 60 |
+| validation | `data/validation_b3.jsonl` | 20 plus 4 spare |
+| test | `data/test_b3.jsonl` | 30 plus 6 spare |
+| train reserve | `data/train_b4.jsonl` | 10, generated only if train falls short of 100 |
+
+Split isolation:
+
+- The 12 pilot debates count as train. Their families are in no other split (checked by
+  `completion check`, which also compares turns across all files).
+- The spare held-out families come from the bank's reserve, and from two train families that
+  never had a debate (`m095`, `m017`).
+- Three reserve families were left out before generation: `m024` (the arguments of `m058` in
+  train transfer to it), `m007` and `m059` (word overlap with a validation motion).
+- Planned winners of validation and test are shuffled, so the review order does not reveal them.
+- Found after generation: `m017` (autonomous weapons, test) and `m091` (autonomous transport,
+  train) share words. `m017` is excluded from the review and the splits, so 35 test debates
+  remain. It was not in the last similarity scan before generation.
+
+## Generation result (2026-12-26)
+
+| Item | Value |
+|---|---|
+| Debates | 120 of 120, none failed |
+| Attempts | 248 of 400 |
+| Cost | $0.060155 of $0.40 |
+| Automatically rejected replies, retried | 4 writer or judge replies, 4 empty answers |
+| Structure and split isolation checks | no problems |
+
+## Final splits (2026-12-26)
+
+| Split | Debates | Winner A / B | SHA-256 |
+|---|---|---|---|
+| train | 100 | 40 / 60 | `8ab35e8cab1bbdb08bfa6a815be0b020138af84cdabbfdf2f5e527fc7e2b59ac` |
+| validation | 20 | 8 / 12 | `b6e59603f3bb5e417c27e83531ce5b45a2e6f81af4cbbd530c01e63d1a1328e8` |
+| test | 30 | 13 / 17 | `cf72ced0f06aa11e7f3b1ea2fd49cb940e665a98b7573a82c1aeaf5299e1872b` |
+
+Files in `data/splits/`, written by `final_review export`. **The test split is frozen** at the hash
+above; check with `cd data/splits && shasum -a 256 -c SHA256SUMS`. Verified independently of the
+export (`results/logs/splits_verification.log`): sizes, strict output format, all approved, no
+family or turn shared between splits, no duplicate id, all 10 categories in every split, no
+unreviewed similar motions, no test text in a prompt.
+
+## Where the labels come from
+
+| Split | Source of the decision | Debates |
+|---|---|---|
+| train | owner, no AI help (batch 1) | 18 |
+| train | owner approved, with AI drafting or assistance (pilot) | 12 |
+| train | AI only: Claude Sonnet 5.6 | 70 |
+| validation | AI only: blind winner by Claude Opus 5.6; labels checked by Opus 8, Sonnet 12 | 20 |
+| test | AI only: blind winner by Claude Opus 5.6; labels checked by Opus 9, Sonnet 21 | 30 |
+
+The teacher (`google/gemma-4-31b-it`) wrote the debates and first labels. No person reviewed the
+120 AI decisions before the import; the owner approved the import. Every exported AI-reviewed
+example says so in its `note`, and its history names each model.
+
+**Limits of these labels**
+
+- Validation and test are **not human ground truth**. The final comparison measures agreement
+  with the reviewing model, and both reviewers are Claude models.
+- The reviewers marked their own confidence `low` on 45 of 70 train, 14 of 20 validation and 18
+  of 30 test debates. Many of these debates are close.
+- Winners lean to B. Always answering B scores 17/30 on test, so report accuracy per gold side.
+- An Opus safety classifier stopped 6 of 7 review subagents; the remaining 120 debates went to a
+  Sonnet session, with the Opus results unchanged.
+
+Reviewer prompt: [ai_review_prompt.md](ai_review_prompt.md). Inputs and raw results:
+`data/ai_review/`. Corrections to show: [correction_examples.md](correction_examples.md).
+
+## Commands
+
+    uv run python -m debatejudge.completion run      # paid; resumes where it stopped
+    uv run python -m debatejudge.completion check    # counts, structure, split isolation
+    uv run python -m debatejudge.final_review status
+    uv run python -m debatejudge.final_review train --ai none      # or the AI help used
+    uv run python -m debatejudge.final_review validation --ai none
+    uv run python -m debatejudge.final_review test --ai none
+    uv run python -m debatejudge.final_review export  # writes data/splits/
+
+Evidence: the generation log is `results/logs/completion_generation.log`; every correction and
+rejection, with the example before and after, is in `data/*_decisions.jsonl`.
