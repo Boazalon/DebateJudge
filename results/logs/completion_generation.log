@@ -1,0 +1,758 @@
+2026-12-26 12:12:32,876 INFO __main__: 120 debates, worst case without retries $0.3038, cap $0.40
+2026-12-26 12:12:33,189 INFO httpx: HTTP Request: GET https://openrouter.ai/api/v1/key "HTTP/1.1 200 OK"
+2026-12-26 12:12:33,208 INFO httpx: HTTP Request: GET https://openrouter.ai/api/v1/credits "HTTP/1.1 403 Forbidden"
+2026-12-26 12:12:33,212 INFO __main__: generating train: 60 debates
+2026-12-26 12:12:33,212 INFO debatejudge.teacher: request attempt 1/400 to google/gemma-4-31b-it
+2026-12-26 12:12:36,227 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:12:38,677 INFO debatejudge.teacher: attempt 1 succeeded in 5.5s, 769+336 tokens, cost 9.2037e-05
+2026-12-26 12:12:38,678 INFO debatejudge.teacher: request attempt 2/400 to google/gemma-4-31b-it
+2026-12-26 12:12:41,801 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:12:55,448 INFO debatejudge.teacher: attempt 2 succeeded in 16.8s, 1150+1966 tokens, cost 0.000307406
+2026-12-26 12:12:55,450 INFO debatejudge.teacher: request attempt 3/400 to google/gemma-4-31b-it
+2026-12-26 12:12:58,467 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:13:07,402 INFO debatejudge.teacher: attempt 3 succeeded in 12.0s, 766+1200 tokens, cost 0.000192054
+2026-12-26 12:13:07,402 WARNING debatejudge.generate: d-c403bb43 writer reply rejected: Expecting ':' delimiter: line 1 column 2412 (char 2411)
+2026-12-26 12:13:07,403 INFO debatejudge.teacher: request attempt 4/400 to google/gemma-4-31b-it
+2026-12-26 12:13:09,787 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:13:09,787 INFO debatejudge.teacher: attempt 4 succeeded in 2.4s, 1214+332 tokens, cost 9.9878e-05
+2026-12-26 12:13:09,789 INFO debatejudge.teacher: request attempt 5/400 to google/gemma-4-31b-it
+2026-12-26 12:13:12,805 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:13:26,786 INFO debatejudge.teacher: attempt 5 succeeded in 17.0s, 1146+2015 tokens, cost 0.000312814
+2026-12-26 12:13:26,789 INFO debatejudge.teacher: request attempt 6/400 to google/gemma-4-31b-it
+2026-12-26 12:13:29,806 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:13:32,303 INFO debatejudge.teacher: attempt 6 succeeded in 5.5s, 764+350 tokens, cost 9.3316e-05
+2026-12-26 12:13:32,305 INFO debatejudge.teacher: request attempt 7/400 to google/gemma-4-31b-it
+2026-12-26 12:13:35,321 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:13:52,203 INFO debatejudge.teacher: attempt 7 succeeded in 19.9s, 1167+1831 tokens, cost 0.000292919
+2026-12-26 12:13:52,205 INFO debatejudge.teacher: request attempt 8/400 to google/gemma-4-31b-it
+2026-12-26 12:13:55,251 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:13:57,875 INFO debatejudge.teacher: attempt 8 succeeded in 5.7s, 765+352 tokens, cost 9.3617e-05
+2026-12-26 12:13:57,877 INFO debatejudge.teacher: request attempt 9/400 to google/gemma-4-31b-it
+2026-12-26 12:14:00,985 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:14:19,861 INFO debatejudge.teacher: attempt 9 succeeded in 22.0s, 1169+1831 tokens, cost 0.000293057
+2026-12-26 12:14:19,864 INFO debatejudge.teacher: request attempt 10/400 to google/gemma-4-31b-it
+2026-12-26 12:14:22,880 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:14:27,220 INFO debatejudge.teacher: attempt 10 succeeded in 7.4s, 759+348 tokens, cost 9.2739e-05
+2026-12-26 12:14:27,222 INFO debatejudge.teacher: request attempt 11/400 to google/gemma-4-31b-it
+2026-12-26 12:14:30,236 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:14:55,669 INFO debatejudge.teacher: attempt 11 succeeded in 28.4s, 1162+2852 tokens, cost 0.00041101
+2026-12-26 12:14:55,673 INFO debatejudge.teacher: request attempt 12/400 to google/gemma-4-31b-it
+2026-12-26 12:14:58,690 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:15:01,533 INFO debatejudge.teacher: attempt 12 succeeded in 5.9s, 769+333 tokens, cost 9.1689e-05
+2026-12-26 12:15:01,535 INFO debatejudge.teacher: request attempt 13/400 to google/gemma-4-31b-it
+2026-12-26 12:15:04,556 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:15:15,017 INFO debatejudge.teacher: attempt 13 succeeded in 13.5s, 1147+1631 tokens, cost 0.000268339
+2026-12-26 12:15:15,022 INFO debatejudge.teacher: request attempt 14/400 to google/gemma-4-31b-it
+2026-12-26 12:15:18,066 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:15:21,537 INFO debatejudge.teacher: attempt 14 succeeded in 6.5s, 767+347 tokens, cost 9.3175e-05
+2026-12-26 12:15:21,540 INFO debatejudge.teacher: request attempt 15/400 to google/gemma-4-31b-it
+2026-12-26 12:15:24,559 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:15:39,565 INFO debatejudge.teacher: attempt 15 succeeded in 18.0s, 1163+2047 tokens, cost 0.000317699
+2026-12-26 12:15:39,569 INFO debatejudge.teacher: request attempt 16/400 to google/gemma-4-31b-it
+2026-12-26 12:15:42,586 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:15:43,978 INFO debatejudge.teacher: attempt 16 succeeded in 4.4s, 768+313 tokens, cost 6.69e-05
+2026-12-26 12:15:43,980 INFO debatejudge.teacher: request attempt 17/400 to google/gemma-4-31b-it
+2026-12-26 12:15:47,071 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:15:54,264 INFO debatejudge.teacher: attempt 17 succeeded in 10.3s, 1129+1299 tokens, cost 0.000206185
+2026-12-26 12:15:54,267 INFO debatejudge.teacher: request attempt 18/400 to google/gemma-4-31b-it
+2026-12-26 12:15:57,387 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:16:01,407 INFO debatejudge.teacher: attempt 18 succeeded in 7.1s, 772+356 tokens, cost 9.4564e-05
+2026-12-26 12:16:01,410 INFO debatejudge.teacher: request attempt 19/400 to google/gemma-4-31b-it
+2026-12-26 12:16:04,427 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:16:13,512 INFO debatejudge.teacher: attempt 19 succeeded in 12.1s, 1173+1282 tokens, cost 0.000229649
+2026-12-26 12:16:13,517 INFO debatejudge.teacher: request attempt 20/400 to google/gemma-4-31b-it
+2026-12-26 12:16:16,564 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:16:19,430 INFO debatejudge.teacher: attempt 20 succeeded in 5.9s, 757+366 tokens, cost 9.4689e-05
+2026-12-26 12:16:19,431 WARNING debatejudge.generate: d-412c83ed writer reply rejected: the reply needs a list of exactly 4 turns
+2026-12-26 12:16:19,431 INFO debatejudge.teacher: request attempt 21/400 to google/gemma-4-31b-it
+2026-12-26 12:16:21,785 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:16:21,786 INFO debatejudge.teacher: attempt 21 succeeded in 2.4s, 1157+344 tokens, cost 9.7337e-05
+2026-12-26 12:16:21,789 INFO debatejudge.teacher: request attempt 22/400 to google/gemma-4-31b-it
+2026-12-26 12:16:24,807 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:16:31,004 INFO debatejudge.teacher: attempt 22 succeeded in 9.2s, 1161+909 tokens, cost 0.000185553
+2026-12-26 12:16:31,008 INFO debatejudge.teacher: request attempt 23/400 to google/gemma-4-31b-it
+2026-12-26 12:16:34,163 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:16:37,886 INFO debatejudge.teacher: attempt 23 succeeded in 6.9s, 771+325 tokens, cost 9.0899e-05
+2026-12-26 12:16:37,889 INFO debatejudge.teacher: request attempt 24/400 to google/gemma-4-31b-it
+2026-12-26 12:16:40,905 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:17:13,950 INFO debatejudge.teacher: attempt 24 succeeded in 36.1s, 1141+3517 tokens, cost 0.000486701
+2026-12-26 12:17:13,961 INFO debatejudge.teacher: request attempt 25/400 to google/gemma-4-31b-it
+2026-12-26 12:17:17,083 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:17:20,468 INFO debatejudge.teacher: attempt 25 succeeded in 6.5s, 768+326 tokens, cost 9.0808e-05
+2026-12-26 12:17:20,472 INFO debatejudge.teacher: request attempt 26/400 to google/gemma-4-31b-it
+2026-12-26 12:17:23,490 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:17:40,187 INFO debatejudge.teacher: attempt 26 succeeded in 19.7s, 1142+2484 tokens, cost 0.000366942
+2026-12-26 12:17:40,192 INFO debatejudge.teacher: request attempt 27/400 to google/gemma-4-31b-it
+2026-12-26 12:17:43,296 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:17:46,718 INFO debatejudge.teacher: attempt 27 succeeded in 6.5s, 765+316 tokens, cost 8.9441e-05
+2026-12-26 12:17:46,721 INFO debatejudge.teacher: request attempt 28/400 to google/gemma-4-31b-it
+2026-12-26 12:17:49,824 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:18:23,309 INFO debatejudge.teacher: attempt 28 succeeded in 36.6s, 1134+4150 tokens, cost 0.000559646
+2026-12-26 12:18:23,314 INFO debatejudge.teacher: request attempt 29/400 to google/gemma-4-31b-it
+2026-12-26 12:18:26,327 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:18:28,569 INFO debatejudge.teacher: attempt 29 succeeded in 5.3s, 766+326 tokens, cost 6.827e-05
+2026-12-26 12:18:28,572 INFO debatejudge.teacher: request attempt 30/400 to google/gemma-4-31b-it
+2026-12-26 12:18:31,614 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:18:53,423 INFO debatejudge.teacher: attempt 30 succeeded in 24.9s, 1144+2875 tokens, cost 0.000412436
+2026-12-26 12:18:53,427 INFO debatejudge.teacher: request attempt 31/400 to google/gemma-4-31b-it
+2026-12-26 12:18:56,449 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:18:59,077 INFO debatejudge.teacher: attempt 31 succeeded in 5.6s, 762+334 tokens, cost 9.1322e-05
+2026-12-26 12:18:59,080 INFO debatejudge.teacher: request attempt 32/400 to google/gemma-4-31b-it
+2026-12-26 12:19:02,097 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:19:20,647 INFO debatejudge.teacher: attempt 32 succeeded in 21.6s, 1151+2144 tokens, cost 0.000305723
+2026-12-26 12:19:20,653 INFO debatejudge.teacher: request attempt 33/400 to google/gemma-4-31b-it
+2026-12-26 12:19:23,750 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:19:26,583 INFO debatejudge.teacher: attempt 33 succeeded in 5.9s, 772+354 tokens, cost 9.4332e-05
+2026-12-26 12:19:26,586 INFO debatejudge.teacher: request attempt 34/400 to google/gemma-4-31b-it
+2026-12-26 12:19:29,601 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:20:05,636 INFO debatejudge.teacher: attempt 34 succeeded in 39.1s, 1171+4158 tokens, cost 0.000563127
+2026-12-26 12:20:05,644 INFO debatejudge.teacher: request attempt 35/400 to google/gemma-4-31b-it
+2026-12-26 12:20:08,712 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:20:10,653 INFO debatejudge.teacher: attempt 35 succeeded in 5.0s, 766+332 tokens, cost 9.1366e-05
+2026-12-26 12:20:10,659 INFO debatejudge.teacher: request attempt 36/400 to google/gemma-4-31b-it
+2026-12-26 12:20:13,679 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:20:25,518 INFO debatejudge.teacher: attempt 36 succeeded in 14.9s, 1147+1523 tokens, cost 0.000255811
+2026-12-26 12:20:25,527 INFO debatejudge.teacher: request attempt 37/400 to google/gemma-4-31b-it
+2026-12-26 12:20:28,548 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:20:31,337 INFO debatejudge.teacher: attempt 37 succeeded in 5.8s, 767+344 tokens, cost 9.2827e-05
+2026-12-26 12:20:31,342 INFO debatejudge.teacher: request attempt 38/400 to google/gemma-4-31b-it
+2026-12-26 12:20:34,370 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:20:43,527 INFO debatejudge.teacher: attempt 38 succeeded in 12.2s, 1159+1431 tokens, cost 0.000223567
+2026-12-26 12:20:43,539 INFO debatejudge.teacher: request attempt 39/400 to google/gemma-4-31b-it
+2026-12-26 12:20:46,563 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:20:49,501 INFO debatejudge.teacher: attempt 39 succeeded in 6.0s, 772+355 tokens, cost 9.4448e-05
+2026-12-26 12:20:49,515 INFO debatejudge.teacher: request attempt 40/400 to google/gemma-4-31b-it
+2026-12-26 12:20:52,639 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:21:06,837 INFO debatejudge.teacher: attempt 40 succeeded in 17.3s, 1172+2134 tokens, cost 0.000328412
+2026-12-26 12:21:06,848 INFO debatejudge.teacher: request attempt 41/400 to google/gemma-4-31b-it
+2026-12-26 12:21:09,866 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:21:12,503 INFO debatejudge.teacher: attempt 41 succeeded in 5.7s, 757+329 tokens, cost 9.0397e-05
+2026-12-26 12:21:12,508 INFO debatejudge.teacher: request attempt 42/400 to google/gemma-4-31b-it
+2026-12-26 12:21:15,675 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:21:57,347 INFO debatejudge.teacher: attempt 42 succeeded in 44.8s, 1146+5560 tokens, cost 0.000724034
+2026-12-26 12:21:57,365 INFO debatejudge.teacher: request attempt 43/400 to google/gemma-4-31b-it
+2026-12-26 12:22:00,427 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:22:05,350 INFO debatejudge.teacher: attempt 43 succeeded in 8.0s, 764+327 tokens, cost 9.0648e-05
+2026-12-26 12:22:05,355 INFO debatejudge.teacher: request attempt 44/400 to google/gemma-4-31b-it
+2026-12-26 12:22:08,614 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:22:21,936 INFO debatejudge.teacher: attempt 44 succeeded in 16.6s, 1144+1090 tokens, cost 0.000205376
+2026-12-26 12:22:21,944 INFO debatejudge.teacher: request attempt 45/400 to google/gemma-4-31b-it
+2026-12-26 12:22:24,976 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:22:28,900 INFO debatejudge.teacher: attempt 45 succeeded in 7.0s, 765+346 tokens, cost 9.2921e-05
+2026-12-26 12:22:28,905 INFO debatejudge.teacher: request attempt 46/400 to google/gemma-4-31b-it
+2026-12-26 12:22:31,962 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:22:40,346 INFO debatejudge.teacher: attempt 46 succeeded in 11.4s, 1163+1223 tokens, cost 0.000222115
+2026-12-26 12:22:40,354 INFO debatejudge.teacher: request attempt 47/400 to google/gemma-4-31b-it
+2026-12-26 12:22:43,376 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:22:47,603 INFO debatejudge.teacher: attempt 47 succeeded in 7.2s, 760+363 tokens, cost 9.4548e-05
+2026-12-26 12:22:47,615 INFO debatejudge.teacher: request attempt 48/400 to google/gemma-4-31b-it
+2026-12-26 12:22:50,651 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:23:11,194 INFO debatejudge.teacher: attempt 48 succeeded in 23.6s, 1178+2089 tokens, cost 0.000323606
+2026-12-26 12:23:11,207 INFO debatejudge.teacher: request attempt 49/400 to google/gemma-4-31b-it
+2026-12-26 12:23:14,245 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:23:17,334 INFO debatejudge.teacher: attempt 49 succeeded in 6.1s, 770+357 tokens, cost 9.4542e-05
+2026-12-26 12:23:17,343 INFO debatejudge.teacher: request attempt 50/400 to google/gemma-4-31b-it
+2026-12-26 12:23:20,501 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:23:40,574 INFO debatejudge.teacher: attempt 50 succeeded in 23.2s, 1172+2462 tokens, cost 0.00036646
+2026-12-26 12:23:40,588 INFO debatejudge.teacher: request attempt 51/400 to google/gemma-4-31b-it
+2026-12-26 12:23:43,636 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:23:46,049 INFO debatejudge.teacher: attempt 51 succeeded in 5.5s, 770+327 tokens, cost 9.1062e-05
+2026-12-26 12:23:46,056 INFO debatejudge.teacher: request attempt 52/400 to google/gemma-4-31b-it
+2026-12-26 12:23:49,192 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:23:55,811 INFO debatejudge.teacher: attempt 52 succeeded in 9.8s, 1146+1172 tokens, cost 0.000215026
+2026-12-26 12:23:55,823 INFO debatejudge.teacher: request attempt 53/400 to google/gemma-4-31b-it
+2026-12-26 12:23:58,844 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:24:02,626 INFO debatejudge.teacher: attempt 53 succeeded in 6.8s, 771+336 tokens, cost 9.2175e-05
+2026-12-26 12:24:02,632 INFO debatejudge.teacher: request attempt 54/400 to google/gemma-4-31b-it
+2026-12-26 12:24:05,693 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:24:37,107 INFO debatejudge.teacher: attempt 54 succeeded in 34.5s, 1155+4002 tokens, cost 0.000543927
+2026-12-26 12:24:37,164 INFO debatejudge.teacher: request attempt 55/400 to google/gemma-4-31b-it
+2026-12-26 12:24:40,189 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:24:42,701 INFO debatejudge.teacher: attempt 55 succeeded in 5.5s, 770+354 tokens, cost 9.4194e-05
+2026-12-26 12:24:42,716 INFO debatejudge.teacher: request attempt 56/400 to google/gemma-4-31b-it
+2026-12-26 12:24:45,902 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:25:07,394 INFO debatejudge.teacher: attempt 56 succeeded in 24.7s, 1169+2889 tokens, cost 0.000393385
+2026-12-26 12:25:07,416 INFO debatejudge.teacher: request attempt 57/400 to google/gemma-4-31b-it
+2026-12-26 12:25:10,458 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:25:15,198 INFO debatejudge.teacher: attempt 57 succeeded in 7.8s, 755+348 tokens, cost 7.0063e-05
+2026-12-26 12:25:15,206 INFO debatejudge.teacher: request attempt 58/400 to google/gemma-4-31b-it
+2026-12-26 12:25:18,363 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:25:27,652 INFO debatejudge.teacher: attempt 58 succeeded in 12.4s, 1163+1114 tokens, cost 0.000209471
+2026-12-26 12:25:27,663 INFO debatejudge.teacher: request attempt 59/400 to google/gemma-4-31b-it
+2026-12-26 12:25:30,963 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:25:32,619 INFO debatejudge.teacher: attempt 59 succeeded in 5.0s, 770+337 tokens, cost 9.2222e-05
+2026-12-26 12:25:32,629 INFO debatejudge.teacher: request attempt 60/400 to google/gemma-4-31b-it
+2026-12-26 12:25:35,667 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:26:05,860 INFO debatejudge.teacher: attempt 60 succeeded in 33.2s, 1152+3676 tokens, cost 0.000505904
+2026-12-26 12:26:05,882 INFO debatejudge.teacher: request attempt 61/400 to google/gemma-4-31b-it
+2026-12-26 12:26:08,905 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:26:11,282 INFO debatejudge.teacher: attempt 61 succeeded in 5.4s, 767+329 tokens, cost 6.8687e-05
+2026-12-26 12:26:11,292 INFO debatejudge.teacher: request attempt 62/400 to google/gemma-4-31b-it
+2026-12-26 12:26:14,478 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:26:26,731 INFO debatejudge.teacher: attempt 62 succeeded in 15.4s, 1144+1453 tokens, cost 0.000247484
+2026-12-26 12:26:26,749 INFO debatejudge.teacher: request attempt 63/400 to google/gemma-4-31b-it
+2026-12-26 12:26:29,779 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:26:32,799 INFO debatejudge.teacher: attempt 63 succeeded in 6.1s, 764+335 tokens, cost 9.1576e-05
+2026-12-26 12:26:32,806 INFO debatejudge.teacher: request attempt 64/400 to google/gemma-4-31b-it
+2026-12-26 12:26:35,916 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:26:57,427 INFO debatejudge.teacher: attempt 64 succeeded in 24.6s, 1152+2595 tokens, cost 0.000380508
+2026-12-26 12:26:57,446 INFO debatejudge.teacher: request attempt 65/400 to google/gemma-4-31b-it
+2026-12-26 12:27:00,562 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:27:07,108 INFO debatejudge.teacher: attempt 65 succeeded in 9.7s, 765+339 tokens, cost 6.9709e-05
+2026-12-26 12:27:07,122 INFO debatejudge.teacher: request attempt 66/400 to google/gemma-4-31b-it
+2026-12-26 12:27:10,187 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:27:36,410 INFO debatejudge.teacher: attempt 66 succeeded in 29.3s, 1156+3658 tokens, cost 0.000504092
+2026-12-26 12:27:36,430 INFO debatejudge.teacher: request attempt 67/400 to google/gemma-4-31b-it
+2026-12-26 12:27:39,471 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:27:43,180 INFO debatejudge.teacher: attempt 67 succeeded in 6.7s, 761+344 tokens, cost 9.2413e-05
+2026-12-26 12:27:43,189 INFO debatejudge.teacher: request attempt 68/400 to google/gemma-4-31b-it
+2026-12-26 12:27:46,209 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:28:00,656 INFO debatejudge.teacher: attempt 68 succeeded in 17.5s, 1160+1834 tokens, cost 0.000292784
+2026-12-26 12:28:00,690 INFO debatejudge.teacher: request attempt 69/400 to google/gemma-4-31b-it
+2026-12-26 12:28:03,736 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:28:06,411 INFO debatejudge.teacher: attempt 69 succeeded in 5.7s, 771+345 tokens, cost 9.3219e-05
+2026-12-26 12:28:06,421 INFO debatejudge.teacher: request attempt 70/400 to google/gemma-4-31b-it
+2026-12-26 12:28:09,453 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:28:43,680 INFO debatejudge.teacher: attempt 70 succeeded in 37.3s, 1161+4150 tokens, cost 0.000561509
+2026-12-26 12:28:43,696 INFO debatejudge.teacher: request attempt 71/400 to google/gemma-4-31b-it
+2026-12-26 12:28:46,714 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:28:48,912 INFO debatejudge.teacher: attempt 71 succeeded in 5.2s, 764+286 tokens, cost 6.3492e-05
+2026-12-26 12:28:48,925 INFO debatejudge.teacher: request attempt 72/400 to google/gemma-4-31b-it
+2026-12-26 12:28:51,975 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:29:14,299 INFO debatejudge.teacher: attempt 72 succeeded in 25.4s, 1099+2679 tokens, cost 0.000386595
+2026-12-26 12:29:14,329 INFO debatejudge.teacher: request attempt 73/400 to google/gemma-4-31b-it
+2026-12-26 12:29:17,469 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:29:19,527 INFO debatejudge.teacher: attempt 73 succeeded in 5.2s, 765+338 tokens, cost 9.1993e-05
+2026-12-26 12:29:19,539 INFO debatejudge.teacher: request attempt 74/400 to google/gemma-4-31b-it
+2026-12-26 12:29:22,646 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:29:27,904 INFO debatejudge.teacher: attempt 74 succeeded in 8.4s, 1151+915 tokens, cost 0.000185559
+2026-12-26 12:29:27,916 INFO debatejudge.teacher: request attempt 75/400 to google/gemma-4-31b-it
+2026-12-26 12:29:30,943 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:29:33,658 INFO debatejudge.teacher: attempt 75 succeeded in 5.7s, 768+325 tokens, cost 9.0692e-05
+2026-12-26 12:29:33,670 INFO debatejudge.teacher: request attempt 76/400 to google/gemma-4-31b-it
+2026-12-26 12:29:36,695 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:29:47,302 INFO debatejudge.teacher: attempt 76 succeeded in 13.6s, 1138+1327 tokens, cost 0.000232454
+2026-12-26 12:29:47,328 INFO debatejudge.teacher: request attempt 77/400 to google/gemma-4-31b-it
+2026-12-26 12:29:50,433 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:29:53,824 INFO debatejudge.teacher: attempt 77 succeeded in 6.5s, 753+336 tokens, cost 6.8533e-05
+2026-12-26 12:29:53,835 INFO debatejudge.teacher: request attempt 78/400 to google/gemma-4-31b-it
+2026-12-26 12:29:56,874 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:30:19,910 INFO debatejudge.teacher: attempt 78 succeeded in 26.1s, 1149+2597 tokens, cost 0.000380533
+2026-12-26 12:30:19,941 INFO debatejudge.teacher: request attempt 79/400 to google/gemma-4-31b-it
+2026-12-26 12:30:22,969 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:30:25,881 INFO debatejudge.teacher: attempt 79 succeeded in 5.9s, 768+331 tokens, cost 9.1388e-05
+2026-12-26 12:30:25,896 INFO debatejudge.teacher: request attempt 80/400 to google/gemma-4-31b-it
+2026-12-26 12:30:28,924 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:30:54,457 INFO debatejudge.teacher: attempt 80 succeeded in 28.6s, 1144+3420 tokens, cost 0.000475656
+2026-12-26 12:30:54,474 INFO debatejudge.teacher: request attempt 81/400 to google/gemma-4-31b-it
+2026-12-26 12:30:57,544 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:31:01,744 INFO debatejudge.teacher: attempt 81 succeeded in 7.3s, 765+334 tokens, cost 9.1529e-05
+2026-12-26 12:31:01,757 INFO debatejudge.teacher: request attempt 82/400 to google/gemma-4-31b-it
+2026-12-26 12:31:04,786 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:31:14,160 INFO debatejudge.teacher: attempt 82 succeeded in 12.4s, 1147+1108 tokens, cost 0.000207671
+2026-12-26 12:31:14,180 INFO debatejudge.teacher: request attempt 83/400 to google/gemma-4-31b-it
+2026-12-26 12:31:17,485 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:31:19,864 INFO debatejudge.teacher: attempt 83 succeeded in 5.7s, 758+330 tokens, cost 9.0582e-05
+2026-12-26 12:31:19,878 INFO debatejudge.teacher: request attempt 84/400 to google/gemma-4-31b-it
+2026-12-26 12:31:22,910 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:31:50,684 INFO debatejudge.teacher: attempt 84 succeeded in 30.8s, 1143+3313 tokens, cost 0.000440775
+2026-12-26 12:31:50,723 INFO debatejudge.teacher: request attempt 85/400 to google/gemma-4-31b-it
+2026-12-26 12:31:53,835 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:31:57,117 INFO debatejudge.teacher: attempt 85 succeeded in 6.4s, 768+326 tokens, cost 9.0808e-05
+2026-12-26 12:31:57,134 INFO debatejudge.teacher: request attempt 86/400 to google/gemma-4-31b-it
+2026-12-26 12:32:00,189 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:32:23,160 INFO debatejudge.teacher: attempt 86 succeeded in 26.0s, 1139+2891 tokens, cost 0.000413947
+2026-12-26 12:32:23,190 INFO debatejudge.teacher: request attempt 87/400 to google/gemma-4-31b-it
+2026-12-26 12:32:26,207 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:32:28,452 INFO debatejudge.teacher: attempt 87 succeeded in 5.3s, 769+331 tokens, cost 9.1457e-05
+2026-12-26 12:32:28,463 INFO debatejudge.teacher: request attempt 88/400 to google/gemma-4-31b-it
+2026-12-26 12:32:31,518 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:33:07,106 INFO debatejudge.teacher: attempt 88 succeeded in 38.6s, 1149+3910 tokens, cost 0.000510441
+2026-12-26 12:33:07,132 INFO debatejudge.teacher: request attempt 89/400 to google/gemma-4-31b-it
+2026-12-26 12:33:10,191 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:33:13,501 INFO debatejudge.teacher: attempt 89 succeeded in 6.4s, 770+322 tokens, cost 9.0482e-05
+2026-12-26 12:33:13,512 INFO debatejudge.teacher: request attempt 90/400 to google/gemma-4-31b-it
+2026-12-26 12:33:16,565 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:33:29,794 INFO debatejudge.teacher: attempt 90 succeeded in 16.3s, 1140+1697 tokens, cost 0.000275512
+2026-12-26 12:33:29,838 INFO debatejudge.teacher: request attempt 91/400 to google/gemma-4-31b-it
+2026-12-26 12:33:32,865 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:33:34,913 INFO debatejudge.teacher: attempt 91 succeeded in 5.1s, 769+341 tokens, cost 9.2617e-05
+2026-12-26 12:33:34,935 INFO debatejudge.teacher: request attempt 92/400 to google/gemma-4-31b-it
+2026-12-26 12:33:37,982 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:33:56,104 INFO debatejudge.teacher: attempt 92 succeeded in 21.2s, 1155+2365 tokens, cost 0.000354035
+2026-12-26 12:33:56,134 INFO debatejudge.teacher: request attempt 93/400 to google/gemma-4-31b-it
+2026-12-26 12:33:59,274 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:34:02,182 INFO debatejudge.teacher: attempt 93 succeeded in 6.0s, 754+328 tokens, cost 9.0074e-05
+2026-12-26 12:34:02,196 INFO debatejudge.teacher: request attempt 94/400 to google/gemma-4-31b-it
+2026-12-26 12:34:05,248 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:34:19,456 INFO debatejudge.teacher: attempt 94 succeeded in 17.3s, 1142+826 tokens, cost 0.000174614
+2026-12-26 12:34:19,483 INFO debatejudge.teacher: request attempt 95/400 to google/gemma-4-31b-it
+2026-12-26 12:34:22,622 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:34:24,167 INFO debatejudge.teacher: attempt 95 succeeded in 4.7s, 768+341 tokens, cost 9.2548e-05
+2026-12-26 12:34:24,182 INFO debatejudge.teacher: request attempt 96/400 to google/gemma-4-31b-it
+2026-12-26 12:34:27,264 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:35:09,883 INFO debatejudge.teacher: attempt 96 succeeded in 45.7s, 1154+4761 tokens, cost 0.000631902
+2026-12-26 12:35:09,909 INFO debatejudge.teacher: request attempt 97/400 to google/gemma-4-31b-it
+2026-12-26 12:35:12,940 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:35:16,137 INFO debatejudge.teacher: attempt 97 succeeded in 6.2s, 765+327 tokens, cost 9.0717e-05
+2026-12-26 12:35:16,157 INFO debatejudge.teacher: request attempt 98/400 to google/gemma-4-31b-it
+2026-12-26 12:35:19,180 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:35:41,249 INFO debatejudge.teacher: attempt 98 succeeded in 25.1s, 1140+2453 tokens, cost 0.000363208
+2026-12-26 12:35:41,284 INFO debatejudge.teacher: request attempt 99/400 to google/gemma-4-31b-it
+2026-12-26 12:35:44,340 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:35:48,540 INFO debatejudge.teacher: attempt 99 succeeded in 7.3s, 762+322 tokens, cost 6.753e-05
+2026-12-26 12:35:48,551 INFO debatejudge.teacher: request attempt 100/400 to google/gemma-4-31b-it
+2026-12-26 12:35:51,585 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:35:59,923 INFO debatejudge.teacher: attempt 100 succeeded in 11.4s, 1137+1187 tokens, cost 0.000216145
+2026-12-26 12:35:59,996 INFO debatejudge.teacher: request attempt 101/400 to google/gemma-4-31b-it
+2026-12-26 12:36:03,088 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:36:05,459 INFO debatejudge.teacher: attempt 101 succeeded in 5.5s, 763+321 tokens, cost 8.9883e-05
+2026-12-26 12:36:05,480 INFO debatejudge.teacher: request attempt 102/400 to google/gemma-4-31b-it
+2026-12-26 12:36:08,509 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:36:16,983 INFO debatejudge.teacher: attempt 102 succeeded in 11.5s, 1136+1150 tokens, cost 0.000211784
+2026-12-26 12:36:17,026 INFO debatejudge.teacher: request attempt 103/400 to google/gemma-4-31b-it
+2026-12-26 12:36:20,074 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:36:22,661 INFO debatejudge.teacher: attempt 103 succeeded in 5.6s, 758+330 tokens, cost 9.0582e-05
+2026-12-26 12:36:22,681 INFO debatejudge.teacher: request attempt 104/400 to google/gemma-4-31b-it
+2026-12-26 12:36:25,752 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:37:00,255 INFO debatejudge.teacher: attempt 104 succeeded in 37.6s, 1143+2780 tokens, cost 0.000401347
+2026-12-26 12:37:00,291 INFO debatejudge.teacher: request attempt 105/400 to google/gemma-4-31b-it
+2026-12-26 12:37:03,367 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:37:08,754 INFO debatejudge.teacher: attempt 105 succeeded in 8.5s, 768+363 tokens, cost 9.51e-05
+2026-12-26 12:37:08,774 INFO debatejudge.teacher: request attempt 106/400 to google/gemma-4-31b-it
+2026-12-26 12:37:11,797 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:37:27,862 INFO debatejudge.teacher: attempt 106 succeeded in 19.1s, 1176+2285 tokens, cost 0.000346204
+2026-12-26 12:37:27,878 INFO debatejudge.teacher: request attempt 107/400 to google/gemma-4-31b-it
+2026-12-26 12:37:30,935 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:37:33,910 INFO debatejudge.teacher: attempt 107 succeeded in 6.0s, 767+339 tokens, cost 9.2247e-05
+2026-12-26 12:37:33,917 INFO debatejudge.teacher: request attempt 108/400 to google/gemma-4-31b-it
+2026-12-26 12:37:36,935 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:37:56,471 INFO debatejudge.teacher: attempt 108 succeeded in 22.6s, 1155+2285 tokens, cost 0.000344755
+2026-12-26 12:37:56,485 INFO debatejudge.teacher: request attempt 109/400 to google/gemma-4-31b-it
+2026-12-26 12:37:59,502 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:38:02,270 INFO debatejudge.teacher: attempt 109 succeeded in 5.8s, 768+345 tokens, cost 7.0612e-05
+2026-12-26 12:38:02,278 INFO debatejudge.teacher: request attempt 110/400 to google/gemma-4-31b-it
+2026-12-26 12:38:05,365 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:38:19,002 INFO debatejudge.teacher: attempt 110 succeeded in 16.7s, 1161+1520 tokens, cost 0.000256429
+2026-12-26 12:38:19,016 INFO debatejudge.teacher: request attempt 111/400 to google/gemma-4-31b-it
+2026-12-26 12:38:22,037 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:38:26,764 INFO debatejudge.teacher: attempt 111 succeeded in 7.7s, 773+337 tokens, cost 9.2429e-05
+2026-12-26 12:38:26,785 INFO debatejudge.teacher: request attempt 112/400 to google/gemma-4-31b-it
+2026-12-26 12:38:29,890 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:38:40,382 INFO debatejudge.teacher: attempt 112 succeeded in 13.6s, 1155+1418 tokens, cost 0.000221783
+2026-12-26 12:38:40,441 INFO debatejudge.teacher: request attempt 113/400 to google/gemma-4-31b-it
+2026-12-26 12:38:43,515 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:38:46,958 INFO debatejudge.teacher: attempt 113 succeeded in 6.5s, 758+358 tokens, cost 9.383e-05
+2026-12-26 12:38:46,987 INFO debatejudge.teacher: request attempt 114/400 to google/gemma-4-31b-it
+2026-12-26 12:38:50,018 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:39:11,476 INFO debatejudge.teacher: attempt 114 succeeded in 24.5s, 1176+2678 tokens, cost 0.000391792
+2026-12-26 12:39:11,519 INFO debatejudge.teacher: request attempt 115/400 to google/gemma-4-31b-it
+2026-12-26 12:39:14,578 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:39:17,753 INFO debatejudge.teacher: attempt 115 succeeded in 6.2s, 772+347 tokens, cost 9.352e-05
+2026-12-26 12:39:17,773 INFO debatejudge.teacher: request attempt 116/400 to google/gemma-4-31b-it
+2026-12-26 12:39:20,870 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:39:59,827 INFO debatejudge.teacher: attempt 116 succeeded in 42.1s, 1164+4838 tokens, cost 0.000641524
+2026-12-26 12:39:59,871 INFO debatejudge.teacher: request attempt 117/400 to google/gemma-4-31b-it
+2026-12-26 12:40:02,898 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:40:06,330 INFO debatejudge.teacher: attempt 117 succeeded in 6.5s, 769+341 tokens, cost 9.2617e-05
+2026-12-26 12:40:06,363 INFO debatejudge.teacher: request attempt 118/400 to google/gemma-4-31b-it
+2026-12-26 12:40:09,391 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:40:20,019 INFO debatejudge.teacher: attempt 118 succeeded in 13.7s, 1158+1349 tokens, cost 0.000236386
+2026-12-26 12:40:20,063 INFO debatejudge.teacher: request attempt 119/400 to google/gemma-4-31b-it
+2026-12-26 12:40:23,131 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:40:26,000 INFO debatejudge.teacher: attempt 119 succeeded in 5.9s, 761+335 tokens, cost 9.1369e-05
+2026-12-26 12:40:26,020 INFO debatejudge.teacher: request attempt 120/400 to google/gemma-4-31b-it
+2026-12-26 12:40:29,056 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:41:09,945 WARNING debatejudge.teacher: attempt 120 failed: empty answer
+2026-12-26 12:41:19,966 INFO debatejudge.teacher: request attempt 121/400 to google/gemma-4-31b-it
+2026-12-26 12:41:23,091 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:41:55,052 INFO debatejudge.teacher: attempt 121 succeeded in 35.1s, 1149+4153 tokens, cost 0.000525189
+2026-12-26 12:41:55,096 INFO debatejudge.teacher: request attempt 122/400 to google/gemma-4-31b-it
+2026-12-26 12:41:58,160 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:41:59,743 INFO debatejudge.teacher: attempt 122 succeeded in 4.6s, 762+317 tokens, cost 8.935e-05
+2026-12-26 12:41:59,763 INFO debatejudge.teacher: request attempt 123/400 to google/gemma-4-31b-it
+2026-12-26 12:42:02,879 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:42:22,686 INFO debatejudge.teacher: attempt 123 succeeded in 22.9s, 1131+2531 tokens, cost 0.000371635
+2026-12-26 12:42:22,711 INFO __main__: generating validation: 24 debates
+2026-12-26 12:42:22,720 INFO debatejudge.teacher: request attempt 124/400 to google/gemma-4-31b-it
+2026-12-26 12:42:25,848 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:42:29,323 INFO debatejudge.teacher: attempt 124 succeeded in 6.6s, 770+331 tokens, cost 9.1526e-05
+2026-12-26 12:42:29,329 INFO debatejudge.teacher: request attempt 125/400 to google/gemma-4-31b-it
+2026-12-26 12:42:32,404 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:42:49,266 INFO debatejudge.teacher: attempt 125 succeeded in 19.9s, 1150+2290 tokens, cost 0.00034499
+2026-12-26 12:42:49,331 INFO debatejudge.teacher: request attempt 126/400 to google/gemma-4-31b-it
+2026-12-26 12:42:52,481 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:42:55,057 INFO debatejudge.teacher: attempt 126 succeeded in 5.7s, 771+329 tokens, cost 9.1363e-05
+2026-12-26 12:42:55,094 INFO debatejudge.teacher: request attempt 127/400 to google/gemma-4-31b-it
+2026-12-26 12:42:58,129 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:44:01,910 WARNING debatejudge.teacher: attempt 127 failed: empty answer
+2026-12-26 12:44:11,919 INFO debatejudge.teacher: request attempt 128/400 to google/gemma-4-31b-it
+2026-12-26 12:44:15,108 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:44:59,700 INFO debatejudge.teacher: attempt 128 succeeded in 47.8s, 1145+4654 tokens, cost 0.000583029
+2026-12-26 12:44:59,716 INFO debatejudge.teacher: request attempt 129/400 to google/gemma-4-31b-it
+2026-12-26 12:45:02,765 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:45:04,572 INFO debatejudge.teacher: attempt 129 succeeded in 4.9s, 769+332 tokens, cost 9.1573e-05
+2026-12-26 12:45:04,580 INFO debatejudge.teacher: request attempt 130/400 to google/gemma-4-31b-it
+2026-12-26 12:45:07,649 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:45:35,254 INFO debatejudge.teacher: attempt 130 succeeded in 30.7s, 1146+3130 tokens, cost 0.000442154
+2026-12-26 12:45:35,263 INFO debatejudge.teacher: request attempt 131/400 to google/gemma-4-31b-it
+2026-12-26 12:45:38,408 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:45:40,742 INFO debatejudge.teacher: attempt 131 succeeded in 5.5s, 759+349 tokens, cost 9.2855e-05
+2026-12-26 12:45:40,767 INFO debatejudge.teacher: request attempt 132/400 to google/gemma-4-31b-it
+2026-12-26 12:45:43,831 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:45:49,509 INFO debatejudge.teacher: attempt 132 succeeded in 8.7s, 1161+952 tokens, cost 0.000190541
+2026-12-26 12:45:49,526 INFO debatejudge.teacher: request attempt 133/400 to google/gemma-4-31b-it
+2026-12-26 12:45:52,576 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:45:55,156 INFO debatejudge.teacher: attempt 133 succeeded in 5.6s, 758+333 tokens, cost 6.853e-05
+2026-12-26 12:45:55,173 INFO debatejudge.teacher: request attempt 134/400 to google/gemma-4-31b-it
+2026-12-26 12:45:58,298 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:46:28,559 INFO debatejudge.teacher: attempt 134 succeeded in 33.4s, 1146+3833 tokens, cost 0.000523702
+2026-12-26 12:46:28,572 INFO debatejudge.teacher: request attempt 135/400 to google/gemma-4-31b-it
+2026-12-26 12:46:31,599 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:46:34,303 INFO debatejudge.teacher: attempt 135 succeeded in 5.7s, 762+327 tokens, cost 9.051e-05
+2026-12-26 12:46:34,314 INFO debatejudge.teacher: request attempt 136/400 to google/gemma-4-31b-it
+2026-12-26 12:46:37,348 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:46:50,220 INFO debatejudge.teacher: attempt 136 succeeded in 15.9s, 1141+1835 tokens, cost 0.000291589
+2026-12-26 12:46:50,268 INFO debatejudge.teacher: request attempt 137/400 to google/gemma-4-31b-it
+2026-12-26 12:46:53,354 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:46:56,831 INFO debatejudge.teacher: attempt 137 succeeded in 6.6s, 772+324 tokens, cost 9.0852e-05
+2026-12-26 12:46:56,848 INFO debatejudge.teacher: request attempt 138/400 to google/gemma-4-31b-it
+2026-12-26 12:46:59,908 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:47:10,933 INFO debatejudge.teacher: attempt 138 succeeded in 14.1s, 1141+1651 tokens, cost 0.000270245
+2026-12-26 12:47:10,942 INFO debatejudge.teacher: request attempt 139/400 to google/gemma-4-31b-it
+2026-12-26 12:47:14,008 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:47:18,833 INFO debatejudge.teacher: attempt 139 succeeded in 7.9s, 768+320 tokens, cost 9.0112e-05
+2026-12-26 12:47:18,851 INFO debatejudge.teacher: request attempt 140/400 to google/gemma-4-31b-it
+2026-12-26 12:47:21,895 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:47:39,925 INFO debatejudge.teacher: attempt 140 succeeded in 21.1s, 1136+2472 tokens, cost 0.000365136
+2026-12-26 12:47:39,933 INFO debatejudge.teacher: request attempt 141/400 to google/gemma-4-31b-it
+2026-12-26 12:47:43,025 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:47:45,661 INFO debatejudge.teacher: attempt 141 succeeded in 5.7s, 756+327 tokens, cost 9.0096e-05
+2026-12-26 12:47:45,667 INFO debatejudge.teacher: request attempt 142/400 to google/gemma-4-31b-it
+2026-12-26 12:47:48,725 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:47:56,827 INFO debatejudge.teacher: attempt 142 succeeded in 11.2s, 1143+1007 tokens, cost 0.000195679
+2026-12-26 12:47:56,857 INFO debatejudge.teacher: request attempt 143/400 to google/gemma-4-31b-it
+2026-12-26 12:47:59,937 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:48:02,714 INFO debatejudge.teacher: attempt 143 succeeded in 5.9s, 760+351 tokens, cost 9.3156e-05
+2026-12-26 12:48:02,721 INFO debatejudge.teacher: request attempt 144/400 to google/gemma-4-31b-it
+2026-12-26 12:48:05,746 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:48:47,722 INFO debatejudge.teacher: attempt 144 succeeded in 45.0s, 1166+4630 tokens, cost 0.000617534
+2026-12-26 12:48:47,747 INFO debatejudge.teacher: request attempt 145/400 to google/gemma-4-31b-it
+2026-12-26 12:48:50,792 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:48:55,359 INFO debatejudge.teacher: attempt 145 succeeded in 7.6s, 761+345 tokens, cost 9.2529e-05
+2026-12-26 12:48:55,376 INFO debatejudge.teacher: request attempt 146/400 to google/gemma-4-31b-it
+2026-12-26 12:48:58,409 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:49:08,103 INFO debatejudge.teacher: attempt 146 succeeded in 12.7s, 1158+1287 tokens, cost 0.000229194
+2026-12-26 12:49:08,159 INFO debatejudge.teacher: request attempt 147/400 to google/gemma-4-31b-it
+2026-12-26 12:49:11,236 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:49:14,728 INFO debatejudge.teacher: attempt 147 succeeded in 6.6s, 770+319 tokens, cost 9.0134e-05
+2026-12-26 12:49:14,735 INFO debatejudge.teacher: request attempt 148/400 to google/gemma-4-31b-it
+2026-12-26 12:49:17,751 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:49:32,051 INFO debatejudge.teacher: attempt 148 succeeded in 17.3s, 1134+1656 tokens, cost 0.000270342
+2026-12-26 12:49:32,084 INFO debatejudge.teacher: request attempt 149/400 to google/gemma-4-31b-it
+2026-12-26 12:49:35,117 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:49:37,988 INFO debatejudge.teacher: attempt 149 succeeded in 5.9s, 768+326 tokens, cost 9.0808e-05
+2026-12-26 12:49:38,005 INFO debatejudge.teacher: request attempt 150/400 to google/gemma-4-31b-it
+2026-12-26 12:49:41,153 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:49:59,282 INFO debatejudge.teacher: attempt 150 succeeded in 21.3s, 1142+2596 tokens, cost 0.000379934
+2026-12-26 12:49:59,323 INFO debatejudge.teacher: request attempt 151/400 to google/gemma-4-31b-it
+2026-12-26 12:50:02,461 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:50:04,308 INFO debatejudge.teacher: attempt 151 succeeded in 5.0s, 756+333 tokens, cost 9.0792e-05
+2026-12-26 12:50:04,338 INFO debatejudge.teacher: request attempt 152/400 to google/gemma-4-31b-it
+2026-12-26 12:50:07,371 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:50:20,463 INFO debatejudge.teacher: attempt 152 succeeded in 16.1s, 1149+1897 tokens, cost 0.000299333
+2026-12-26 12:50:20,520 INFO debatejudge.teacher: request attempt 153/400 to google/gemma-4-31b-it
+2026-12-26 12:50:23,585 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:50:26,531 INFO debatejudge.teacher: attempt 153 succeeded in 6.0s, 770+305 tokens, cost 8.851e-05
+2026-12-26 12:50:26,535 INFO debatejudge.teacher: request attempt 154/400 to google/gemma-4-31b-it
+2026-12-26 12:50:29,760 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:50:38,064 INFO debatejudge.teacher: attempt 154 succeeded in 11.5s, 1123+1085 tokens, cost 0.000203347
+2026-12-26 12:50:38,073 INFO debatejudge.teacher: request attempt 155/400 to google/gemma-4-31b-it
+2026-12-26 12:50:41,158 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:50:45,480 INFO debatejudge.teacher: attempt 155 succeeded in 7.4s, 767+355 tokens, cost 7.1703e-05
+2026-12-26 12:50:45,485 INFO debatejudge.teacher: request attempt 156/400 to google/gemma-4-31b-it
+2026-12-26 12:50:48,530 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:51:02,721 INFO debatejudge.teacher: attempt 156 succeeded in 17.2s, 1171+1812 tokens, cost 0.000290991
+2026-12-26 12:51:02,732 INFO debatejudge.teacher: request attempt 157/400 to google/gemma-4-31b-it
+2026-12-26 12:51:05,745 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:51:10,943 INFO debatejudge.teacher: attempt 157 succeeded in 8.2s, 769+334 tokens, cost 9.1805e-05
+2026-12-26 12:51:10,949 INFO debatejudge.teacher: request attempt 158/400 to google/gemma-4-31b-it
+2026-12-26 12:51:14,028 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:51:34,367 INFO debatejudge.teacher: attempt 158 succeeded in 23.4s, 1148+1907 tokens, cost 0.000300424
+2026-12-26 12:51:34,376 INFO debatejudge.teacher: request attempt 159/400 to google/gemma-4-31b-it
+2026-12-26 12:51:37,511 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:51:40,246 INFO debatejudge.teacher: attempt 159 succeeded in 5.9s, 770+357 tokens, cost 9.4542e-05
+2026-12-26 12:51:40,252 INFO debatejudge.teacher: request attempt 160/400 to google/gemma-4-31b-it
+2026-12-26 12:51:43,373 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:51:50,640 INFO debatejudge.teacher: attempt 160 succeeded in 10.4s, 1175+1246 tokens, cost 0.000225611
+2026-12-26 12:51:50,648 INFO debatejudge.teacher: request attempt 161/400 to google/gemma-4-31b-it
+2026-12-26 12:51:54,068 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:51:56,427 INFO debatejudge.teacher: attempt 161 succeeded in 5.8s, 761+304 tokens, cost 8.7773e-05
+2026-12-26 12:51:56,433 INFO debatejudge.teacher: request attempt 162/400 to google/gemma-4-31b-it
+2026-12-26 12:51:59,759 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:52:05,641 INFO debatejudge.teacher: attempt 162 succeeded in 9.2s, 1118+960 tokens, cost 0.000188502
+2026-12-26 12:52:05,649 INFO debatejudge.teacher: request attempt 163/400 to google/gemma-4-31b-it
+2026-12-26 12:52:08,720 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:52:11,290 INFO debatejudge.teacher: attempt 163 succeeded in 5.6s, 762+326 tokens, cost 6.7994e-05
+2026-12-26 12:52:11,300 INFO debatejudge.teacher: request attempt 164/400 to google/gemma-4-31b-it
+2026-12-26 12:52:14,360 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:52:33,820 INFO debatejudge.teacher: attempt 164 succeeded in 22.5s, 1143+2502 tokens, cost 0.000369099
+2026-12-26 12:52:33,840 INFO debatejudge.teacher: request attempt 165/400 to google/gemma-4-31b-it
+2026-12-26 12:52:36,873 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:52:40,173 INFO debatejudge.teacher: attempt 165 succeeded in 6.3s, 767+334 tokens, cost 9.1667e-05
+2026-12-26 12:52:40,184 INFO debatejudge.teacher: request attempt 166/400 to google/gemma-4-31b-it
+2026-12-26 12:52:43,410 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:53:15,909 INFO debatejudge.teacher: attempt 166 succeeded in 35.7s, 1150+3452 tokens, cost 0.000479782
+2026-12-26 12:53:15,931 INFO debatejudge.teacher: request attempt 167/400 to google/gemma-4-31b-it
+2026-12-26 12:53:18,960 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:53:21,434 INFO debatejudge.teacher: attempt 167 succeeded in 5.5s, 768+334 tokens, cost 9.1736e-05
+2026-12-26 12:53:21,452 INFO debatejudge.teacher: request attempt 168/400 to google/gemma-4-31b-it
+2026-12-26 12:53:24,486 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:53:43,618 INFO debatejudge.teacher: attempt 168 succeeded in 22.2s, 1147+2563 tokens, cost 0.000376451
+2026-12-26 12:53:43,654 INFO debatejudge.teacher: request attempt 169/400 to google/gemma-4-31b-it
+2026-12-26 12:53:46,719 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:53:50,512 INFO debatejudge.teacher: attempt 169 succeeded in 6.9s, 766+338 tokens, cost 9.2062e-05
+2026-12-26 12:53:50,520 INFO debatejudge.teacher: request attempt 170/400 to google/gemma-4-31b-it
+2026-12-26 12:53:53,552 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:54:22,066 INFO debatejudge.teacher: attempt 170 succeeded in 31.5s, 1152+3383 tokens, cost 0.000449516
+2026-12-26 12:54:22,119 INFO debatejudge.teacher: request attempt 171/400 to google/gemma-4-31b-it
+2026-12-26 12:54:25,158 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:54:27,253 INFO debatejudge.teacher: attempt 171 succeeded in 5.1s, 756+328 tokens, cost 9.0212e-05
+2026-12-26 12:54:27,273 INFO debatejudge.teacher: request attempt 172/400 to google/gemma-4-31b-it
+2026-12-26 12:54:30,310 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:55:04,629 INFO debatejudge.teacher: attempt 172 succeeded in 37.4s, 1144+4154 tokens, cost 0.0005384
+2026-12-26 12:55:04,650 INFO __main__: generating test: 36 debates
+2026-12-26 12:55:04,666 INFO debatejudge.teacher: request attempt 173/400 to google/gemma-4-31b-it
+2026-12-26 12:55:07,799 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:55:11,014 INFO debatejudge.teacher: attempt 173 succeeded in 6.3s, 770+329 tokens, cost 9.1294e-05
+2026-12-26 12:55:11,022 INFO debatejudge.teacher: request attempt 174/400 to google/gemma-4-31b-it
+2026-12-26 12:55:14,058 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:55:31,694 INFO debatejudge.teacher: attempt 174 succeeded in 20.7s, 1148+2297 tokens, cost 0.000345664
+2026-12-26 12:55:31,714 INFO debatejudge.teacher: request attempt 175/400 to google/gemma-4-31b-it
+2026-12-26 12:55:34,736 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:55:37,217 INFO debatejudge.teacher: attempt 175 succeeded in 5.5s, 773+317 tokens, cost 9.0109e-05
+2026-12-26 12:55:37,243 INFO debatejudge.teacher: request attempt 176/400 to google/gemma-4-31b-it
+2026-12-26 12:55:40,286 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:56:10,498 INFO debatejudge.teacher: attempt 176 succeeded in 33.3s, 1135+3859 tokens, cost 0.000525959
+2026-12-26 12:56:10,519 INFO debatejudge.teacher: request attempt 177/400 to google/gemma-4-31b-it
+2026-12-26 12:56:13,551 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:56:16,559 INFO debatejudge.teacher: attempt 177 succeeded in 6.0s, 769+344 tokens, cost 9.2965e-05
+2026-12-26 12:56:16,599 INFO debatejudge.teacher: request attempt 178/400 to google/gemma-4-31b-it
+2026-12-26 12:56:19,696 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:56:34,876 INFO debatejudge.teacher: attempt 178 succeeded in 18.3s, 1161+2137 tokens, cost 0.000328001
+2026-12-26 12:56:34,905 INFO debatejudge.teacher: request attempt 179/400 to google/gemma-4-31b-it
+2026-12-26 12:56:37,969 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:56:41,104 INFO debatejudge.teacher: attempt 179 succeeded in 6.2s, 755+357 tokens, cost 9.3507e-05
+2026-12-26 12:56:41,130 INFO debatejudge.teacher: request attempt 180/400 to google/gemma-4-31b-it
+2026-12-26 12:56:44,279 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:56:54,533 INFO debatejudge.teacher: attempt 180 succeeded in 13.4s, 1172+1067 tokens, cost 0.00018224
+2026-12-26 12:56:54,571 INFO debatejudge.teacher: request attempt 181/400 to google/gemma-4-31b-it
+2026-12-26 12:56:57,895 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:56:59,688 INFO debatejudge.teacher: attempt 181 succeeded in 5.1s, 762+338 tokens, cost 9.1786e-05
+2026-12-26 12:56:59,704 INFO debatejudge.teacher: request attempt 182/400 to google/gemma-4-31b-it
+2026-12-26 12:57:02,734 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:57:13,603 INFO debatejudge.teacher: attempt 182 succeeded in 13.9s, 1155+1669 tokens, cost 0.000273299
+2026-12-26 12:57:13,639 INFO debatejudge.teacher: request attempt 183/400 to google/gemma-4-31b-it
+2026-12-26 12:57:16,745 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:57:19,921 INFO debatejudge.teacher: attempt 183 succeeded in 6.3s, 762+331 tokens, cost 9.0974e-05
+2026-12-26 12:57:19,932 INFO debatejudge.teacher: request attempt 184/400 to google/gemma-4-31b-it
+2026-12-26 12:57:23,093 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:57:44,104 INFO debatejudge.teacher: attempt 184 succeeded in 24.2s, 1145+2805 tokens, cost 0.000404385
+2026-12-26 12:57:44,127 INFO debatejudge.teacher: request attempt 185/400 to google/gemma-4-31b-it
+2026-12-26 12:57:47,165 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:57:49,698 INFO debatejudge.teacher: attempt 185 succeeded in 5.6s, 772+317 tokens, cost 9.004e-05
+2026-12-26 12:57:49,740 INFO debatejudge.teacher: request attempt 186/400 to google/gemma-4-31b-it
+2026-12-26 12:57:52,829 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:58:03,145 INFO debatejudge.teacher: attempt 186 succeeded in 13.4s, 1134+1592 tokens, cost 0.000262918
+2026-12-26 12:58:03,155 INFO debatejudge.teacher: request attempt 187/400 to google/gemma-4-31b-it
+2026-12-26 12:58:06,170 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:58:09,263 INFO debatejudge.teacher: attempt 187 succeeded in 6.1s, 772+339 tokens, cost 9.2592e-05
+2026-12-26 12:58:09,272 INFO debatejudge.teacher: request attempt 188/400 to google/gemma-4-31b-it
+2026-12-26 12:58:12,309 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:58:21,467 INFO debatejudge.teacher: attempt 188 succeeded in 12.2s, 1156+1293 tokens, cost 0.000229752
+2026-12-26 12:58:21,480 INFO debatejudge.teacher: request attempt 189/400 to google/gemma-4-31b-it
+2026-12-26 12:58:24,516 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:58:26,384 INFO debatejudge.teacher: attempt 189 succeeded in 4.9s, 753+324 tokens, cost 8.9541e-05
+2026-12-26 12:58:26,392 INFO debatejudge.teacher: request attempt 190/400 to google/gemma-4-31b-it
+2026-12-26 12:58:29,482 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:58:35,573 INFO debatejudge.teacher: attempt 190 succeeded in 9.2s, 1137+933 tokens, cost 0.000186681
+2026-12-26 12:58:35,583 INFO debatejudge.teacher: request attempt 191/400 to google/gemma-4-31b-it
+2026-12-26 12:58:38,600 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:58:40,937 INFO debatejudge.teacher: attempt 191 succeeded in 5.4s, 760+355 tokens, cost 7.122e-05
+2026-12-26 12:58:40,947 INFO debatejudge.teacher: request attempt 192/400 to google/gemma-4-31b-it
+2026-12-26 12:58:43,967 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:58:54,257 INFO debatejudge.teacher: attempt 192 succeeded in 13.3s, 1170+1237 tokens, cost 0.000224222
+2026-12-26 12:58:54,266 INFO debatejudge.teacher: request attempt 193/400 to google/gemma-4-31b-it
+2026-12-26 12:58:57,282 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:59:00,558 INFO debatejudge.teacher: attempt 193 succeeded in 6.3s, 767+312 tokens, cost 8.9115e-05
+2026-12-26 12:59:00,567 INFO debatejudge.teacher: request attempt 194/400 to google/gemma-4-31b-it
+2026-12-26 12:59:03,693 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 12:59:47,927 WARNING debatejudge.teacher: attempt 194 failed: empty answer
+2026-12-26 12:59:57,936 INFO debatejudge.teacher: request attempt 195/400 to google/gemma-4-31b-it
+2026-12-26 13:00:01,011 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:00:50,318 WARNING debatejudge.teacher: attempt 195 failed: empty answer
+2026-12-26 13:01:20,364 INFO debatejudge.teacher: request attempt 196/400 to google/gemma-4-31b-it
+2026-12-26 13:01:23,582 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:01:44,316 INFO debatejudge.teacher: attempt 196 succeeded in 24.0s, 1128+2545 tokens, cost 0.000337212
+2026-12-26 13:01:44,367 INFO debatejudge.teacher: request attempt 197/400 to google/gemma-4-31b-it
+2026-12-26 13:01:47,397 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:01:50,719 INFO debatejudge.teacher: attempt 197 succeeded in 6.4s, 771+343 tokens, cost 9.2987e-05
+2026-12-26 13:01:50,735 INFO debatejudge.teacher: request attempt 198/400 to google/gemma-4-31b-it
+2026-12-26 13:01:53,770 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:02:37,951 INFO debatejudge.teacher: attempt 198 succeeded in 47.2s, 1159+4594 tokens, cost 0.000612875
+2026-12-26 13:02:37,972 INFO debatejudge.teacher: request attempt 199/400 to google/gemma-4-31b-it
+2026-12-26 13:02:41,038 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:02:43,434 INFO debatejudge.teacher: attempt 199 succeeded in 5.5s, 767+342 tokens, cost 9.2595e-05
+2026-12-26 13:02:43,443 INFO debatejudge.teacher: request attempt 200/400 to google/gemma-4-31b-it
+2026-12-26 13:02:46,531 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:03:02,035 INFO debatejudge.teacher: attempt 200 succeeded in 18.6s, 1157+2050 tokens, cost 0.000317633
+2026-12-26 13:03:02,056 INFO debatejudge.teacher: request attempt 201/400 to google/gemma-4-31b-it
+2026-12-26 13:03:05,096 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:03:09,113 INFO debatejudge.teacher: attempt 201 succeeded in 7.1s, 755+342 tokens, cost 9.1767e-05
+2026-12-26 13:03:09,126 INFO debatejudge.teacher: request attempt 202/400 to google/gemma-4-31b-it
+2026-12-26 13:03:12,244 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:03:16,991 INFO debatejudge.teacher: attempt 202 succeeded in 7.9s, 1157+822 tokens, cost 0.000175185
+2026-12-26 13:03:17,014 INFO debatejudge.teacher: request attempt 203/400 to google/gemma-4-31b-it
+2026-12-26 13:03:20,083 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:03:22,720 INFO debatejudge.teacher: attempt 203 succeeded in 5.7s, 763+352 tokens, cost 9.3479e-05
+2026-12-26 13:03:22,743 INFO debatejudge.teacher: request attempt 204/400 to google/gemma-4-31b-it
+2026-12-26 13:03:25,848 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:04:22,503 INFO debatejudge.teacher: attempt 204 succeeded in 59.8s, 1170+5477 tokens, cost 0.000693662
+2026-12-26 13:04:22,526 INFO debatejudge.teacher: request attempt 205/400 to google/gemma-4-31b-it
+2026-12-26 13:04:25,625 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:04:28,674 INFO debatejudge.teacher: attempt 205 succeeded in 6.1s, 768+341 tokens, cost 9.2548e-05
+2026-12-26 13:04:28,683 INFO debatejudge.teacher: request attempt 206/400 to google/gemma-4-31b-it
+2026-12-26 13:04:31,777 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:04:41,979 INFO debatejudge.teacher: attempt 206 succeeded in 13.3s, 1161+1379 tokens, cost 0.000240073
+2026-12-26 13:04:42,013 INFO debatejudge.teacher: request attempt 207/400 to google/gemma-4-31b-it
+2026-12-26 13:04:45,053 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:04:47,201 INFO debatejudge.teacher: attempt 207 succeeded in 5.2s, 772+339 tokens, cost 9.2592e-05
+2026-12-26 13:04:47,207 INFO debatejudge.teacher: request attempt 208/400 to google/gemma-4-31b-it
+2026-12-26 13:04:50,265 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:05:15,220 INFO debatejudge.teacher: attempt 208 succeeded in 28.0s, 1156+3388 tokens, cost 0.000472772
+2026-12-26 13:05:15,231 INFO debatejudge.teacher: request attempt 209/400 to google/gemma-4-31b-it
+2026-12-26 13:05:18,320 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:05:20,666 INFO debatejudge.teacher: attempt 209 succeeded in 5.4s, 769+348 tokens, cost 9.3429e-05
+2026-12-26 13:05:20,673 INFO debatejudge.teacher: request attempt 210/400 to google/gemma-4-31b-it
+2026-12-26 13:05:23,813 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:05:42,587 INFO debatejudge.teacher: attempt 210 succeeded in 21.9s, 1162+2205 tokens, cost 0.000335958
+2026-12-26 13:05:42,597 INFO debatejudge.teacher: request attempt 211/400 to google/gemma-4-31b-it
+2026-12-26 13:05:45,865 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:05:48,222 INFO debatejudge.teacher: attempt 211 succeeded in 5.6s, 750+319 tokens, cost 8.8754e-05
+2026-12-26 13:05:48,229 INFO debatejudge.teacher: request attempt 212/400 to google/gemma-4-31b-it
+2026-12-26 13:05:51,258 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:06:02,502 INFO debatejudge.teacher: attempt 212 succeeded in 14.3s, 1129+1440 tokens, cost 0.000244941
+2026-12-26 13:06:02,513 INFO debatejudge.teacher: request attempt 213/400 to google/gemma-4-31b-it
+2026-12-26 13:06:05,527 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:06:08,276 INFO debatejudge.teacher: attempt 213 succeeded in 5.8s, 761+347 tokens, cost 9.2761e-05
+2026-12-26 13:06:08,283 INFO debatejudge.teacher: request attempt 214/400 to google/gemma-4-31b-it
+2026-12-26 13:06:11,363 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:06:42,005 INFO debatejudge.teacher: attempt 214 succeeded in 33.7s, 1163+3533 tokens, cost 0.000490075
+2026-12-26 13:06:42,015 INFO debatejudge.teacher: request attempt 215/400 to google/gemma-4-31b-it
+2026-12-26 13:06:45,079 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:06:47,820 INFO debatejudge.teacher: attempt 215 succeeded in 5.8s, 767+343 tokens, cost 9.2711e-05
+2026-12-26 13:06:47,831 INFO debatejudge.teacher: request attempt 216/400 to google/gemma-4-31b-it
+2026-12-26 13:06:50,848 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:07:31,756 INFO debatejudge.teacher: attempt 216 succeeded in 43.9s, 1159+4452 tokens, cost 0.000596403
+2026-12-26 13:07:31,768 INFO debatejudge.teacher: request attempt 217/400 to google/gemma-4-31b-it
+2026-12-26 13:07:34,887 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:07:36,983 INFO debatejudge.teacher: attempt 217 succeeded in 5.2s, 768+323 tokens, cost 9.046e-05
+2026-12-26 13:07:36,991 INFO debatejudge.teacher: request attempt 218/400 to google/gemma-4-31b-it
+2026-12-26 13:07:40,011 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:07:53,048 INFO debatejudge.teacher: attempt 218 succeeded in 16.1s, 1136+1832 tokens, cost 0.000290896
+2026-12-26 13:07:53,059 INFO debatejudge.teacher: request attempt 219/400 to google/gemma-4-31b-it
+2026-12-26 13:07:56,079 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:07:58,820 INFO debatejudge.teacher: attempt 219 succeeded in 5.8s, 768+341 tokens, cost 9.2548e-05
+2026-12-26 13:07:58,827 INFO debatejudge.teacher: request attempt 220/400 to google/gemma-4-31b-it
+2026-12-26 13:08:01,853 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:08:14,450 INFO debatejudge.teacher: attempt 220 succeeded in 15.6s, 1157+1660 tokens, cost 0.000272393
+2026-12-26 13:08:14,464 INFO debatejudge.teacher: request attempt 221/400 to google/gemma-4-31b-it
+2026-12-26 13:08:17,483 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:08:19,673 INFO debatejudge.teacher: attempt 221 succeeded in 5.2s, 757+323 tokens, cost 8.9701e-05
+2026-12-26 13:08:19,681 INFO debatejudge.teacher: request attempt 222/400 to google/gemma-4-31b-it
+2026-12-26 13:08:22,699 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:08:38,024 INFO debatejudge.teacher: attempt 222 succeeded in 18.3s, 1140+1924 tokens, cost 0.000301844
+2026-12-26 13:08:38,039 INFO debatejudge.teacher: request attempt 223/400 to google/gemma-4-31b-it
+2026-12-26 13:08:41,058 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:08:44,442 INFO debatejudge.teacher: attempt 223 succeeded in 6.4s, 760+349 tokens, cost 9.2924e-05
+2026-12-26 13:08:44,450 INFO debatejudge.teacher: request attempt 224/400 to google/gemma-4-31b-it
+2026-12-26 13:08:47,467 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:09:07,706 INFO debatejudge.teacher: attempt 224 succeeded in 23.3s, 1164+2306 tokens, cost 0.000347812
+2026-12-26 13:09:07,719 INFO debatejudge.teacher: request attempt 225/400 to google/gemma-4-31b-it
+2026-12-26 13:09:10,733 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:09:19,448 INFO debatejudge.teacher: attempt 225 succeeded in 11.7s, 764+1200 tokens, cost 0.000191916
+2026-12-26 13:09:19,450 WARNING debatejudge.generate: d-209c6058 writer reply rejected: Unterminated string starting at: line 1 column 6049 (char 6048)
+2026-12-26 13:09:19,455 INFO debatejudge.teacher: request attempt 226/400 to google/gemma-4-31b-it
+2026-12-26 13:09:21,845 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:09:21,846 INFO debatejudge.teacher: attempt 226 succeeded in 2.4s, 2012+345 tokens, cost 0.000156448
+2026-12-26 13:09:21,856 INFO debatejudge.teacher: request attempt 227/400 to google/gemma-4-31b-it
+2026-12-26 13:09:24,891 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:09:30,236 INFO debatejudge.teacher: attempt 227 succeeded in 8.4s, 1161+1223 tokens, cost 0.000221977
+2026-12-26 13:09:30,251 INFO debatejudge.teacher: request attempt 228/400 to google/gemma-4-31b-it
+2026-12-26 13:09:33,270 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:09:35,579 INFO debatejudge.teacher: attempt 228 succeeded in 5.3s, 768+349 tokens, cost 9.3476e-05
+2026-12-26 13:09:35,590 INFO debatejudge.teacher: request attempt 229/400 to google/gemma-4-31b-it
+2026-12-26 13:09:38,622 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:10:10,430 INFO debatejudge.teacher: attempt 229 succeeded in 34.8s, 1162+4102 tokens, cost 0.00055601
+2026-12-26 13:10:10,443 INFO debatejudge.teacher: request attempt 230/400 to google/gemma-4-31b-it
+2026-12-26 13:10:13,540 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:10:17,526 INFO debatejudge.teacher: attempt 230 succeeded in 7.1s, 767+340 tokens, cost 9.2363e-05
+2026-12-26 13:10:17,537 INFO debatejudge.teacher: request attempt 231/400 to google/gemma-4-31b-it
+2026-12-26 13:10:20,631 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:10:26,378 INFO debatejudge.teacher: attempt 231 succeeded in 8.8s, 1155+1097 tokens, cost 0.000206947
+2026-12-26 13:10:26,389 INFO debatejudge.teacher: request attempt 232/400 to google/gemma-4-31b-it
+2026-12-26 13:10:29,479 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:10:31,999 INFO debatejudge.teacher: attempt 232 succeeded in 5.6s, 762+339 tokens, cost 9.1902e-05
+2026-12-26 13:10:32,009 INFO debatejudge.teacher: request attempt 233/400 to google/gemma-4-31b-it
+2026-12-26 13:10:35,115 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:10:49,929 INFO debatejudge.teacher: attempt 233 succeeded in 17.9s, 1154+2445 tokens, cost 0.000363246
+2026-12-26 13:10:49,940 INFO debatejudge.teacher: request attempt 234/400 to google/gemma-4-31b-it
+2026-12-26 13:10:52,960 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:10:55,214 INFO debatejudge.teacher: attempt 234 succeeded in 5.3s, 761+336 tokens, cost 6.9085e-05
+2026-12-26 13:10:55,223 INFO debatejudge.teacher: request attempt 235/400 to google/gemma-4-31b-it
+2026-12-26 13:10:58,315 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:11:36,091 INFO debatejudge.teacher: attempt 235 succeeded in 40.9s, 1152+4084 tokens, cost 0.000553232
+2026-12-26 13:11:36,134 INFO debatejudge.teacher: request attempt 236/400 to google/gemma-4-31b-it
+2026-12-26 13:11:39,284 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:11:42,901 INFO debatejudge.teacher: attempt 236 succeeded in 6.8s, 765+321 tokens, cost 6.7621e-05
+2026-12-26 13:11:42,928 INFO debatejudge.teacher: request attempt 237/400 to google/gemma-4-31b-it
+2026-12-26 13:11:46,038 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:12:08,454 INFO debatejudge.teacher: attempt 237 succeeded in 25.5s, 1135+2631 tokens, cost 0.000383511
+2026-12-26 13:12:08,489 INFO debatejudge.teacher: request attempt 238/400 to google/gemma-4-31b-it
+2026-12-26 13:12:11,597 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:12:15,404 INFO debatejudge.teacher: attempt 238 succeeded in 6.9s, 772+332 tokens, cost 9.178e-05
+2026-12-26 13:12:15,433 INFO debatejudge.teacher: request attempt 239/400 to google/gemma-4-31b-it
+2026-12-26 13:12:18,543 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:12:42,415 INFO debatejudge.teacher: attempt 239 succeeded in 27.0s, 1149+2685 tokens, cost 0.000390741
+2026-12-26 13:12:42,438 INFO debatejudge.teacher: request attempt 240/400 to google/gemma-4-31b-it
+2026-12-26 13:12:45,470 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:12:49,121 INFO debatejudge.teacher: attempt 240 succeeded in 6.7s, 769+350 tokens, cost 9.3661e-05
+2026-12-26 13:12:49,122 WARNING debatejudge.generate: d-8cedd8d9 writer reply rejected: the reply needs a list of exactly 4 turns
+2026-12-26 13:12:49,136 INFO debatejudge.teacher: request attempt 241/400 to google/gemma-4-31b-it
+2026-12-26 13:12:51,432 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:12:51,440 INFO debatejudge.teacher: attempt 241 succeeded in 2.3s, 1153+325 tokens, cost 9.4857e-05
+2026-12-26 13:12:51,458 INFO debatejudge.teacher: request attempt 242/400 to google/gemma-4-31b-it
+2026-12-26 13:12:54,491 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:13:02,130 INFO debatejudge.teacher: attempt 242 succeeded in 10.7s, 1142+1199 tokens, cost 0.000217882
+2026-12-26 13:13:02,172 INFO debatejudge.teacher: request attempt 243/400 to google/gemma-4-31b-it
+2026-12-26 13:13:05,207 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:13:07,849 INFO debatejudge.teacher: attempt 243 succeeded in 5.7s, 754+340 tokens, cost 9.1466e-05
+2026-12-26 13:13:07,890 INFO debatejudge.teacher: request attempt 244/400 to google/gemma-4-31b-it
+2026-12-26 13:13:10,969 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:14:06,298 INFO debatejudge.teacher: attempt 244 succeeded in 58.4s, 1154+5657 tokens, cost 0.000735838
+2026-12-26 13:14:06,444 INFO debatejudge.teacher: request attempt 245/400 to google/gemma-4-31b-it
+2026-12-26 13:14:09,573 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:14:13,591 INFO debatejudge.teacher: attempt 245 succeeded in 7.1s, 767+344 tokens, cost 7.0427e-05
+2026-12-26 13:14:13,673 INFO debatejudge.teacher: request attempt 246/400 to google/gemma-4-31b-it
+2026-12-26 13:14:16,944 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:14:27,114 INFO debatejudge.teacher: attempt 246 succeeded in 13.4s, 1159+1549 tokens, cost 0.000259655
+2026-12-26 13:14:27,208 INFO debatejudge.teacher: request attempt 247/400 to google/gemma-4-31b-it
+2026-12-26 13:14:30,244 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:14:32,338 INFO debatejudge.teacher: attempt 247 succeeded in 5.1s, 765+335 tokens, cost 6.9245e-05
+2026-12-26 13:14:32,362 INFO debatejudge.teacher: request attempt 248/400 to google/gemma-4-31b-it
+2026-12-26 13:14:35,474 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-26 13:15:11,689 INFO debatejudge.teacher: attempt 248 succeeded in 39.3s, 1149+4418 tokens, cost 0.000569369
+2026-12-26 13:15:11,736 INFO httpx: HTTP Request: GET https://openrouter.ai/api/v1/key "HTTP/1.1 200 OK"
+2026-12-26 13:15:11,758 INFO httpx: HTTP Request: GET https://openrouter.ai/api/v1/credits "HTTP/1.1 403 Forbidden"
+2026-12-26 13:15:11,781 INFO __main__: attempts 248/400, spent $0.060155 of $0.40
+2026-12-26 13:15:11,782 INFO __main__: finished, failed examples: 0
