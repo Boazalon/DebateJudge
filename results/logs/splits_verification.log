@@ -1,0 +1,22 @@
+train 100 {'A': 40, 'B': 60} categories 10 families 50
+validation 20 {'B': 12, 'A': 8} categories 10 families 20
+test 30 {'B': 17, 'A': 13} categories 10 families 30
+invalid []
+train validation shared families 0 turns 0
+train test shared families 0 turns 0
+validation test shared families 0 turns 0
+duplicate ids 0
+similar motions []
+test text inside prompts False
+9 ('test', 'AI review by Claude Opus 5.6, no human review')
+21 ('test', 'AI review by Claude Sonnet 5.6, no human review')
+70 ('train', 'AI review by Claude Sonnet 5.6, no human review')
+1 ('train', "judgement drafted by Claude (AI), approved by the owner; verdict recorded with ChatGPT assistance (stated by the owner; the verdict record says 'none', see pilot_verdict_addenda.jsonl)")
+2 ('train', 'judgement drafted by Claude (AI), approved by the owner; verdict: AI assistance not stated')
+4 ('train', 'judgement drafted by Claude (AI), approved by the owner; verdict: recorded with AI assistance (stated by the owner; tool and extent not recorded)')
+18 ('train', 'none')
+5 ('train', 'reasoning recommended by the owner with ChatGPT assistance; applied unchanged by Claude; winner and decisive_clash unchanged')
+8 ('validation', 'AI review by Claude Opus 5.6, no human review')
+12 ('validation', 'AI review by Claude Sonnet 5.6, no human review')
+corrected {'train': 53, 'validation': 10, 'test': 12}
+low confidence {'train': (45, 70), 'validation': (14, 20), 'test': (18, 30)}

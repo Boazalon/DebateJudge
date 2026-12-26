@@ -1,0 +1,12 @@
+{
+ "blind_01.results.jsonl": "Claude Opus 5.6",
+ "blind_02.results.jsonl": "Claude Opus 5.6",
+ "blind_03.results.jsonl": "Claude Opus 5.6",
+ "labels_01.results.jsonl": "Claude Sonnet 5.6",
+ "labels_02.results.jsonl": "Claude Sonnet 5.6",
+ "labels_03.results.jsonl": "Claude Opus 5.6",
+ "train_01.results.jsonl": "Claude Sonnet 5.6",
+ "train_02.results.jsonl": "Claude Sonnet 5.6",
+ "train_03.results.jsonl": "Claude Sonnet 5.6",
+ "train_04.results.jsonl": "Claude Sonnet 5.6"
+}
