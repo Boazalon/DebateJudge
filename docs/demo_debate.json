@@ -1,0 +1,9 @@
+{
+  "motion": "Public libraries should abolish late fees for overdue books.",
+  "turns": [
+    {"speaker": "A", "text": "Late fees punish the people who most need a library. A family that cannot pay a small fine often stops visiting altogether, and the children lose access to books. Fines also bring in very little money once staff time for collecting them is counted. Removing them brings readers back and costs the library almost nothing."},
+    {"speaker": "B", "text": "A library is a shared collection, and due dates only work when breaking them has a consequence. Without fees, popular books stay on private shelves for months while others wait in line. That harms the same poor families, because they cannot simply buy a copy. A modest fine is a fair reminder that other readers are waiting."},
+    {"speaker": "A", "text": "My opponent assumes that money is the only consequence available. A library can block new loans until an overdue book is returned, which protects everyone waiting in line without creating a debt. That reminder is stronger than a few coins, and it ends the moment the book comes back, so no family is shut out for being poor."},
+    {"speaker": "B", "text": "Blocking loans does nothing to someone who already has the book and does not plan to borrow again soon. A fee still reaches that person. Libraries could waive fines for children and for households in hardship, which keeps the incentive for everyone else. Abolishing every fee gives up a working tool to solve a problem that waivers already solve."}
+  ]
+}

@@ -17,10 +17,10 @@ earlier experiments stay as recorded; their criteria no longer block anything.
 | Generator name, prompts and settings saved with the data | done for existing data |
 | Related examples in one split; each split covers the input types; test answers outside prompts | kept |
 | Baseline prompt developed on validation, saved with model settings; tiny training run first | tiny run done |
-| One LoRA configuration; adapter, base ID and revision, tokenizer and training settings, loss record; adapter chosen on validation | open |
-| Both models on the same test inputs, settings and hardware; per-example display; saved summary with count, score, failures, seconds, hardware, training time and explanation | open |
-| CLI: mode choice, repeated input, exit, startup lines, elapsed time, clear errors, reload in a fresh process | open |
-| Fresh clone installs and starts; example settings with empty keys; launch commands in the help | open |
+| One LoRA configuration; adapter, base ID and revision, tokenizer and training settings, loss record; adapter chosen on validation | done ([results.md](results.md)) |
+| Both models on the same test inputs, settings and hardware; per-example display; saved summary with count, score, failures, seconds, hardware, training time and explanation | done ([results.md](results.md)) |
+| CLI: mode choice, repeated input, exit, startup lines, elapsed time, clear errors, reload in a fresh process | done ([results.md](results.md)) |
+| Fresh clone installs and starts; example settings with empty keys; launch commands in the help | done ([results.md](results.md)) |
 | Video of 5 to 8 minutes in your own voice, showing logs; `assignment3.pdf` and `assignment3.zip` for the three exercises; access for `dk8827` | open |
 
 ### Data
