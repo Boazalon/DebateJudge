@@ -81,6 +81,28 @@ def test_an_example_that_does_not_fit_is_refused_and_not_truncated():
         encode(max_length=size - 1)
 
 
+def test_training_uses_the_chosen_prompt(tmp_path):
+    path = tmp_path / "other.txt"
+    path.write_text("ANOTHER PROMPT", encoding="utf-8")
+    row = encode_example(TOKENIZER, EXAMPLES[0], 100_000, path)
+
+    assert "ANOTHER PROMPT" in TOKENIZER.decode(row["input_ids"], skip_special_tokens=False)
+    assert batch_problems(as_batches([row]), TOKENIZER, EXAMPLES[:1], 100_000, path) == []
+
+
+def test_the_default_data_is_the_frozen_train_split(tmp_path, monkeypatch):
+    seen = {}
+
+    def fake(config, data, out, prompt):
+        seen.update(data=data, prompt=prompt)
+        return {"problems": []}
+
+    monkeypatch.setattr("debatejudge.train.train_adapter", fake)
+    assert main(["run", "--out", str(tmp_path)]) == 0
+    assert seen["data"].parts[-3:] == ("data", "splits", "train.jsonl")
+    assert len(load_examples(seen["data"])) == 100
+
+
 # The batches that the trainer yields
 
 def as_batches(rows):
@@ -119,7 +141,7 @@ def test_the_default_configuration_is_the_approved_one():
     assert (config.rank, config.alpha, config.dropout) == (16, 16, 0.0)
     assert config.targets == ("q_proj", "k_proj", "v_proj", "o_proj",
                               "gate_proj", "up_proj", "down_proj")
-    assert (config.batch_size, config.accumulation, config.max_steps) == (1, 4, 24)
+    assert (config.batch_size, config.accumulation, config.max_steps) == (1, 4, 75)
     assert (config.learning_rate, config.warmup_steps, config.max_length) == (2e-4, 5, 2048)
 
 

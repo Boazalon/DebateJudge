@@ -51,13 +51,14 @@ def check_labels(batch: dict, tokenizer, prompt_ids: list[int], expected_json: s
     return problems
 
 
-def check_steps(steps: list[StepRecord], planned: int) -> list[str]:
+def check_steps(steps: list[StepRecord], planned: int, allowed_skips: int = 0) -> list[str]:
     problems = []
     if len(steps) != planned:
         problems.append(f"{len(steps)} steps logged, {planned} planned")
     if bad := [s.step for s in steps if not _finite(s.loss)]:
         problems.append(f"loss is not finite at steps {bad}")
-    if late := [s.step for s in steps if s.skipped and s.step > SKIP_WINDOW]:
+    late = [s.step for s in steps if s.skipped and s.step > SKIP_WINDOW]
+    if len(late) > allowed_skips:
         problems.append(f"optimizer steps skipped after step {SKIP_WINDOW}: {late}")
     if bad := [s.step for s in steps if not s.skipped and not _finite(s.grad_norm)]:
         problems.append(f"gradient is not finite at applied steps {bad}")

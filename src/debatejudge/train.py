@@ -1,6 +1,8 @@
 """Train a LoRA adapter on reviewed debates and prove that it was trained, saved and reloads.
 
   python -m debatejudge.train run --out DIR      train, save the adapter and a report (GPU)
+                                  [--data FILE]  default: the frozen train split
+                                  [--prompt F]   the prompt chosen on validation
   python -m debatejudge.train verify --out DIR   reload the adapter in a new process (GPU)
 
 Both commands exit with 1 and list the problems when a check fails. Torch and Unsloth are
@@ -14,6 +16,7 @@ import logging
 import math
 import os
 import platform
+import shutil
 import subprocess
 import time
 from collections import Counter
@@ -41,6 +44,8 @@ from debatejudge.train_checks import (
 
 ROOT = Path(__file__).resolve().parents[2]
 PILOT_PATH = ROOT / "data" / "pilot_reviewed.jsonl"
+TRAIN_PATH = ROOT / "data" / "splits" / "train.jsonl"
+MAX_SKIPPED_SHARE = 0.05  # optimizer steps that the loss scaler may drop (docs/plan.md, stage 7)
 PACKAGES = ("torch", "transformers", "unsloth", "unsloth_zoo", "trl", "peft", "accelerate",
             "datasets", "tokenizers", "triton", "xformers")
 PROBE_EXAMPLES = 2
@@ -61,7 +66,8 @@ class TrainConfig:
                                 "gate_proj", "up_proj", "down_proj")
     batch_size: int = 1
     accumulation: int = 4
-    max_steps: int = 24
+    max_steps: int = 75  # 3 epochs of 100 debates
+    save_steps: int = 25  # one checkpoint per epoch, the last two are kept
     warmup_steps: int = 5
     learning_rate: float = 2e-4
     weight_decay: float = 0.001
@@ -86,16 +92,17 @@ def answer_text(example: Example) -> str:
     return json.dumps({key: example.expected[key] for key in OUTPUT_KEYS}, ensure_ascii=False)
 
 
-def prompt_ids(tokenizer, example: Example) -> list[int]:
+def prompt_ids(tokenizer, example: Example, prompt: Path | None = None) -> list[int]:
     """The exact tokens that inference feeds the model before it answers."""
     text = tokenizer.apply_chat_template(
-        build_messages(validate_debate(example.debate)),
+        build_messages(validate_debate(example.debate), prompt),
         tokenize=False, add_generation_prompt=True, enable_thinking=False)
     return list(tokenizer(text, add_special_tokens=False)["input_ids"])
 
 
-def encode_example(tokenizer, example: Example, max_length: int) -> dict[str, list[int]]:
-    prompt = prompt_ids(tokenizer, example)
+def encode_example(tokenizer, example: Example, max_length: int,
+                   system_prompt: Path | None = None) -> dict[str, list[int]]:
+    prompt = prompt_ids(tokenizer, example, system_prompt)
     answer = [*tokenizer(answer_text(example), add_special_tokens=False)["input_ids"],
               tokenizer.eos_token_id]
     size = len(prompt) + len(answer)
@@ -106,9 +113,10 @@ def encode_example(tokenizer, example: Example, max_length: int) -> dict[str, li
 
 
 def batch_problems(batches: Iterable[dict], tokenizer, examples: list[Example],
-                   max_length: int) -> list[str]:
+                   max_length: int, prompt: Path | None = None) -> list[str]:
     """Check the rows that the trainer really yields, not the ones that were prepared."""
-    waiting = {tuple(encode_example(tokenizer, e, max_length)["input_ids"]): e for e in examples}
+    waiting = {tuple(encode_example(tokenizer, e, max_length, prompt)["input_ids"]): e
+               for e in examples}
     problems = []
     for batch in batches:
         for inputs, labels in zip(batch["input_ids"], batch["labels"]):
@@ -118,7 +126,7 @@ def batch_problems(batches: Iterable[dict], tokenizer, examples: list[Example],
                 continue
             problems += [f"{example.example_id}: {p}" for p in check_labels(
                 {"input_ids": inputs, "labels": labels}, tokenizer,
-                prompt_ids(tokenizer, example), answer_text(example))]
+                prompt_ids(tokenizer, example, prompt), answer_text(example))]
     return problems + [f"{e.example_id} never reached the trainer" for e in waiting.values()]
 
 
@@ -129,7 +137,7 @@ def run_problems(*, config: TrainConfig, layers: int, steps: list[StepRecord],
                  adapter_files: dict[str, str]) -> list[str]:
     return [
         *batch_problems,
-        *check_steps(steps, config.max_steps),
+        *check_steps(steps, config.max_steps, int(config.max_steps * MAX_SKIPPED_SHARE)),
         *check_lora(b_norms, trainable, config.targets, layers),
         *(f"{name} was not saved" for name in REQUIRED_FILES if name not in adapter_files),
     ]
@@ -288,7 +296,9 @@ def _build_trainer(model, tokenizer, rows: list[dict], config: TrainConfig, out:
             bf16=False,
             logging_steps=1,
             logging_nan_inf_filter=False,  # the default replaces a NaN loss by an average
-            save_strategy="no",
+            save_strategy="steps",
+            save_steps=config.save_steps,
+            save_total_limit=2,
             report_to="none",
             seed=config.seed,
             max_length=config.max_length,
@@ -308,10 +318,12 @@ def _pin_base(adapter: Path, config: TrainConfig) -> None:
     path.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8")
 
 
-def _save_adapter(model, tokenizer, adapter: Path, config: TrainConfig) -> dict[str, str]:
+def _save_adapter(model, tokenizer, adapter: Path, config: TrainConfig,
+                  prompt: Path) -> dict[str, str]:
     model.save_pretrained(adapter)
     tokenizer.save_pretrained(adapter)
     _pin_base(adapter, config)
+    shutil.copyfile(prompt, adapter / "prompt.txt")  # inference must use the same prompt
     return hash_files(adapter)
 
 
@@ -326,7 +338,7 @@ def _text_layers(model) -> int:
     return model.config.get_text_config().num_hidden_layers
 
 
-def train_adapter(config: TrainConfig, data: Path, out: Path) -> dict:
+def train_adapter(config: TrainConfig, data: Path, out: Path, prompt: Path) -> dict:
     """Train, save and describe one adapter. The report lists every failed check."""
     _require_gpu()
     from unsloth import FastLanguageModel  # must be imported before trl and transformers
@@ -338,7 +350,7 @@ def train_adapter(config: TrainConfig, data: Path, out: Path) -> dict:
     logger.info("environment: %s", environment)
     examples = load_examples(data)
     model, tokenizer = _load_base(config)
-    rows = [encode_example(tokenizer, e, config.max_length) for e in examples]
+    rows = [encode_example(tokenizer, e, config.max_length, prompt) for e in examples]
     lengths = [len(row["input_ids"]) for row in rows]
     logger.info("%d examples, %d to %d tokens", len(rows), min(lengths), max(lengths))
 
@@ -350,7 +362,7 @@ def train_adapter(config: TrainConfig, data: Path, out: Path) -> dict:
     trainer = _build_trainer(model, tokenizer, rows, config, out, steps)
     found = batch_problems(({k: v.tolist() for k, v in batch.items()}
                             for batch in trainer.get_train_dataloader()),
-                           tokenizer, examples, config.max_length)
+                           tokenizer, examples, config.max_length, prompt)
     if found:
         raise RuntimeError(f"wrong labels, nothing was trained: {found}")
 
@@ -361,7 +373,9 @@ def train_adapter(config: TrainConfig, data: Path, out: Path) -> dict:
     training_seconds = time.perf_counter() - training_started
 
     b_norms, trainable = _lora_state(model)
-    adapter_files = _save_adapter(model, tokenizer, out / "adapter", config)
+    adapter_files = _save_adapter(model, tokenizer, out / "adapter", config, prompt)
+    for checkpoint in sorted((out / "trainer").glob("checkpoint-*")):
+        _pin_base(checkpoint, config)
     probe_rows = [row["input_ids"] for row in rows[:PROBE_EXAMPLES]]
     torch.save({"rows": probe_rows, "logits": _probe(model, probe_rows)}, out / "probe.pt")
 
@@ -374,7 +388,8 @@ def train_adapter(config: TrainConfig, data: Path, out: Path) -> dict:
         "environment": environment,
         "data": {"path": data.name, "sha256": _sha(data), "examples": len(examples),
                  "tokens": lengths},
-        "prompt_sha256": _sha(SYSTEM_PROMPT_PATH),
+        "prompt": prompt.name,
+        "prompt_sha256": _sha(prompt),
         "parameter_dtypes": dict(Counter(
             f"{p.dtype}{' trainable' if p.requires_grad else ''}" for p in model.parameters())),
         "lora_modules": len(b_norms),
@@ -445,7 +460,9 @@ def main(argv: list[str] | None = None) -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["run", "verify"])
     parser.add_argument("--out", type=Path, required=True, help="directory of this run")
-    parser.add_argument("--data", type=Path, default=PILOT_PATH, help="reviewed examples (run)")
+    parser.add_argument("--data", type=Path, default=TRAIN_PATH, help="reviewed examples (run)")
+    parser.add_argument("--prompt", type=Path, default=SYSTEM_PROMPT_PATH,
+                        help="system prompt chosen on validation (run)")
     arguments = parser.parse_args(argv)
     setup_logging()
 
@@ -455,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
             logger.error("%s already holds a run; choose another --out", arguments.out)
             return 1
         path, work = training_report, lambda: train_adapter(
-            TrainConfig(), arguments.data, arguments.out)
+            TrainConfig(), arguments.data, arguments.out, arguments.prompt)
     else:
         if not training_report.exists():
             logger.error("%s has no report.json; run the training first", arguments.out)

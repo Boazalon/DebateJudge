@@ -210,3 +210,10 @@ def test_one_bad_probe_row_is_never_hidden_by_the_others(value, position):
 def test_the_largest_finite_difference_is_returned():
     assert largest_diff([0.01, 0.03, 0.02]) == 0.03
     assert math.isnan(largest_diff([]))  # nothing was compared, so nothing was proven
+
+
+def test_a_few_late_skips_are_allowed_in_a_long_run():
+    steps = [StepRecord(n, 1.0, None if n == 40 else 0.5, n == 40, 256.0) for n in range(1, 76)]
+
+    assert check_steps(steps, 75, allowed_skips=3) == []
+    assert check_steps(steps, 75) != []
